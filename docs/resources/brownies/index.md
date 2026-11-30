@@ -21,19 +21,19 @@ Brownies ships as two resources that are sold together: `fwb_brownies` (the busi
 
 ## Preview
 
-![Boss menu overview: business account, team, people on duty, today’s sales, what needs attention and the latest activity](/images/brownies/01-boss-dashboard.png)
+![Run the business: boss overview with account, team, duty and sales, and the employees list with roles and salaries](/images/brownies/01-run-the-business.png)
 
-![Plants page: grow spots that are growing, ready or withered, each plant’s stage and vitals, and the details of one pot](/images/brownies/02-plants.png)
+![Shop and stock: stock per item with on hand, held and free amounts, sell price and order cost](/images/brownies/02-shop-and-stock.png)
 
-![Hookah lounge: the table card with hookahs, a bong and free seats, and a hookah card with flavour, coal, water and hoses](/images/brownies/03-hookah-lounge.png)
+![Grow and lab: grow spots with stages and vitals, and lab stations with the weed-sorting scene](/images/brownies/03-grow-and-lab.png)
 
-![Admin setup overview: business zone, placed spots, parts that are on and the setup checklist](/images/brownies/04-admin-setup.png)
+![Hookah lounge: a lounge table with hookahs, a bong and seats, and a hookah card with flavour, coal, water and hoses](/images/brownies/04-hookah-lounge.png)
 
-![Roll & Smoke item editor: the effect timeline of a smoke item with its lanes and the settings of one effect](/images/brownies/05-effect-timeline.png)
+![Set up in game: the Locations page for every spot and the theme picker with FwB, Dark Grey, White and Fluid Glass](/images/brownies/05-setup-and-themes.png)
 
-![Roll & Smoke effect wizard: Light, Mixed or Powerful effects for every item, with extras and puff speed](/images/brownies/06-effect-wizard.png)
+![Roll and smoke: the smoke items list and the player HUD with key hints, progress bar, effect timer, vape mix and notifications](/images/brownies/06-roll-smoke-vape.png)
 
-![Player view: smoking and vape key hints, progress bar, effect timer, vape mix and notifications](/images/brownies/07-player-hud.png)
+![Effects: the effect timeline editor of a smoke item and the effect wizard](/images/brownies/07-effects.png)
 
 ## Preview videos
 

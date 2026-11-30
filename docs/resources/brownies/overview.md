@@ -106,6 +106,7 @@ Picked in the setup wizard. You can switch later by running the setup again.
 * **Default layout** — a shipped layout loads on first start. You can also save your own layout as the default.
 * **Themes** — FwB, Dark Grey, White and Fluid Glass. The admin picks one for the whole server. Add your own in `bridge/themes.lua`.
 * **Built-in notify and progress bar**, used by default. Others can be picked on the **Bridges** page.
+* **9 languages** — English, German, French, Spanish, Portuguese (Brazil), Dutch, Polish, Turkish and Italian. The admin picks one for the whole server (brownies: **Settings → Language**, rollsmoke: **Command & access → Language**). Add your own in `locales/`.
 
 ---
 

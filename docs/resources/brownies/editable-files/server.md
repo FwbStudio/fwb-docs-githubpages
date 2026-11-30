@@ -50,6 +50,14 @@ Restart the resource after you edit a file.
 
 ---
 
+## Languages — `locales/<language>.lua`
+
+Both resources ship **English, German, French, Spanish, Portuguese (Brazil), Dutch, Polish, Turkish and Italian**. The admin picks the language for the whole server in the admin menu (fwb_brownies: **Settings → Language**, fwb_rollsmoke: **Command & access → Language**); it changes live for every player.
+
+To add a language: copy `locales/en.lua`, give the copy the new language id and label, translate the right side of every line and restart the resource. A line that is missing falls back to English. You can also change the English wording in `en.lua`. Names you type in game (spots, roles, doors) and item names are not translated.
+
+---
+
 ## Themes — `bridge/themes.lua`
 
 Players get no theme switch. The admin picks one theme for the whole server:
