@@ -86,6 +86,14 @@ export const RESOURCES: ResourceEntry[] = [
     audited: true
   },
   {
+    slug: 'brownies',
+    name: 'Brownies: Grow, Roll & Smoke',
+    repo: 'fwb_brownies',
+    category: 'scripts',
+    seoKeywords: 'FiveM weed shop business dispensary growing weed lab hookah lounge rolling blunts joints smoking edibles vape bong effects ESX QBCore Qbox',
+    tagline: 'A weed shop business with staff, growing, a lab, a hookah lounge, dance poles and TVs, plus rolling, smoking, edibles, vapes and bongs with effects.'
+  },
+  {
     slug: 'burger-shop',
     name: 'Burger Shop',
     repo: 'fs_burgershop',

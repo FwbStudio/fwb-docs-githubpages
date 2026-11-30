@@ -16,6 +16,10 @@ export const RESOURCE_PAGES: Record<string, ResourcePages> = {
     "exports": { "client": true, "server": true },
     "editableFiles": { "client": true, "server": true }
   },
+  "brownies": {
+    "editableFiles": { "client": true, "server": true },
+    "commonErrors": true
+  },
   "interact": {
     "installGuides": [
       { "text": "Replace Ox/Qb Target", "slug": "replace-target" }
