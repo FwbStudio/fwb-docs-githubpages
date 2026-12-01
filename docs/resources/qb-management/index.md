@@ -8,7 +8,8 @@ description: Preview QB Management by FWB Studio, a drop-in qb-management replac
   <h1 class="fwb-product-hero__title">QB Management</h1>
   <p class="fwb-product-hero__tagline">A complete redesign and drop-in replacement for qb-management: one tablet for job bosses, gang bosses and server admins, without breaking existing QBCore scripts.</p>
   <div class="fwb-product-hero__actions">
-    <a class="fwb-product-hero__buy" href="./overview">Overview</a>
+    <a class="fwb-product-hero__buy" href="https://fwbstudio.tebex.io/package/7848472" target="_blank" rel="noreferrer">Purchase on Tebex</a>
+    <a class="fwb-product-hero__docs" href="./overview">Overview</a>
     <a class="fwb-product-hero__docs" href="./installation">Installation</a>
     <a class="fwb-product-hero__docs" href="./configuration">Configuration</a>
   </div>

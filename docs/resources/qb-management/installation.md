@@ -5,6 +5,7 @@ description: Install QB Management on a FiveM QBCore server - replace the origin
 
 <div class="fwb-inline-cta">
   <a class="fwb-product-hero__buy" href="./">Preview</a>
+  <a class="fwb-product-hero__buy" href="https://fwbstudio.tebex.io/package/7848472" target="_blank" rel="noreferrer">Purchase on Tebex</a>
   <a class="fwb-product-hero__buy" href="./configuration">Configure</a>
 </div>
 

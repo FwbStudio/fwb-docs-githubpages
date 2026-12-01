@@ -5,6 +5,7 @@ description: QB Management features for FiveM QBCore servers - job and gang boss
 
 <div class="fwb-inline-cta">
   <a class="fwb-product-hero__buy" href="./">Preview</a>
+  <a class="fwb-product-hero__buy" href="https://fwbstudio.tebex.io/package/7848472" target="_blank" rel="noreferrer">Purchase on Tebex</a>
   <a class="fwb-product-hero__buy" href="./installation">Install</a>
 </div>
 
