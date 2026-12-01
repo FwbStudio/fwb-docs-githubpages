@@ -10,18 +10,26 @@ description: Install Brownies (fwb_brownies + fwb_rollsmoke) on FiveM — depend
 
 # Brownies — Installation
 
+## Download
+
+After buying, you get **two assets** in the [CFX portal](https://portal.cfx.re/assets/granted-assets) (Granted Assets). Download **both**: the shop needs the roll & smoke part for its items to be usable.
+
+| Asset in the portal | Folder in the zip |
+| :--- | :--- |
+| **[Script] Brownies Weed Shop** | `fwb_brownies` |
+| **[Script] Weed Roll & Smoke** | `fwb_rollsmoke` |
+
+---
+
 ## Dependencies
 
-| Resource | Required | Notes |
-| :--- | :--- | :--- |
-| `oxmysql` | Yes | The database. Both resources create their tables on first start. |
-| Framework | Yes | `es_extended`, `qb-core` or `qbx_core`, detected automatically. |
-| [`fwb_interact`](/resources/interact/) | Yes (Free) | Every spot in the business (shop, duty, menus, stock, stash, plants, lab, hookah, poles, TVs, doors) goes through it. **Press E** or **Target** is picked in fwb_interact itself. `cr_interact` works too. |
-| Inventory | Yes | See the [Overview](./overview) for the list. Vapes, bongs and lighters keep their charge in item data, so your inventory must keep data on items. |
-| `ox_lib` **or** `PolyZone` | Yes (one of them) | The zone engine that knows when a player is inside the business. **Auto** picks whichever runs; change it on the **Bridges** page. |
-| Target | Optional | `ox_target`, `qb-target` or `qtarget`, only if you pick **Target** in fwb_interact. |
-| `ox_lib` notify / progress bar | Optional | The built-in notify and progress bar are used by default. |
-| 3D sound resource | Optional | xSound, mx-surround, high_3dsounds, qs-3dsound or Sounity for TV sound. Built-in sound by default. See [Editable Files](./editable-files/client). |
+| Resource | Notes |
+| :--- | :--- |
+| `oxmysql` | The database. Both resources create their tables on first start. |
+| Framework | ESX, QBCore or Qbox, detected automatically. |
+| Inventory | One of the supported inventories, see the [Overview](./overview). |
+| [`fwb_interact`](/resources/interact/) (Free) | Every spot in the business goes through it. |
+| `ox_lib` or `PolyZone` | Knows when a player is inside the business. |
 
 ---
 
