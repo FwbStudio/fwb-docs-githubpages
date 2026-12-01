@@ -64,7 +64,7 @@ Admins open it with `/esx_society` (ACE `esx_society.admin`). Tabs:
 ## Main features
 
 - Every ESX job becomes a society at start, with a normal `society_<job>` account.
-- Society money always goes through the selected banking bridge (esx_addonaccount by default, 9 other banks supported, plus a custom template).
+- Society money stays in esx_addonaccount (`society_<job>`), like the original esx_society (plus a custom template).
 - Every deposit and withdrawal is checked and can never run twice.
 - Money wash with fixed or amount-based times, limits, an optional cut and recovery after a restart.
 - Management points as a sphere, an existing map prop or a placed prop, each with allowed ranks and allowed actions. Used through `fwb_interact` (Press E or Target is chosen in fwb_interact).

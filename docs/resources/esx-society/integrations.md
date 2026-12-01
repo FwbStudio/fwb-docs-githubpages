@@ -40,27 +40,21 @@ See also [Client exports](./exports/client) and [Server exports](./exports/serve
 
 ## Banking
 
-Society money always goes through the bank chosen in **Bridge > Society Banking**. Auto picks the first running bank in this order:
+Society money stays in **esx_addonaccount**, in the `society_<job>` account, the same account the original `esx_society` used. Banking scripts that show ESX company accounts read that same account, so they see the same balance.
 
-| Bank | Folder in `bridge/banking/` |
+| Bridge | Folder in `bridge/banking/` |
 | --- | --- |
 | esx_addonaccount (default) | `esx_addonaccount` |
-| Renewed-Banking | `Renewed-Banking` |
-| Wasabi Banking | `wasabi_banking` |
-| SD Banking | `sd_banking` |
-| FSG Banking | `fsg_banking` |
-| AK47 Banking | `ak47_banking` |
-| CRM Banking | `crm-banking` |
-| Kartik Banking | `kartik-banking` |
-| okokBanking | `okokBanking` |
-| fd_banking | `fd_banking` |
+| Your own storage | `custom` (disabled until you fill it in) |
 
 - Each job uses the account `society_<job>` unless a job script registered another account name.
 - Every deposit and withdrawal is checked by reading the balance again.
 - If the chosen bank is installed but stopped, money actions are blocked instead of quietly using another bank.
 - When a bank starts after `esx_society`, every society account is set up again.
 
-### Add a bank
+### Use another storage
+
+Only needed if your server keeps society money outside esx_addonaccount.
 
 1. Copy `bridge/banking/custom/` to `bridge/banking/<your_bank>/`.
 2. Fill in `label`, `resource`, `priority` (lower runs first in Auto), `detect`, `balance`, `add` and `remove` (and optionally `accountName` and `ensure`).

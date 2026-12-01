@@ -1,6 +1,6 @@
 ---
 title: ESX Society Installation | FWB Studio Docs
-description: Install ESX Society (FwB Management) on a FiveM ESX server - oxmysql, es_extended, esx_addonaccount or another bank, fwb_interact for management points, admin ACE and automatic database setup.
+description: Install ESX Society (FwB Management) on a FiveM ESX server - oxmysql, es_extended, esx_addonaccount, fwb_interact for management points, admin ACE and automatic database setup.
 ---
 
 <div class="fwb-inline-cta">
@@ -19,7 +19,7 @@ ESX Society replaces the standard `esx_society`. It keeps the same resource name
 | --- | --- | --- |
 | `oxmysql` | Yes | Database access |
 | `es_extended` | Yes | ESX jobs, grades, players and callbacks |
-| `esx_addonaccount` | Yes, unless you use another bank | Default bank for society money. See [supported banks](./integrations#banking) |
+| `esx_addonaccount` | Yes | Holds society money (`society_<job>`), like the original. See [Society money](./integrations#banking) |
 | [`fwb_interact`](/resources/interact/) | For management points | Free FwB resource. Management points in the world use it (Press E or Target is chosen in fwb_interact). `cr_interact` also works |
 | `esx_datastore` | Only for garage APIs | Only for scripts that use the standard society garage events |
 | [`fs_notify`](/resources/notify/) or `ox_lib` | Optional | Other notifications. The built-in notify is the default |

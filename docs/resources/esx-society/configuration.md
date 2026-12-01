@@ -82,7 +82,7 @@ Points are used through `fwb_interact` (or `cr_interact`). Press E or Target is 
 | --- | --- | --- |
 | Language | 10 languages | Applies right away to open tablets, messages and point labels |
 | Notify | Auto, Built-in, FS Notify, ESX notifications, ox_lib | Auto = the built-in notify (right middle of the screen) |
-| Society Banking | Auto or one bank | Auto uses the first running bank (esx_addonaccount first). See [Integrations](./integrations#banking) |
+| Society Banking | Auto, esx_addonaccount or custom | Auto uses esx_addonaccount; pick custom only if you filled in your own bridge. See [Integrations](./integrations#banking) |
 
 Changes on this tab apply right away. The screenshot was taken on QBCore; on ESX the notify row says "ESX notifications" and a **Society Banking** row is shown.
 
