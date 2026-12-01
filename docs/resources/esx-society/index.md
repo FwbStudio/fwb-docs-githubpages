@@ -1,14 +1,15 @@
 ---
 title: ESX Society Preview | FWB Studio Docs
-description: Preview the free ESX Society replacement (FwB Management) for FiveM ESX servers - boss tablet, employees, ranks and salaries, society banking, money washing, management points, themes and logging.
+description: Preview the ESX Society replacement (FwB Management) for FiveM ESX servers - boss tablet, employees, ranks and salaries, society banking, money washing, management points, themes and logging.
 ---
 
 <div class="fwb-product-hero">
-  <p class="fwb-product-hero__eyebrow">Free FiveM ESX Resource</p>
+  <p class="fwb-product-hero__eyebrow">FiveM ESX Resource</p>
   <h1 class="fwb-product-hero__title">ESX Society</h1>
   <p class="fwb-product-hero__tagline">A complete modern redesign and drop-in replacement for the standard esx_society: one tablet for bosses and admins, with employees, ranks, society money, money washing, management points and logs.</p>
   <div class="fwb-product-hero__actions">
-    <a class="fwb-product-hero__buy" href="./overview">Overview</a>
+    <a class="fwb-product-hero__buy" href="https://fwbstudio.tebex.io/package/7694521" target="_blank" rel="noreferrer">Purchase on Tebex</a>
+    <a class="fwb-product-hero__docs" href="./overview">Overview</a>
     <a class="fwb-product-hero__docs" href="./installation">Installation</a>
     <a class="fwb-product-hero__docs" href="./configuration">Configuration</a>
   </div>

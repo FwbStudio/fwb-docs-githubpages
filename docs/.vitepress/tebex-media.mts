@@ -7,6 +7,11 @@ export interface TebexMediaEntry {
 
 /** Scraped from fwbstudio.tebex.io — refresh with scripts/scrape-tebex-media.mjs */
 export const TEBEX_MEDIA: Record<string, TebexMediaEntry> = {
+  'esx-society': {
+    packageId: 7694521,
+    image: 'https://img.youtube.com/vi/mvuVCI2lAQI/maxresdefault.jpg',
+    videos: [{ title: 'FwB Management showcase (ESX, QBCore, Qbox)', youtubeId: 'mvuVCI2lAQI' }]
+  },
   bodybag: {
     packageId: 7426479,
     image: 'https://img.youtube.com/vi/Y5U4JeLOzuc/maxresdefault.jpg',

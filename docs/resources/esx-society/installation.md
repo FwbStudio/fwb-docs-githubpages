@@ -5,6 +5,7 @@ description: Install ESX Society (FwB Management) on a FiveM ESX server - oxmysq
 
 <div class="fwb-inline-cta">
   <a class="fwb-product-hero__buy" href="./">Preview</a>
+  <a class="fwb-product-hero__buy" href="https://fwbstudio.tebex.io/package/7694521" target="_blank" rel="noreferrer">Purchase on Tebex</a>
   <a class="fwb-product-hero__buy" href="./configuration">Configure</a>
 </div>
 
