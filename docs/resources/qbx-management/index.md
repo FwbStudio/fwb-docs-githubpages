@@ -8,7 +8,8 @@ description: Preview FwB Management for FiveM Qbox servers, a drop-in qbx_manage
   <h1 class="fwb-product-hero__title">Qbox Management</h1>
   <p class="fwb-product-hero__tagline">A complete redesign and drop-in replacement for qbx_management: one tablet for job and gang bosses and for server administration, built on qbx_core's own job and gang functions.</p>
   <div class="fwb-product-hero__actions">
-    <a class="fwb-product-hero__buy" href="./overview">Overview</a>
+    <a class="fwb-product-hero__buy" href="https://fwbstudio.tebex.io/package/7848474" target="_blank" rel="noreferrer">Purchase on Tebex</a>
+    <a class="fwb-product-hero__docs" href="./overview">Overview</a>
     <a class="fwb-product-hero__docs" href="./installation">Installation</a>
     <a class="fwb-product-hero__docs" href="./configuration">Configuration</a>
   </div>

@@ -5,6 +5,7 @@ description: Features of FwB Management for FiveM Qbox (qbx_management replaceme
 
 <div class="fwb-inline-cta">
   <a class="fwb-product-hero__buy" href="./">Preview</a>
+  <a class="fwb-product-hero__buy" href="https://fwbstudio.tebex.io/package/7848474" target="_blank" rel="noreferrer">Purchase on Tebex</a>
   <a class="fwb-product-hero__buy" href="./installation">Install</a>
 </div>
 
