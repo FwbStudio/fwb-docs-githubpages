@@ -50,11 +50,11 @@ Install the free [`fwb_interact`](/resources/interact/) and `ensure` it before `
 ## The society balance is unavailable or stays at zero
 
 ::: danger Cause
-The selected bank is not running, started too late, or the society account does not exist yet.
+esx_addonaccount is not running, started too late, or the society account does not exist yet.
 :::
 
 ::: tip Solution
-Check **Bridge > Society Banking**. With esx_addonaccount, start it before `esx_society` and make sure its SQL is installed; each job uses `society_<job>`. If a bank is picked by hand but stopped, money actions are blocked on purpose; start it or pick another one. When the bank starts later, the accounts are set up again on their own.
+Start `esx_addonaccount` before `esx_society` and make sure its SQL is installed; each job uses `society_<job>`. If esx_addonaccount (or your custom bridge) is stopped, money actions are blocked on purpose until it runs again. When it starts later, the accounts are set up again on their own.
 :::
 
 ## Creating a job fails: ESX job refresh is unavailable
