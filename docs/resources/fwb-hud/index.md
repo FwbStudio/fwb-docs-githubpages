@@ -9,7 +9,7 @@ description: HUD preview — customizable FiveM HUD and speedometer with 12 them
   <h1 class="fwb-product-hero__title">HUD</h1>
   <p class="fwb-product-hero__tagline">Customizable FiveM HUD & speedometer — 12 themes, drag-and-drop layout editor and a full in-game admin panel for ESX, QBCore, Qbox and Standalone.</p>
   <div class="fwb-product-hero__actions">
-    <a class="fwb-product-hero__buy" href="https://fwbstudio.tebex.io/" target="_blank" rel="noreferrer">Purchase on Tebex</a>
+    <a class="fwb-product-hero__buy" href="https://fwbstudio.tebex.io/package/7740849" target="_blank" rel="noreferrer">Purchase on Tebex</a>
     <a class="fwb-product-hero__docs" href="./overview">Overview</a>
     <a class="fwb-product-hero__docs" href="./installation">Installation</a>
   </div>

@@ -22,6 +22,11 @@ export const TEBEX_MEDIA: Record<string, TebexMediaEntry> = {
     image: 'https://img.youtube.com/vi/mvuVCI2lAQI/maxresdefault.jpg',
     videos: [{ title: 'FwB Management showcase (ESX, QBCore, Qbox)', youtubeId: 'mvuVCI2lAQI' }]
   },
+  'fwb-hud': {
+    packageId: 7740849,
+    image: 'https://img.youtube.com/vi/8REx-640Xyw/maxresdefault.jpg',
+    videos: [{ title: 'Showcase', youtubeId: '8REx-640Xyw' }]
+  },
   bodybag: {
     packageId: 7426479,
     image: 'https://img.youtube.com/vi/Y5U4JeLOzuc/maxresdefault.jpg',
