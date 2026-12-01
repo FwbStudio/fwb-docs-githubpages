@@ -1,105 +1,115 @@
 ---
 title: ESX Society Common Errors & FAQ | FWB Studio Docs
-description: Troubleshoot ESX Society installation, ACE access, targets, accounts, legacy job refresh, garage datastore, money wash, and logging on FiveM ESX servers.
+description: Fix common ESX Society (FwB Management) problems on FiveM ESX - resource not starting, admin ACE access, management points, society banking, job refresh, garage datastore, money wash and logging.
 ---
 
 # ESX Society — Common Errors & FAQ
 
-## The administration command says I do not have permission
+## The resource does not start ("Not started")
 
 ::: danger Cause
-The current player's license identifier does not have the configured ACE object.
+The console shows `[<name>] Not started: ...`. The folder is not named exactly `esx_society`, or the server does not run ESX, or it also runs `qb-core` / `qbx_core`.
 :::
 
 ::: tip Solution
-Copy the exact identifier line shown on the permission screen into `server.cfg`, then restart:
+Rename the folder to `esx_society` and use it on an ESX server only. On QBCore use `qb-management`, on Qbox use `qbx_management`.
+:::
+
+## The admin command says I have no access
+
+::: danger Cause
+Your identifier does not have the ACE set in Settings (default `esx_society.admin`).
+:::
+
+::: tip Solution
+Run `/esx_society`, press **Copy** on the card and paste the line into `server.cfg` on its own line, then restart (or run it in the live console):
 
 ```cfg
 add_ace identifier.license:YOUR_LICENSE esx_society.admin allow
 ```
 
-ACE protects only the administrator tablet. Boss access comes from the player's live ESX job and boss grade.
+ACE only protects the admin tablet. Boss access comes from the player's ESX job and a grade named `boss` or `owner`.
 :::
 
-## ESX job refresh is unavailable
+![Admin access needed card with the add_ace line and a Copy button](/images/management/16-admin-access.png)
 
-The running framework exposes neither a callable `ESX.RefreshJob()` nor `ESX.RefreshJobs()`, and no working compatibility handler is installed.
+## I changed the command or ACE and nothing happened
 
-Follow [Manual refresh compatibility](./installation#manual-refresh-compatibility) for older ESX versions. On current ESX, check framework startup errors and update ESX Society: its detector supports ordinary Lua functions and callable cross-resource references.
+Restart `esx_society`. The new command and ACE are used after the restart.
 
-## No supported target provider is running
+## Management points do nothing
 
 ::: danger Cause
-Neither `ox_target` nor `qb-target` was started before `esx_society`, or the selected provider is unavailable.
+`fwb_interact` (or `cr_interact`) is not running. The console prints: `fwb_interact is not running: management points cannot be used.`
 :::
 
 ::: tip Solution
-Install and start one target resource first; `ox_lib` and `ox_inventory` do not replace a target resource. Select **Auto** or the matching provider in **Bridge**, then restart `esx_society` so connected clients rebuild their targets.
+Install the free [`fwb_interact`](/resources/interact/) and `ensure` it before `esx_society`. Press E or Target is set in fwb_interact.
 :::
 
-## The society account is unavailable or remains at zero
+## The society balance is unavailable or stays at zero
 
 ::: danger Cause
-`esx_addonaccount` was not started first, its database table is missing, or the database user could not create the shared account.
+The selected bank is not running, started too late, or the society account does not exist yet.
 :::
 
 ::: tip Solution
-Start `esx_addonaccount` before `esx_society`, verify its SQL is installed, and confirm that the `society_<job>` shared account exists. Restart to synchronize the ESX jobs again.
+Check **Bridge > Society Banking**. With esx_addonaccount, start it before `esx_society` and make sure its SQL is installed; each job uses `society_<job>`. If a bank is picked by hand but stopped, money actions are blocked on purpose; start it or pick another one. When the bank starts later, the accounts are set up again on their own.
 :::
 
-## Garage callbacks fail or return no vehicles
+## Creating a job fails: ESX job refresh is unavailable
+
+Your ESX has neither `ESX.RefreshJob()` nor `ESX.RefreshJobs()`. Add the handler from [Manual refresh compatibility](./installation#manual-refresh-compatibility), or update ESX.
+
+## A player's new grade resets, or money and job changes for online players fail
 
 ::: danger Cause
-`esx_datastore` is missing, started too late, or the registered datastore name does not exist.
+The database user could not install the `esx_society_guard_player_state` trigger. The console shows `Player-state revision guard is unavailable.` Money and job changes for online players are then blocked.
 :::
 
 ::: tip Solution
-Start `esx_datastore` before the job resource and `esx_society`. Register the society with the correct datastore name, normally `society_<job>`. This resource keeps the original datastore-based garage behavior.
+Give the database user `TRIGGER` permission and restart.
 :::
 
-## A newly assigned grade resets after restart
+## A boss cannot add or remove ranks
+
+- Boss rank editing may be off: **Settings > Boss menu** (server) or the **Boss ranks** choice on the admin job page.
+- Bosses can only add ranks below their own and never add a boss rank.
+- A job can have at most 100 ranks, priority up to 1000.
+- Removing a rank with people on it also needs the fire / manage employee permission.
+
+## Garage callbacks return no vehicles
 
 ::: danger Cause
-A delayed ESX bulk save can overwrite a newer job mutation when the database account cannot install the player-state revision trigger.
+`esx_datastore` is missing, started too late, or the society's datastore does not exist.
 :::
 
 ::: tip Solution
-Grant the database user `TRIGGER` permission, restart, and confirm that `esx_society_guard_player_state` is installed. Online money and job mutations fail closed when this guard cannot be verified.
+Start `esx_datastore` before the job script and `esx_society`, and register the society with the right datastore name, normally `society_<job>`.
 :::
 
 ## Discord or FiveManage logs do not arrive
 
 ::: danger Cause
-The provider is incomplete: the Discord URL is missing, `fmsdk` is not running, or the custom bridge reports unavailable.
+The provider is not set up: no Discord webhook, `fmsdk` not running, or the custom bridge says it is not available.
 :::
 
 ::: tip Solution
-Select the intended provider in **Logs**. Add a valid Discord webhook, or start and configure `fmsdk`. For custom logging, implement `bridge/logging/custom/server.lua` and make `available()` return `true` only while ready.
+Pick the provider in the admin **Logs** tab. Add a valid Discord webhook, or start and set up `fmsdk`. For custom logging, fill in `bridge/logging/custom/server.lua` and make `available()` return `true`.
 :::
 
-## A legacy money-wash row requires manual review
+## A money wash is stuck "for operator review"
 
-::: danger Cause
-The old row was found in `crediting` state without an operation ID. A previous payout cannot be proven safely.
-:::
+If the server stopped in the middle of a payout and the result cannot be proven, the wash is not paid automatically, so it can never be paid twice. The console names the wash IDs. Check them in the database before doing anything by hand.
 
-::: tip Solution
-Review the row and use one server-console command:
+## Can I run the original esx_society too?
 
-```text
-esx_society_reconcile_wash <id> retry
-esx_society_reconcile_wash <id> discard
-```
-:::
+No. This resource replaces it and needs the `esx_society` name.
 
-## Can I run the original `esx_society` too?
+## Does it manage society stock or items?
 
-No. This resource is the replacement and must own the exact `esx_society` folder and resource name.
-
-## Does this resource manage stock inventories?
-
-No. The registration `inventory` argument is retained as compatibility metadata. Use a dedicated stock resource for item storage.
+No. The `inventory` value of a society registration is only kept for compatibility. Use a stock or storage script for items.
 
 ## Need more help?
 
-Join the [FWB Studio Discord](https://discord.gg/fwbstudio) and include the full server-console error, ESX version, and selected providers.
+Join the [FWB Studio Discord](https://discord.gg/fwbstudio) and send the full console error, your ESX version and the providers picked in the Bridge tab.

@@ -1,86 +1,180 @@
 ---
 title: ESX Society Configuration | FWB Studio Docs
-description: Configure ESX Society in game for FiveM ESX, including providers, access points, money washing, logging, ACE access, and placement presets.
+description: Configure ESX Society (FwB Management) in game on FiveM ESX - jobs and ranks, boss rank editing, management points, society banking, notify, language, themes, logging, money wash and placement defaults.
 ---
+
+<div class="fwb-inline-cta">
+  <a class="fwb-product-hero__buy" href="./">Preview</a>
+  <a class="fwb-product-hero__buy" href="./installation">Install</a>
+</div>
 
 # ESX Society — Configuration
 
-The redesigned ESX Society is configured from its administration tablet. Open `/esx_society` after adding your identifier ACE.
+Everything is set in the admin tablet. Open it with `/esx_society` after adding your ACE line (see [Installation](./installation)). There is no config file to edit; `config/config.lua` is only a comment and is not loaded.
 
-::: info About `config/config.lua`
-`config/config.lua` is intentionally a readable command hint only. It is not loaded by `fxmanifest.lua` and contains no runtime configuration table.
-:::
+The only files you may want to edit are in `bridge/` (unlocked):
+
+| File | What it holds |
+| --- | --- |
+| `bridge/themes.lua` | The theme list and the default theme |
+| `bridge/management_setup/defaults.lua` | Placement defaults and prop presets for management points |
+| `bridge/banking/<bank>/server.lua` | Banking bridges (copy `custom` to add a bank) |
+| `bridge/notify/*` | Notify bridges |
+| `bridge/logging/*` | Discord, FiveManage and custom logging |
+| `bridge/events/server.lua` | Hooks for your own code after an action (see [Server exports](./exports/server#event-hooks)) |
+| `locales/*.lua` | Translations |
+
+Restart `esx_society` after editing a bridge file.
 
 ## Jobs
 
-The **Jobs** tab can search, sort, create, rename, and delete ESX jobs. Open a job row to manage its ranks and access points. Job IDs use lowercase letters, numbers, and underscores; labels may contain normal display text.
+![Admin Jobs tab with a searchable list of jobs, their internal ID, type and rank count](/images/management/10-admin-jobs.png)
 
-Deleting a rank demotes assigned employees by one available rank. If no lower rank exists, they are moved to the configured unemployed fallback. Deleting a job removes its ranks and moves all assigned employees to rank `0` of the fallback job before the job is removed.
+The **Jobs** tab searches, sorts, creates and opens every ESX job. Job IDs use lowercase letters, numbers and underscores.
+
+On a job page you can:
+
+- add, edit and delete ranks (priority, label, internal ID, salary);
+- rename the job (**Edit label**);
+- add management points (**Access points**);
+- remove every employee (**Fire employees**);
+- delete the job (employees move to rank 0 of the unemployed fallback job first);
+- choose boss rank editing for this job: **server default**, **allowed** or **not allowed**.
+
+![Admin job page for Burger Shot with ranks, Access points, Edit label, Fire employees, Delete job and the Boss ranks selector](/images/management/11-admin-job-ranks.png)
+
+Deleting a rank moves its members down one rank, or to the unemployed fallback job when it was the lowest rank. Creating a rank on a used priority shows the same move-up warning as the boss tablet.
+
+## Management points
+
+A management point is where bosses open the tablet in the world. Three kinds:
+
+| Kind | What it is |
+| --- | --- |
+| **Sphere** | An invisible area with a radius |
+| **Existing prop** | Attached to a prop that is already on the map |
+| **Place prop** | Spawns a prop you place, which stays after restarts |
+
+Each point has its allowed ranks (all ranks by default) and its allowed actions:
+
+| Action | Lets the user |
+| --- | --- |
+| Deposit funds | Add personal money to the business account |
+| Withdraw funds | Take money from the business account |
+| View transactions | See completed deposits and withdrawals |
+| Wash money | Queue dirty money |
+| View money washes | See pending washes |
+| Hire employees | Find and hire nearby players |
+| Fire employees | Remove employees from the job |
+| Manage employee ranks | Promote or demote lower-ranked employees |
+| Manage salaries | Change salaries for ranks below their own |
+| Manage grade labels | Rename lower-ranked grades |
+
+Creating jobs is always admin-only. Every action is checked again on the server against the player's live job, rank, the point's permissions and the distance.
+
+Points are used through `fwb_interact` (or `cr_interact`). Press E or Target is set in fwb_interact, not here.
 
 ## Bridge
 
-| Provider | Choices | Notes |
-| --- | --- | --- |
-| Language | English | Selects one of the ten bundled tablet, menu, target, placement, and notification translations |
-| Notifications | Auto, `fs_notify`, ESX, `ox_lib` | Auto prefers `fs_notify`, then ESX; `ox_lib` is optional |
-| Target | Auto, `ox_target`, `qb-target` | Needed only for in-world management points |
-| Zone engine | Auto, `ox_lib`, PolyZone | Optional area workflows; not a hard dependency |
+![Bridge tab with the Language and Notify choices, the notify resources found and the placement prop presets](/images/management/13-bridge.png)
 
-Restart `esx_society` after changing target or zone providers so connected clients rebuild their registrations consistently. Notification-provider changes apply immediately.
+| Choice | Options | Notes |
+| --- | --- | --- |
+| Language | 10 languages | Applies right away to open tablets, messages and point labels |
+| Notify | Auto, Built-in, FS Notify, ESX notifications, ox_lib | Auto = the built-in notify (right middle of the screen) |
+| Society Banking | Auto or one bank | Auto uses the first running bank (esx_addonaccount first). See [Integrations](./integrations#banking) |
+
+Changes on this tab apply right away. The screenshot was taken on QBCore; on ESX the notify row says "ESX notifications" and a **Society Banking** row is shown.
 
 ### Languages
 
-English is the default language in the **Bridge** tab. The resource includes English, Arabic, Dutch, French, German, Polish, Brazilian Portuguese, Russian, Spanish, and Turkish.
-
-Changing the language applies immediately to open tablets and notifications. Existing management target handles are removed and registered again with translated labels on every connected client; a language change does not require a resource restart. This is a single small event initiated by an administrator, not a polling loop or per-player request.
-
-Additional translations can be added as unlocked files under `locales/`. Copy `locales/en.lua`, translate every value without changing its key, register a unique locale code, and restart `esx_society` once to load the new file. A valid registered locale automatically appears in the Bridge language selector. Missing entries safely fall back to English.
+English (default), Arabic, Dutch, French, German, Polish, Brazilian Portuguese, Russian, Spanish and Turkish. To add one, copy `locales/en.lua`, translate the values (keep the keys), give it a new locale code and restart once. It then shows in the language list. Missing lines fall back to English.
 
 ## Logs
 
-The administrator **Logs** tab supports:
+The admin **Logs** tab picks where admin and management activity goes:
 
-- **Discord** — paste the administrator webhook URL.
-- **FiveManage** — select FiveManage and set the dataset name. The API key remains configured through `fmsdk`.
-- **Custom** — implement the unlocked adapter in `bridge/logging/custom/server.lua`.
+- **Discord** – paste a webhook URL.
+- **FiveManage** – needs `fmsdk`; set the dataset name (default `esx_society`). The API key stays in fmsdk.
+- **Custom** – fill in `bridge/logging/custom/server.lua`.
 
-Administrator activity is external-only and is not stored in a browsable audit table. Actor and target identifiers may be logged, but player IP identifiers, IP fields, and IP-shaped metadata are removed before a provider receives an entry.
+Auto uses FiveManage when it is running, otherwise Discord. Player IP identifiers and IP-like values are removed before any log is sent.
 
-Each business boss may add up to ten private Discord destinations from the boss-menu **Logs** page. Every destination can independently subscribe to deposits, withdrawals, money wash, employee hires/removals/rank changes, rank and salary settings, uniforms, access points, webhook changes, and job settings.
+Each business can also add up to 10 of its own Discord webhooks on the boss **Logs** page. Each webhook picks its events: deposits, withdrawals, money wash, employee hires, employee removals, employee rank changes, rank and salary settings, management access points, webhook changes and job settings.
+
+![Business logs page with two Discord webhooks of 10 and an Add webhook button](/images/management/09-business-logs.png)
 
 ## Settings
 
+![Settings tab with admin command, ACE permission, unemployed fallback and debug logging](/images/management/14-settings.png)
+
+The screenshot was taken on QBCore. On ESX the command and ACE are `esx_society` / `esx_society.admin`, and the Jobs rows (Job source, Old boss menu spots) are not there.
+
 | Setting | Default | Purpose |
 | --- | --- | --- |
-| Admin command | `esx_society` | Opens the administration tablet |
-| ACE permission | `esx_society.admin` | Controls administrator access |
-| Unemployed fallback | `unemployed` | Receives employees removed by rank or job deletion |
-| Money-wash rule | Fixed duration | Uses one duration for each new request |
-| Fixed duration | 60 minutes | Queue duration in fixed mode |
-| Amount block | 1,000 | Amount used as one timing block in amount mode |
-| Time per amount | 5 minutes | Processing time for each amount block |
-| Request range | 100–100,000 | Inclusive minimum and maximum wash amount |
+| Admin command | `esx_society` | Opens the admin tablet |
+| ACE permission | `esx_society.admin` | Who may open the admin tablet |
+| Unemployed fallback | `unemployed` | Job (rank 0) for employees removed by a rank or job delete |
+| Debug logging | Off | Shows routine start and provider messages in the console. Warnings and errors always show |
+| Boss rank editing | On | Bosses may add and remove ranks below their own. Each job can override it |
+| Default theme | FwB | The tablet theme for everyone on the server |
 
-Changing the admin command registers the new command for the current runtime. Restart the resource after changing command or ACE settings to ensure one clean, predictable entry point.
+Restart `esx_society` after changing the command or ACE.
 
-## Management access points
+### Money wash
 
-An administrator can create three point types:
+| Setting | Default | Purpose |
+| --- | --- | --- |
+| Processing rule | Fixed duration | Fixed duration, or time per amount |
+| Fixed time | 60 minutes | Wait time in fixed mode |
+| Amount block / Time per amount | 1,000 / 5 minutes | In amount mode: each block of this amount adds this time |
+| Minimum / Maximum amount | 100 / 100,000 | Allowed request range |
+| Dirty money type | Money account (`black_money`) | Or an item with its worth in metadata, or an item where 1 item = $1 |
+| Maximum bag worth | 1,000 | For metadata bags; partial bags are given back as change |
+| Cut percentage | 0 | Part of the payout that is kept back |
+| Cut destination | Destroy | Destroy the cut or pay it to another society |
 
-- **Sphere** — an invisible target area with a configurable radius.
-- **Existing prop** — attaches a target to a detected map entity.
-- **Placed prop** — creates a persistent prop and registers a local-entity target.
+Washes in the queue survive a restart and are paid when they are ready.
 
-Each point can allow every grade or selected grades, and can independently permit deposits, withdrawals, transaction history, money washing, money-wash history, hiring, firing, employee rank changes, salaries, grade labels, and uniforms.
+![Money wash page with pending total, queue form and the list of queued washes](/images/management/08-money-wash.png)
 
-All actions are revalidated by the server against the player's current ESX job, grade, stored point permissions, and distance. Existing and placed props use local-entity targets; only sphere points register sphere targets. No permanent proximity loop is used.
+### Placement defaults
 
-## Editable placement defaults
+Settings also holds the sphere radius (default, minimum, maximum, wheel step), the creator camera speeds and the placed-prop movement speeds. **Restore bridge defaults** goes back to the values in `bridge/management_setup/defaults.lua`.
 
-Edit the unlocked file:
+That file holds:
 
-```text
-bridge/management_setup/defaults.lua
+| Value | Default |
+| --- | --- |
+| Sphere radius | 0.75 (min 0.25, max 5.00, wheel step 0.05) |
+| Default prop | `prop_laptop_01a` |
+| Prop presets | Laptop terminal, Desktop monitor, Desktop computer, Counter terminal, Custom model |
+
+Add a preset as `{ model = 'prop_name', label = 'Name in the UI', lodDistance = 250 }`. Keep the `custom` row if admins should be able to type any model.
+
+## Themes
+
+The admin picks the theme in **Settings > Appearance > Default theme**. That theme is used for everyone; players have no theme switch.
+
+| Theme | Look |
+| --- | --- |
+| **FwB** (default) | Dark with teal |
+| **Dark Grey** | Dark with grey |
+| **White** | Light tablet with dark text |
+| **Fluid Glass** | See-through glass; the selected menu item glides to the next one |
+
+![Boss tablet in the Fluid Glass theme](/images/management/18-theme-fluid-glass.png)
+
+To add a theme, open `bridge/themes.lua`, copy a block, give it a new `id` and `label`, pick a `style` (`dark`, `light` or `glass`) and an `accent` colour, then restart. Every block there shows in the theme list. `default` sets the theme used until the admin picks one.
+
+```lua
+ManagementThemes = {
+    default = 'fwb',
+    list = {
+        { id = 'fwb',      label = 'FwB',         style = 'dark',  accent = '#2dd4bf' },
+        { id = 'darkgrey', label = 'Dark Grey',   style = 'dark',  accent = '#a1a1aa' },
+        { id = 'white',    label = 'White',       style = 'light', accent = '#0f766e' },
+        { id = 'glass',    label = 'Fluid Glass', style = 'glass', accent = '#5eead4' },
+    },
+}
 ```
-
-It contains the default sphere radius (`0.75`), minimum and maximum radius, mouse-wheel step, creator camera speeds, placed-prop movement speeds, rotation step, model loading limits, existing-prop priorities, and the prop preset list. Restart `esx_society` after editing this bridge file.

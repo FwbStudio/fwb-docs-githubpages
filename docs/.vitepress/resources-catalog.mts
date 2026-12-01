@@ -133,7 +133,25 @@ export const RESOURCES: ResourceEntry[] = [
     audited: true,
     seoKeywords: 'FiveM ESX society boss management script',
     tagline: 'A modern ESX-only replacement for society accounts, employees, ranks, boss menus, and money washing.',
-    videos: [{ title: 'ESX Society showcase', youtubeId: 'mvuVCI2lAQI' }]
+    videos: [{ title: 'FwB Management showcase (ESX, QBCore, Qbox)', youtubeId: 'mvuVCI2lAQI' }]
+  },
+  {
+    slug: 'qb-management',
+    name: 'QB Management [QBCore]',
+    repo: 'qb-management',
+    category: 'scripts',
+    seoKeywords: 'FiveM QBCore qb-management boss menu gang menu replacement jobs ranks society money wash',
+    tagline: 'A drop-in qb-management replacement: boss and gang tablet for employees, ranks, society money and money washing on QBCore.',
+    videos: [{ title: 'FwB Management showcase (ESX, QBCore, Qbox)', youtubeId: 'mvuVCI2lAQI' }]
+  },
+  {
+    slug: 'qbx-management',
+    name: 'Qbox Management [Qbox]',
+    repo: 'qbx_management',
+    category: 'scripts',
+    seoKeywords: 'FiveM Qbox qbx_management boss menu gang menu replacement jobs ranks society money wash',
+    tagline: 'A drop-in qbx_management replacement: boss and gang tablet for employees, ranks, society money and money washing on Qbox.',
+    videos: [{ title: 'FwB Management showcase (ESX, QBCore, Qbox)', youtubeId: 'mvuVCI2lAQI' }]
   },
   {
     slug: 'fraud-v1',

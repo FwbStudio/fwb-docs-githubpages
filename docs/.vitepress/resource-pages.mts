@@ -93,6 +93,20 @@ export const RESOURCE_PAGES: Record<string, ResourcePages> = {
     "integrations": true,
     "commonErrors": true
   },
+  "qb-management": {
+    "configuration": true,
+    "commands": true,
+    "exports": { "client": true, "server": true },
+    "integrations": true,
+    "commonErrors": true
+  },
+  "qbx-management": {
+    "configuration": true,
+    "commands": true,
+    "exports": { "client": true, "server": true },
+    "integrations": true,
+    "commonErrors": true
+  },
   "fraud-v1": {
     "audited": true,
     "configuration": true,

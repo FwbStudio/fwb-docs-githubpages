@@ -1,13 +1,13 @@
 ---
 title: ESX Society Client Exports | FWB Studio Docs
-description: Client exports for opening and extending the ESX Society boss menu on FiveM ESX servers.
+description: Client exports of ESX Society (FwB Management) for FiveM ESX - open the boss tablet from your job scripts and add boss menu items.
 ---
 
-# Client Exports
+# ESX Society — Client Exports
 
 ::: details OpenBossMenu
 
-Opens the redesigned boss interface for a society. The server verifies that the local player currently manages the requested ESX job.
+Opens the boss tablet for a society. The server checks that the local player is a boss of that ESX job.
 
 ```lua
 exports['esx_society']:OpenBossMenu(society, close, options)
@@ -15,13 +15,13 @@ exports['esx_society']:OpenBossMenu(society, close, options)
 
 | Name | Type | Required | Notes |
 | --- | --- | --- | --- |
-| `society` | `string` | Yes | Lowercase ESX job or society name |
+| `society` | `string` | Yes | ESX job name (lowercase letters, numbers, `_`) |
 | `close` | `function` or `nil` | No | Called when the menu closes |
-| `options` | `table` or `nil` | No | Enables or disables compatible boss-menu sections |
+| `options` | `table` or `nil` | No | Turns boss menu sections on or off |
 
-Supported option keys are `checkBal`, `withdraw`, `deposit`, `wash`, `employees`, `salary`, `grades`, and `uniforms`. Omitted keys use the standard defaults; uniforms are disabled by default.
+Option keys: `checkBal`, `withdraw`, `deposit`, `wash`, `employees`, `salary`, `grades`. A key you leave out stays on.
 
-Returns `true` when the request is accepted locally, otherwise `false`. Server authorization still decides whether the menu opens.
+Returns `true` when the request was sent, `false` when the society name is invalid. The server still decides whether the tablet opens.
 
 ```lua
 exports['esx_society']:OpenBossMenu('mechanic', function(data, menu)
@@ -29,11 +29,10 @@ exports['esx_society']:OpenBossMenu('mechanic', function(data, menu)
 end, {
     wash = false,
     grades = true,
-    uniforms = false,
 })
 ```
 
-The standard event remains supported:
+The original client event also works:
 
 ```lua
 TriggerEvent('esx_society:openBossMenu', 'mechanic', nil, { wash = false })
@@ -43,7 +42,7 @@ TriggerEvent('esx_society:openBossMenu', 'mechanic', nil, { wash = false })
 
 ::: details AddBossMenuItem
 
-Adds a custom compatibility item to the boss-menu context definition.
+Adds a custom item to the boss menu definition (kept for scripts written for the original esx_society).
 
 ```lua
 local itemId = exports['esx_society']:AddBossMenuItem({
@@ -54,18 +53,18 @@ local itemId = exports['esx_society']:AddBossMenuItem({
 })
 ```
 
-Returns the normalized item ID, or `false` when the argument is not a table.
+Returns the item ID (`id`, else `name`, else a number), or `false` when the argument is not a table.
 
 :::
 
 ::: details RemoveBossMenuItem
 
-Removes a custom item registered with `AddBossMenuItem`.
+Removes an item added with `AddBossMenuItem`.
 
 ```lua
-local removed = exports['esx_society']:RemoveBossMenuItem('company_reports')
+exports['esx_society']:RemoveBossMenuItem('company_reports')
 ```
 
-Returns `true` after removing the stored ID.
+Returns `true`.
 
 :::

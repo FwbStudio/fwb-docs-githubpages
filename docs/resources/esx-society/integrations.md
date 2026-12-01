@@ -1,76 +1,101 @@
 ---
 title: ESX Society Integrations & Compatibility | FWB Studio Docs
-description: Integrate the ESX Society replacement with FiveM ESX jobs, addon accounts, datastore garages, targets, notifications, logging, and existing scripts.
+description: ESX Society (FwB Management) integrations on FiveM ESX - original esx_society events and callbacks, banking bridges, inventories for money wash items, fwb_interact, notify and logging.
 ---
 
-# Integrations & Compatibility
+# ESX Society — Integrations
 
-The resource is a complete visual and operational redesign, but it deliberately retains the standard ESX Society integration surface for existing job scripts.
+## Original esx_society surface
 
-## Standard ESX Society surface
-
-Existing scripts can continue using these established entry points.
+Scripts written for the original `esx_society` keep working.
 
 ### Events
 
-- `esx_society:registerSociety`
-- `esx_society:getSociety`
-- `esx_society:getSocieties`
-- `esx_society:checkSocietyBalance`
-- `esx_society:withdrawMoney`
-- `esx_society:depositMoney`
-- `esx_society:washMoney`
-- `esx_society:putVehicleInGarage`
-- `esx_society:removeVehicleFromGarage`
-- Client event: `esx_society:openBossMenu`
+| Event | Side |
+| --- | --- |
+| `esx_society:registerSociety` | Server |
+| `esx_society:getSociety` | Server |
+| `esx_society:getSocieties` | Server |
+| `esx_society:checkSocietyBalance` | Server (from client) |
+| `esx_society:withdrawMoney` | Server (from client) |
+| `esx_society:depositMoney` | Server (from client) |
+| `esx_society:washMoney` | Server (from client) |
+| `esx_society:putVehicleInGarage` | Server |
+| `esx_society:removeVehicleFromGarage` | Server |
+| `esx_society:openBossMenu` | Client |
 
 ### Server callbacks
 
-- `esx_society:isBoss`
-- `esx_society:getSocietyMoney`
-- `esx_society:getEmployees`
-- `esx_society:getJob`
-- `esx_society:setJob`
-- `esx_society:setJobSalary`
-- `esx_society:setJobLabel`
-- `esx_society:setJobUniform`
-- `esx_society:getOnlinePlayers`
-- `esx_society:getVehiclesInGarage`
+`esx_society:isBoss`, `esx_society:getSocietyMoney`, `esx_society:getEmployees`, `esx_society:getJob`, `esx_society:setJob`, `esx_society:setJobSalary`, `esx_society:setJobLabel`, `esx_society:setJobUniform`, `esx_society:getOnlinePlayers`, `esx_society:getVehiclesInGarage`.
 
-Classic `ESX.TriggerServerCallback` and current ESX `xLib.callback` transports are supported. The boss-menu close context supports current `ESX.OpenContext` and the older `ESX.UI.Menu` callback shape.
+Both the classic `ESX.TriggerServerCallback` and the current ESX `xLib.callback` work. Close callbacks work with the current ESX context menu and the older `ESX.UI.Menu`.
 
-::: warning Validate external mutations
-Do not pass untrusted NUI data directly to money, employee, salary, or garage mutation events. External resources must validate their own intent and inputs.
-:::
+Money, employee and salary events still check that the player is a boss of that job, with the same rules as the tablet.
 
-## Shared accounts
+### Garage
 
-Society balances always use `esx_addonaccount`. At startup, each ESX job is provisioned with `society_<job>` unless an explicit registration supplies another account name. Running the original `esx_society` beside this resource is unsupported.
+The garage events use `esx_datastore` like the original: `getVehiclesInGarage` reads the `garage` list, `putVehicleInGarage` adds a vehicle and `removeVehicleFromGarage` removes the first matching plate. Start `esx_datastore` first and make sure the society's datastore exists.
 
-## Garage compatibility
+See also [Client exports](./exports/client) and [Server exports](./exports/server).
 
-The standard garage APIs use `esx_datastore`:
+## Banking
 
-- `esx_society:getVehiclesInGarage` reads the `garage` array.
-- `esx_society:putVehicleInGarage` appends a vehicle.
-- `esx_society:removeVehicleFromGarage` removes the first matching plate.
+Society money always goes through the bank chosen in **Bridge > Society Banking**. Auto picks the first running bank in this order:
 
-Install and start `esx_datastore`, and ensure the registered society datastore exists, before using these APIs. The resource does not add a separate garage system.
+| Bank | Folder in `bridge/banking/` |
+| --- | --- |
+| esx_addonaccount (default) | `esx_addonaccount` |
+| Renewed-Banking | `Renewed-Banking` |
+| Wasabi Banking | `wasabi_banking` |
+| SD Banking | `sd_banking` |
+| FSG Banking | `fsg_banking` |
+| AK47 Banking | `ak47_banking` |
+| CRM Banking | `crm-banking` |
+| Kartik Banking | `kartik-banking` |
+| okokBanking | `okokBanking` |
+| fd_banking | `fd_banking` |
 
-## Targets and zones
+- Each job uses the account `society_<job>` unless a job script registered another account name.
+- Every deposit and withdrawal is checked by reading the balance again.
+- If the chosen bank is installed but stopped, money actions are blocked instead of quietly using another bank.
+- When a bank starts after `esx_society`, every society account is set up again.
 
-`ox_target` and `qb-target` are supported for management points. Existing and placed props are registered as local-entity targets; sphere access points use sphere targets. `ox_lib` and PolyZone are optional zone engines and are not manifest dependencies.
+### Add a bank
 
-## Notifications
+1. Copy `bridge/banking/custom/` to `bridge/banking/<your_bank>/`.
+2. Fill in `label`, `resource`, `priority` (lower runs first in Auto), `detect`, `balance`, `add` and `remove` (and optionally `accountName` and `ensure`).
+3. `add` and `remove` must return `true` only when the money really moved.
+4. Restart `esx_society` and pick the bank in **Bridge**.
 
-Auto detection prefers `fs_notify`, then ESX notifications. `ox_lib` may be selected when installed.
+## Inventories (money wash items)
+
+By default dirty money is the ESX `black_money` account. When an admin sets the money wash to an item instead, the item is taken from the running inventory: `ox_inventory`, `qs-inventory`, `codem-inventory`, `ak47_inventory`, `qb-inventory`, `ps-inventory`, `lj-inventory` or `pappu-inventorynp`, otherwise the normal ESX inventory. It follows ESX's own `CustomInventory` setting when one is set.
+
+## Interaction (fwb_interact)
+
+Management points are used through [`fwb_interact`](/resources/interact/) (free). `cr_interact` works too; when both run, `fwb_interact` is used. ESX Society adds no other interaction (no ox_target / qb-target bridge). Press E or Target is chosen in fwb_interact for all scripts at once.
+
+Points are added again when the interact resource restarts and when the language or point settings change.
+
+## Notify
+
+| Choice | Notes |
+| --- | --- |
+| Built-in (Auto) | Own toast at the right middle of the screen |
+| FS Notify | Needs [`fs_notify`](/resources/notify/) |
+| ESX notifications | `esx:showNotification` |
+| ox_lib | Needs `ox_lib` |
 
 ## Logging
 
-- **Discord:** built-in webhook delivery configured in the administrator Logs tab.
-- **FiveManage:** delivered through `fmsdk`, which manages its API key and batching.
-- **Custom:** implement `bridge/logging/custom/server.lua` and return `true` from `available()` while ready.
+| Provider | Notes |
+| --- | --- |
+| Discord | Built in, webhook set in the admin **Logs** tab |
+| FiveManage | Through `fmsdk` (API key stays in fmsdk) |
+| Custom | Fill in `bridge/logging/custom/server.lua` and make `available()` return `true` when your logger is ready |
+
+Player IP identifiers and IP-like values are removed before any provider gets an entry. Each business can also send its own activity to up to 10 Discord webhooks.
 
 ## Uniforms
 
-Uniform callbacks remain available for compatible skin resources. Enable the `uniforms` boss-menu option only when the server has the required appearance workflow.
+The `esx_society:setJobUniform` callback is still there for skin scripts that use it. The boss tablet has no uniform page of its own.
