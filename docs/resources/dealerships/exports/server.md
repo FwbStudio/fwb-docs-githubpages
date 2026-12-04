@@ -1,6 +1,6 @@
 ---
 title: Dealership Creator Server Exports | FWB Studio Docs
-description: Server-side exports for Dealership Creator on FiveM (ESX / QBCore / Qbox) — GenerateVehiclePlate, PlateExists, GetVehicleOwner, IsVehicleOwnedBy, GiveVehicle, dealerships and prices, shop accounts, finance, test drives and hooks.
+description: Server-side exports for Dealership Creator on FiveM (ESX / QBCore / Qbox) — GenerateVehiclePlate, PlateAlreadyExists, GetVehicleOwner, IsVehicleOwnedBy, GiveVehicle, dealerships and prices, shop accounts, finance, test drives and hooks.
 ---
 
 # Server Exports
@@ -27,11 +27,11 @@ local plate = exports.fwb_dealerships:GenerateVehiclePlate()  -- 'AB 123', or ni
 ```
 :::
 
-::: details PlateExists
+::: details PlateAlreadyExists
 Is this plate already on an owned vehicle?
 
 ```lua
-if exports.fwb_dealerships:PlateExists('AB 123') then ... end
+if exports.fwb_dealerships:PlateAlreadyExists('AB 123') then ... end
 ```
 :::
 
