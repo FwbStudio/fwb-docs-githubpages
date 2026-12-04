@@ -27,6 +27,7 @@ Works on **ESX**, **QBCore** and **Qbox**, detected automatically.
 | Frameworks | ESX, QBCore, Qbox |
 | Admin command | `/fwb_dealerships` (renamable) |
 | Database | `oxmysql`, tables made on first start |
+| Languages | English, German, French, Spanish, Portuguese (Brazil), Dutch, Italian, Polish, Turkish (Settings → Bridges → Language; add your own in `locale/`) |
 
 ---
 
