@@ -1,6 +1,6 @@
 ---
 title: Dealership Creator Server Exports | FWB Studio Docs
-description: Server-side exports for Dealership Creator on FiveM (ESX / QBCore / Qbox) — GenerateVehiclePlate, PlateAlreadyExists, GetVehicleOwner, IsVehicleOwnedBy, GiveVehicle, dealerships and prices, shop accounts, finance, test drives and hooks.
+description: Server-side exports for Dealership Creator on FiveM (ESX / QBCore / Qbox) — GenerateVehiclePlate, PlateAlreadyExists, GetVehicleOwner, IsVehicleOwnedBy, GiveVehicle, dealerships, prices, stock, staff, sales, shop accounts, finance, test drives and hooks.
 ---
 
 # Server Exports
@@ -102,6 +102,14 @@ local data = exports.fwb_dealerships:GetVehicleData('adder')  -- { model, label,
 
 ## Shop Accounts
 
+::: details GetShopMoney
+The money in a player-owned dealership's account, or `nil` when it isn't player-owned.
+
+```lua
+local balance = exports.fwb_dealerships:GetShopMoney('pdm')
+```
+:::
+
 ::: details AddShopMoney / RemoveShopMoney
 Money in or out of a player-owned dealership's account (taxes, fines, rewards). It shows in the boss menu's account log with your reason.
 
@@ -115,7 +123,84 @@ Both return `false` when the dealership is not player-owned.
 
 ---
 
+## Staff
+
+For player-owned dealerships. `who` can be a server id or an identifier.
+
+::: details IsEmployee
+The player's rank at the dealership, or `false`. The owner's rank id is `'owner'`.
+
+```lua
+local rank = exports.fwb_dealerships:IsEmployee(who, 'pdm')  -- { id, label, boss } or false
+```
+:::
+
+::: details HasPermission
+May the player do this at the dealership? Permissions: `sell`, `finance`, `testdrive`, `display`, `orders`, `discounts`, `announce`. Bosses and the owner may do everything.
+
+```lua
+if exports.fwb_dealerships:HasPermission(src, 'pdm', 'orders') then ... end
+```
+:::
+
+::: details GetEmployees
+Everyone who works at the dealership, the owner first. `nil` when it isn't player-owned.
+
+```lua
+local staff = exports.fwb_dealerships:GetEmployees('pdm')
+-- { { identifier, name, rank, rankLabel, onDuty }, ... }
+```
+:::
+
+---
+
+## Stock
+
+For dealerships with limited stock. On unlimited stock, or for a car the shop doesn't sell, `GetVehicleStock` gives `nil` and the others give `false`.
+
+::: details GetVehicleStock / AddStock / RemoveStock / SetStock
+```lua
+local have = exports.fwb_dealerships:GetVehicleStock('pdm', 'adder')
+exports.fwb_dealerships:AddStock('pdm', 'adder', 2)     -- returns the new count
+exports.fwb_dealerships:RemoveStock('pdm', 'adder', 1)  -- never below 0
+exports.fwb_dealerships:SetStock('pdm', 'adder', 5)
+```
+The shop's "n left" updates for everyone.
+:::
+
+---
+
+## Sales
+
+::: details GetSalesHistory / GetTotalSales
+```lua
+local last = exports.fwb_dealerships:GetSalesHistory('pdm', 20)  -- newest first, 1-500 (default 50)
+-- { { at, model, plate, buyer, buyerName, seller, sellerName, price, paid, commission }, ... }
+local all = exports.fwb_dealerships:GetTotalSales('pdm')         -- { count, total }
+```
+:::
+
+---
+
 ## Finance & Test Drives
+
+::: details GetPlayerFinances
+Every active finance contract of a player, soonest payment first.
+
+```lua
+local list = exports.fwb_dealerships:GetPlayerFinances(who)
+-- { { id, player, plate, model, dealership, total, paid, instalment, count, done, next, missed }, ... }
+```
+:::
+
+::: details PayFinance
+The player pays on their own contract for this car, as in **My finance** (the `financePay` hook and `financePaid` event run).
+
+```lua
+-- count: a number or 'all' (pay it off); 'bank' (default) or 'cash'
+local ok, why = exports.fwb_dealerships:PayFinance(src, plateOrVehicle, 1, 'bank')
+```
+:::
 
 ::: details IsVehicleFinanced / GetVehicleFinance
 Is the car still being paid off? Car sale and scrap scripts can refuse it.
@@ -133,6 +218,22 @@ Is the player in a test drive, and is this car a test drive car? Garages and car
 ```lua
 exports.fwb_dealerships:IsTestDriving(src)
 exports.fwb_dealerships:IsTestDriveVehicle(entityOrNetId)
+```
+:::
+
+::: details EndTestDrive
+Ends the player's test drive: they are taken back and the car goes. `by` is the name they see ("ended by ...").
+
+```lua
+exports.fwb_dealerships:EndTestDrive(src, 'Police')  -- false when they are not in one
+```
+:::
+
+::: details IsDeliveryVehicle
+Is this vehicle a delivery truck, its trailer or a car on it?
+
+```lua
+exports.fwb_dealerships:IsDeliveryVehicle(entityOrNetId)
 ```
 :::
 
