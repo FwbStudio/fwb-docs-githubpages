@@ -74,6 +74,8 @@ export const RESOURCE_PAGES: Record<string, ResourcePages> = {
   },
   "dealerships": {
     "commands": true,
+    "exports": { "server": true },
+    "editableFiles": { "server": true },
     "integrations": true,
     "commonErrors": true
   },
