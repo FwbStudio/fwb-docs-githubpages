@@ -267,7 +267,7 @@ end)
 exports.fwb_dealerships:removeHooks(id)  -- that hook
 exports.fwb_dealerships:removeHooks()    -- every hook of your resource
 ```
-A resource's hooks are also removed when it stops.
+A resource can only remove its own hooks, and they are also removed when it stops.
 :::
 
 ## Events
