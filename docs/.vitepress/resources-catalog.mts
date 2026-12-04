@@ -118,6 +118,14 @@ export const RESOURCES: ResourceEntry[] = [
     seoKeywords: 'FiveM chop shop script ESX QBCore'
   },
   {
+    slug: 'dealerships',
+    name: 'Dealership Creator',
+    repo: 'fwb_dealerships',
+    category: 'scripts',
+    seoKeywords: 'FiveM vehicle shop dealership script car dealer job player owned dealership financing test drive truck delivery ESX QBCore Qbox esx_vehicleshop qb-vehicleshop replacement',
+    tagline: 'Build every dealership in game: display cars, buying and financing, test drives, society and player-owned shops with staff, stock delivered by truck.'
+  },
+  {
     slug: 'duty-system',
     name: 'Duty System',
     repo: 'fs_dutysystem',

@@ -72,6 +72,11 @@ export const RESOURCE_PAGES: Record<string, ResourcePages> = {
     },
     "commonErrors": true
   },
+  "dealerships": {
+    "commands": true,
+    "integrations": true,
+    "commonErrors": true
+  },
   "duty-system": {
     "audited": true,
     "configuration": true,
