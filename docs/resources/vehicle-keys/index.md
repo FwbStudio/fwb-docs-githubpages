@@ -17,4 +17,13 @@ description: Vehicle Keys preview — FiveM car keys as items or saved keys, key
 
 ## Preview videos
 
-Showcase videos are coming soon. Join the [FWB Studio Discord](https://discord.com/invite/sPqkfQHPAa) to see previews first.
+<div class="fwb-video-grid"><div class="fwb-video-card"><div class="fwb-video-card__frame"><iframe src="https://www.youtube.com/embed/eNVxqNzCsEw" title="Showcase" loading="lazy" allowfullscreen></iframe></div><p class="fwb-video-card__title">Showcase</p></div></div>
+
+| Time | What you see |
+| :--- | :--- |
+| 0:00 | Intro |
+| 0:13 | Key fob and remote panel |
+| 0:33 | Summon your car |
+| 0:43 | GPS trackers and detector |
+| 0:56 | Carjacking and hotwire |
+| 1:13 | Setup wizard and admin panel |

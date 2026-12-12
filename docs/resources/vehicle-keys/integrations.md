@@ -70,7 +70,7 @@ Owners always have the key to their own cars: the script reads your framework's 
 
 ### Dealership Creator
 
-`fwb_dealerships` finds Vehicle Keys by itself. Buyers get the owner's key, test drives get a temporary key, and the delivery job gets a session key. Nothing to set up.
+[Dealership Creator](https://fwbstudio.tebex.io/package/7855258) (`fwb_dealerships`) finds Vehicle Keys by itself. Buyers get the owner's key, test drives get a temporary key, and the delivery job gets a session key. Nothing to set up.
 
 ---
 
