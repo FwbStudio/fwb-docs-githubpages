@@ -31,6 +31,5 @@ export const LEGACY_DOC_FOLDERS = {
   'white-widow': 'white-widow',
   'wigs-bundle': 'wigs-bundle',
   'automatic-pistol-pack': 'automatic-pistol-pack',
-  'weapon-pack-v1': 'weapon-pack-v1',
-  'starter-pack': 'starter-pack'
+  'weapon-pack-v1': 'weapon-pack-v1'
 }

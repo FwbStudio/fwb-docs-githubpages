@@ -328,15 +328,6 @@ export const RESOURCES: ResourceEntry[] = [
     seoKeywords: 'FiveM Skitz shoes store sneaker crafting business script ESX QBCore Qbox',
     audited: true
   },
-  /*
-  {
-    slug: 'starter-pack',
-    name: 'Starter Pack',
-    repo: 'fs_starterpack',
-    category: 'scripts',
-    seoKeywords: 'FiveM starter pack script'
-  },
-  */
   {
     slug: 'switch',
     name: 'Switch',

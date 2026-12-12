@@ -193,7 +193,7 @@ export const TEBEX_MEDIA: Record<string, TebexMediaEntry> = {
 }
 
 /** No Tebex package found yet — add when listed */
-export const TEBEX_MEDIA_MISSING = ['starter-pack'] as const
+export const TEBEX_MEDIA_MISSING = [] as const
 
 export function tebexPackageUrl(packageId: number) {
   return `https://fwbstudio.tebex.io/package/${packageId}`
