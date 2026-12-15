@@ -330,7 +330,7 @@ export const RESOURCES: ResourceEntry[] = [
   },
   {
     slug: 'starter-pack',
-    name: 'Starter Pack',
+    name: 'Starter Pack & Daily Rewards',
     repo: 'fwb_starterpack',
     category: 'scripts',
     seoKeywords: 'FiveM starter pack new player welcome screen city tour daily rewards login rewards streak VIP rewards ESX QBCore Qbox',

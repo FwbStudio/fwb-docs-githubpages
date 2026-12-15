@@ -1,5 +1,5 @@
 ---
-title: Starter Pack Overview | FWB Studio Docs
+title: Starter Pack & Daily Rewards Overview | FWB Studio Docs
 description: Starter Pack features — FiveM new player intro with a city tour, welcome screen and rules, starter packs with money, items and vehicles, pickup NPCs, a daily rewards calendar with streaks, surprise and mystery days, male / female and VIP rewards for ESX, QBCore and Qbox.
 ---
 
@@ -8,7 +8,7 @@ description: Starter Pack features — FiveM new player intro with a city tour, 
   <a class="fwb-product-hero__buy" href="https://fwbstudio.tebex.io/" target="_blank" rel="noreferrer">Purchase on Tebex</a>
 </div>
 
-# Starter Pack
+# Starter Pack & Daily Rewards
 
 ### 🎁 Starter Pack – Welcome New Players, Bring Them Back Every Day
 
