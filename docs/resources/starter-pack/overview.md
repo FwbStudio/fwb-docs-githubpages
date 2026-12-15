@@ -27,7 +27,7 @@ Works on **ESX**, **QBCore** and **Qbox**, detected automatically.
 | Frameworks | ESX, QBCore, Qbox |
 | Admin command | `/fwb_starterpack` (renamable) |
 | Database | `oxmysql`, tables made on first start |
-| Languages | English (add your own in `locale/`) |
+| Languages | English, Arabic, German, Spanish, French, Italian, Dutch, Polish, Portuguese (Brazil), Russian, Turkish (Settings → General → Language; add your own in `locale/`) |
 
 ---
 
@@ -79,6 +79,7 @@ Works on **ESX**, **QBCore** and **Qbox**, detected automatically.
 * **Reset for everyone** — give the intro to players who were already on the server, or start everything again (packs, tour, daily streaks).
 * **Themes** — FwB, Dark Grey, White and Fluid Glass. The admin picks one for the whole server; add your own in `bridge/themes.lua`.
 * **Built-in notifications and progress bar**, or your own through Settings → Bridges.
+* **11 languages** — the admin picks one for the whole server in Settings → General → Language. It changes the player screens, the admin menu and the messages. See [Languages](./installation#languages).
 
 #### ⚡ Built for Big Servers
 

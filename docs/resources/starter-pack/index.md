@@ -15,6 +15,22 @@ description: Starter Pack preview — FiveM new player welcome screen, starter p
   </div>
 </div>
 
+## Preview
+
+![The welcome screen: welcome cards with icons, a Join our Discord button, and the server rules the player ticks](/images/starter-pack/01-welcome.png)
+
+![Starter packs: the player picks a pack with money, items and a vehicle, a pack for women shown locked to a man, and the pack editor](/images/starter-pack/02-starter-packs.png)
+
+![City tour: the admin's list of camera stops with music and skip settings, and the stop card players see](/images/starter-pack/03-city-tour.png)
+
+![Daily rewards: the player's calendar with streak, countdown, a surprise day, a mystery box and a big day](/images/starter-pack/04-daily-rewards.png)
+
+![Day rules: the order of the days, what happens after the last day and on a missed day, and the day editor](/images/starter-pack/05-day-rules.png)
+
+![Pickup people: the player's My pack page with the waiting vehicle, and the pickup person editor](/images/starter-pack/06-pickup-my-pack.png)
+
+![Admin menu: the overview of every feature and the White theme](/images/starter-pack/07-admin-themes.png)
+
 ## Preview videos
 
 Showcase videos are coming soon. Join the [FWB Studio Discord](https://discord.com/invite/sPqkfQHPAa) to see previews first.

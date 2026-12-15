@@ -106,6 +106,22 @@ Does your server do dirty money another way (an account, other metadata)? Change
 
 ---
 
+## Languages
+
+The script ships in 11 languages: English, Arabic (`ar`), German (`de`), Spanish (`es`), French (`fr`), Italian (`it`), Dutch (`nl`), Polish (`pl`), Portuguese – Brazil (`pt`), Russian (`ru`) and Turkish (`tr`).
+
+Pick one in the admin menu: **Settings → General → Language**. It is used for the whole server: the welcome screen, the player menu, the admin menu and the notifications. It changes right away, no restart needed.
+
+The files are in `locale/` and are open to edit:
+
+* **Change a word** — open your language's file (e.g. `locale/de.lua`) and change the text on the right of the `=`. Keep every `%s`: the script puts a name, a number or a place there.
+* **Add a language** — copy `locale/de.lua` to a new file named after the language code (e.g. `locale/sv.lua`), change `Locales.de` on the third line to the new code (`Locales.sv`) and translate the text. Restart the script; the new code shows in the Language list.
+* A line you leave out shows in English.
+
+Names you type in the admin menu (packs, welcome cards, rules, tour stops, pickup people) and item names are not translated: write them in your server's language.
+
+---
+
 ## Database
 
 These tables are created on first start:
@@ -115,5 +131,5 @@ These tables are created on first start:
 | `fwb_starter_settings` | Every setting (one row per section) |
 | `fwb_starter_claims` | Who took which pack, and their vehicles |
 | `fwb_starter_daily` | Each character's daily streak |
-| `fwb_starter_seen` | Characters that watched the city tour |
+| `fwb_starter_seen` | Characters that watched the city tour or closed the welcome screen |
 | `fwb_starter_old` | Characters that were on the server before the first start |
