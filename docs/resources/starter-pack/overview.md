@@ -70,6 +70,7 @@ Works on **ESX**, **QBCore** and **Qbox**, detected automatically.
 
 * Every reward in a pack or a day can be for **both**, **male only** or **female only**, and / or **VIP only**. City tour stops can be male or female only too.
 * Players see rewards that aren't for them **locked** ("Female only", "VIP only") and never get them.
+* A whole pack can be for both, male only or female only. A pack for the other sex shows on the welcome screen as a locked card with a big female / male sign and "Female only" / "Male only".
 * **VIP** — everyone with an ACE (`fwb_starterpack.vip` by default) and / or players you pick from the online list in the **VIP** page (saved by license).
 
 #### ⚙️ Admin
