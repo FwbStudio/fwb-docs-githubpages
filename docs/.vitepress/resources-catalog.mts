@@ -329,6 +329,14 @@ export const RESOURCES: ResourceEntry[] = [
     audited: true
   },
   {
+    slug: 'starter-pack',
+    name: 'Starter Pack',
+    repo: 'fwb_starterpack',
+    category: 'scripts',
+    seoKeywords: 'FiveM starter pack new player welcome screen city tour daily rewards login rewards streak VIP rewards ESX QBCore Qbox',
+    tagline: 'Welcome new players with a city tour, a welcome screen and a starter pack, then bring them back with daily rewards.'
+  },
+  {
     slug: 'switch',
     name: 'Switch',
     repo: 'fs_switch',

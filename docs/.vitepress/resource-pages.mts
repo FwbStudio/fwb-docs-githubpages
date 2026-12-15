@@ -253,6 +253,12 @@ export const RESOURCE_PAGES: Record<string, ResourcePages> = {
     "commonErrors": true
   },
 
+  "starter-pack": {
+    "commands": true,
+    "exports": { "client": true, "server": true },
+    "integrations": true,
+    "commonErrors": true
+  },
   "switch": {
     "audited": true,
     "configuration": true,
