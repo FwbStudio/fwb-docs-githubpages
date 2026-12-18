@@ -33,4 +33,4 @@ description: Starter Pack preview — FiveM new player welcome screen, starter p
 
 ## Preview videos
 
-Showcase videos are coming soon. Join the [FWB Studio Discord](https://discord.com/invite/sPqkfQHPAa) to see previews first.
+<div class="fwb-video-grid"><div class="fwb-video-card"><div class="fwb-video-card__frame"><iframe src="https://www.youtube.com/embed/FNtQgZ0ztfo" title="Showcase" loading="lazy" allowfullscreen></iframe></div><p class="fwb-video-card__title">Showcase</p></div></div>
