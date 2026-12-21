@@ -1,6 +1,6 @@
 ---
 title: Bodybag Configuration | FWB Studio Docs
-description: Bodybag v2.0 configuration for FiveM, ESX, QBCore and Qbox servers.
+description: Bodybag v2.3 configuration for FiveM, ESX, QBCore and Qbox servers.
 ---
 
 <div class="fwb-inline-cta">
@@ -14,27 +14,28 @@ Most settings are managed through **/fs_bodybag** and stored in SQL. There is no
 
 ## Admin pages
 
-| Page | What to configure |
-| --- | --- |
-| Items | Item availability, model, use time, consumption, Carry/open permissions, disposal methods, deletion and whitelists |
-| Active Players | Bodybag and Last World processes, remaining time, cooldowns, skip and revive/return actions |
-| Locations | Burial/cremation areas, prop positions, enabled state, blips and teleport tools |
-| Shops | Ped model/position, items, prices, availability, blips and teleport |
-| Character Deletion | Character-table selection and supported identifier mappings |
-| Inventory | Tool/reward items and inventory removal policy |
-| Last World | Hell/Heaven chance, separate centers/radii, stay duration, return position and map verification |
-| General | Gameplay limits, reuse cooldown, weapon-check timing and general behavior |
-| Funerals | Display/collection timers, rewards by disposal method, announcements and blips |
-| Recovery | Unresolved inventory/payment operations |
-| Logs | Provider, destinations and selected events |
+The menu lists its topics on the left with a short status under each (for example *On · 1 cemetery* or *Locations not verified*). A topic opens on the right with up to three tabs.
 
-Use **Apply changes** in editors and **Save changes** where shown. Check the footer for save success before closing. Logging configuration has its own save flow. Saved SQL settings take precedence over first-install defaults.
+| Topic | Tabs | What to configure |
+| --- | --- | --- |
+| Bodybags | Items · Handling · Advanced | Items (model, use time, consumption, allowed actions, disposal methods, deletion, job/grade and player whitelists); carry and open rules, timing and interaction distance; limits, reuse cooldown and identity |
+| Burial | Setup · Cemeteries · Advanced | Burial on/off, shovel, soil-only, Deadopps rewards, announcements; cemetery locations; grave timers, models and reward items |
+| Cremation | Setup · Furnaces · Advanced | Cremation on/off, petrol and lighter, rewards, announcements; furnace locations; display and collection timers, models and reward items |
+| After disposal | Last World · Inventory · Character Deletion | Hell/Heaven map setup, chances, stay and return position, verification; inventory removal policy; character-table selection |
+| Funeral news | — | Announcement text, style, reach and map blip |
+| Shops | — | Ped model/position, items, prices, availability, blips and teleport |
+| Active Players | — | Bodybag and Last World processes, cooldowns, skip and revive/return actions |
+| System | Bridge · Logs · Recovery | Framework, inventory, ambulance, notification and progress providers; log destinations and events; unresolved inventory/payment records |
+
+**Setup guide:** a fresh install opens the menu in the setup guide. Next saves each step; Skip opens the menu with the defaults. Run it again from **Setup guide** at the bottom left.
+
+Use **Apply changes** in editors and **Save changes** where shown. A notification confirms each save (the built-in one by default, or the one picked in **System → Bridge**). Logging configuration has its own save flow. Saved SQL settings take precedence over first-install defaults.
 
 ## Locations and placement
 
 Static burial and cremation actions appear only at matching enabled locations. Burial has a coffin position and burial area; cremation supports a sphere or disposal prop setup. Blips have label, sprite, color, scale and short-range settings.
 
-Follow the placement tool's hints. Click sets the center, right-click undoes placement, scroll adjusts radius or heading, Enter confirms and Backspace/Escape cancels. The return-position tool lets you move normally and capture your current position and heading.
+Follow the placement tool's on-screen hint card. Click sets the center, right-click undoes placement, scroll adjusts radius or heading, Enter confirms and Backspace/Escape cancels. The return-position tool lets you move normally and capture your current position and heading.
 
 ## Funerals and rewards
 

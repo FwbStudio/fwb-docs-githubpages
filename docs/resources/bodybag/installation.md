@@ -1,6 +1,6 @@
 ---
 title: Bodybag Installation | FWB Studio Docs
-description: Bodybag v2.0 installation for FiveM, ESX, QBCore and Qbox servers.
+description: Bodybag v2.3 installation for FiveM, ESX, QBCore and Qbox servers.
 ---
 
 <div class="fwb-inline-cta">
@@ -19,9 +19,9 @@ description: Bodybag v2.0 installation for FiveM, ESX, QBCore and Qbox servers.
 | ESX, QBCore or Qbox | Yes | Start your chosen framework first |
 | Inventory and ambulance resources | Your server setup | Start them before Bodybag |
 | `fs_mlo_lastworld` | For the supplied Last World locations and custom burned-body model | Install the assets before using those locations/models |
-| `ox_target` or `qb-target` | Optional | Nearby E/3D-text interactions are available as fallback |
-| `fs_notify` | Optional | Preferred by automatic notification selection, then ox_lib, then framework |
-| `ox_lib` | Optional | Notification/progress integration; built-in progress is available |
+| [`fwb_interact`](../interact/) | Yes | Every bodybag, grave, ashes and shopkeeper interaction. Press E or target is chosen in **/fwb_interact**, not in Bodybag. Start it before Bodybag |
+| `fs_notify` | Optional | The built-in notification is the default; fs_notify, ox_lib or the framework's can be picked in **System → Bridge** |
+| `ox_lib` | Optional | Notification and progress bar option; the built-in progress bar is the default |
 | `fmsdk` | Only for FiveManage logging | Configure its server API key before use |
 
 ## Items and images
@@ -42,14 +42,14 @@ Keep the ox_inventory item's supplied export and `consume = 0`; Bodybag handles 
 
 1. Create `resources/[fs]/` and place `fs_bodybag` and `fs_mlo_lastworld` inside it. Keep both resource folder names unchanged.
 2. Install item definitions and images for your inventory.
-3. Start the database, framework, inventory, ambulance and optional target resources first.
-4. Add the category folder to `server.cfg` after your database, framework, inventory, ambulance and target resources:
+3. Start the database, framework, inventory, ambulance and `fwb_interact` first.
+4. Add the category folder to `server.cfg` after your database, framework, inventory, ambulance and `fwb_interact`:
 
 ```cfg
 ensure [fs]
 ```
 
-5. Open **/fs_bodybag**. If access is denied, copy the permission line shown on its access page, follow those instructions, then reopen the menu. Verify the configured tool and reward items.
+5. Open **/fs_bodybag**. If access is denied, copy the `add_ace` line shown, paste it into `server.cfg` and restart the server. On a fresh install the menu opens the **setup guide**: it walks through the bodybag item, burial, cremation, Heaven and Hell, inventory, funeral news and shops. Skip it if you prefer; run it again any time from **Setup guide** at the bottom left of the menu.
 6. Configure burial/cremation locations, shops, and Hell, Heaven and Return destinations. Visit the destinations and confirm **Locations and required maps verified** before using non-deletion disposal.
 7. Review every item's **Permanently delete character** toggle before testing. Test with two clients and check the resulting inventory and character outcome.
 
@@ -65,5 +65,7 @@ The resource creates a single table, `fs_bodybag_state`. On start it drops the r
 
 ## Updating
 
-Back up your SQL database, replace the resource files and restart. Keep the database to retain saved configuration. Do not copy old v1 config files over v2.0. The version checker reports available updates; the admin footer displays the installed version or an update notice.
+Back up your SQL database, replace the resource files and restart. Keep the database to retain saved configuration. Do not copy old v1 config files over v2.3.
+
+**From v2.2 to v2.3:** install and start [`fwb_interact`](../interact/) before Bodybag. Bodybag no longer has its own target or 3D-text setting; an old saved Press E / Target value is ignored. Existing servers keep their settings and do not get the setup guide. The version checker reports available updates; the admin footer displays the installed version or an update notice.
 

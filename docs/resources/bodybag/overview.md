@@ -1,6 +1,6 @@
 ---
 title: Bodybag Overview | FWB Studio Docs
-description: Bodybag v2.0 overview for FiveM, ESX, QBCore and Qbox servers.
+description: Bodybag v2.3 overview for FiveM, ESX, QBCore and Qbox servers.
 ---
 
 <div class="fwb-inline-cta">
@@ -10,13 +10,13 @@ description: Bodybag v2.0 overview for FiveM, ESX, QBCore and Qbox servers.
 
 # Bodybag — Overview
 
-Bodybag v2.0 provides body transport, funerals, supply shops and character outcomes through an in-game admin menu. Configure it with **/fs_bodybag**; players use inventory items, targets or nearby 3D-text interactions.
+Bodybag v2.3 provides body transport, funerals, supply shops and character outcomes through an in-game admin menu. Configure it with **/fs_bodybag**; players use inventory items and [Interact](../interact/) spots: press E or target, whichever the server picked in **/fwb_interact**. A fresh install opens a setup guide that walks through the first setup.
 
 ## Package
 
 | Component | Resource folder | Purpose |
 | --- | --- | --- |
-| Bodybag v2.0 | `fs_bodybag` | ESX, QBCore and Qbox gameplay and administration |
+| Bodybag v2.3 | `fs_bodybag` | ESX, QBCore and Qbox gameplay and administration |
 | Last World assets | `fs_mlo_lastworld` | Assets for the supplied Hell/Heaven locations and custom burned-body prop |
 
 ## Features
@@ -30,6 +30,7 @@ Bodybag v2.0 provides body transport, funerals, supply shops and character outco
 - Manage active processes and saved bodybag cooldowns from Active Players. Review uncertain inventory/payment operations in Recovery.
 - Configure funeral rewards, collection timers, scrolling announcements and announcement blips.
 - Select Discord, FiveManage or custom logging and choose which events to record.
+- Show messages with the built-in notification (default) or with fs_notify, ox_lib or the framework's, and progress with the built-in bar (default) or ox_lib.
 
 ## Character outcomes
 

@@ -1,6 +1,6 @@
 ---
 title: Bodybag Common Errors | FWB Studio Docs
-description: Bodybag v2.0 common errors for FiveM, ESX, QBCore and Qbox servers.
+description: Bodybag v2.3 common errors for FiveM, ESX, QBCore and Qbox servers.
 ---
 
 <div class="fwb-inline-cta">
@@ -18,7 +18,7 @@ description: Bodybag v2.0 common errors for FiveM, ESX, QBCore and Qbox servers.
 | Admin access denied | Grant `fs_bodybag.admin` using ACE permissions. Framework admin rank alone does not replace the ACE check. |
 | Settings database loading or unavailable | Check oxmysql, your SQL connection and database permissions. No manual SQL import is needed. |
 | Bodybag item does nothing | Install the correct item definition, start inventory first, and verify the item is enabled and its whitelist permits the player. |
-| No target option | Check the selected target system and resource startup. E/3D-text fallback is available nearby; static disposal requires the matching enabled location. |
+| No interaction on a bag, grave, ashes or shopkeeper | Make sure `fwb_interact` is started before Bodybag (the console warns when it stops). Press E or target is chosen in **/fwb_interact**. Static disposal also needs the matching enabled location. |
 | Bury anywhere is unavailable | Enable it on the item and check soil-only settings, required tools and player/process state. |
 | Could not prepare the character outcome | Check Last World verification when deletion is off, or character-table/deletion compatibility when it is on. |
 | Skeleton body unavailable | Install/start `fs_mlo_lastworld` for the configured burned-body model. Disposal can finish without that display, but ashes cannot be collected from a missing prop. |
@@ -41,7 +41,7 @@ Character deletion is permanent. No backup is made and deleted characters cannot
 <details>
 <summary>Is ox_lib required?</summary>
 
-ox_lib is optional for notification and progress integrations; oxmysql is required.
+No. Bodybag has its own notification and progress bar, used by default; ox_lib is an option for both. oxmysql and fwb_interact are required.
 
 </details>
 
