@@ -8,7 +8,7 @@ description: FWB Multicharacter preview — FiveM character select with live ped
   <h1 class="fwb-product-hero__title">Multicharacter</h1>
   <p class="fwb-product-hero__tagline">Character select with your characters standing in a scene, registration, a plane arrival for new characters, and a spawn picker on the GTA map with homes and pictures. 11 languages, set up in game, no config file, for ESX, QBCore and Qbox.</p>
   <div class="fwb-product-hero__actions">
-    <a class="fwb-product-hero__buy" href="https://fwbstudio.tebex.io/" target="_blank" rel="noreferrer">Purchase on Tebex</a>
+    <a class="fwb-product-hero__buy" href="https://fwbstudio.tebex.io/package/7910028" target="_blank" rel="noreferrer">Purchase on Tebex</a>
     <a class="fwb-product-hero__docs" href="./overview">Overview</a>
     <a class="fwb-product-hero__docs" href="./installation">Installation</a>
     <a class="fwb-product-hero__docs" href="./configuration">Configuration</a>
