@@ -75,7 +75,9 @@ YouTube, Spotify and SoundCloud pages can't be played. If the link stops working
 
 ```lua
 SelectMusic = {
+    enabled = true,
     file = 'my-track.mp3', -- a file in web/music/; nil = only a link plays
+    volume = 20,           -- 0 to 100, until you change it in the admin menu
     fadeIn = 2500,         -- milliseconds
     fadeOut = 2000,
 }
@@ -85,7 +87,27 @@ SelectMusic = {
 
 ### Turn it off
 
-Switch **Select screen music** off. The players' music control is then hidden too.
+**Select screen:** switch **Select screen music** off in the admin menu, or set `enabled = false` under `SelectMusic` in `bridge/music.lua`. The players' music control is then hidden too.
+
+**Plane arrival:** set `enabled = false` under `PlaneMusic` in the same file.
+
+### The plane scene's music
+
+It plays GTA Online's own music for that scene. To play your own file instead, open `bridge/music.lua`:
+
+```lua
+PlaneMusic = {
+    enabled = true,          -- false = the scene plays without music
+    file = 'my-track.mp3',   -- a file in web/music/; nil = GTA Online's own music
+    volume = 20,             -- 0 to 100, for your file
+    start = 'FM_INTRO_START',
+    stop = 'AC_STOP',
+}
+```
+
+A script can't set the volume of GTA's own music: it follows the music volume in each player's GTA audio settings.
+
+Restart `fwb_multicharacter` after a change in the file.
 
 ### What players can do
 
@@ -182,7 +204,7 @@ Open `bridge/themes.lua`, copy one block, give it a new `id` and `label`, change
 
 ### Change the plane arrival or the sleep animation
 
-Open `bridge/intro.lua`: the passengers and their clothes, the scene's music, and the sleep animation and its length.
+Open `bridge/intro.lua`: the passengers and their clothes, and the sleep animation and its length. The plane scene's music is in [`bridge/music.lua`](#the-plane-scene-s-music).
 
 ---
 

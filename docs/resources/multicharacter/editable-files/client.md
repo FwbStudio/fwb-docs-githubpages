@@ -10,8 +10,8 @@ description: FWB Multicharacter open client files — client hooks, your own spa
 | `bridge/hooks/client.lua` | Your own client rules |
 | `bridge/spawnselector.lua` | Use your own spawn selector instead of the map |
 | `bridge/appearance/<script>/client.lua` | One folder per appearance script |
-| `bridge/intro.lua` | The plane arrival (passengers, music) and the sleep / wake-up animations |
-| `bridge/music.lua` | The select screen's own track and its fades |
+| `bridge/intro.lua` | The plane arrival (passengers) and the sleep / wake-up animations |
+| `bridge/music.lua` | Which music plays on the select screen and in the plane scene, on / off and volume for each |
 | `bridge/hud.lua` | Hide your HUD until the player has spawned |
 | `bridge/weather.lua` | Ask your time / weather script for the time on the select screen |
 | `bridge/compat/client.lua` | Old events of `qb-multicharacter` that are still answered |
