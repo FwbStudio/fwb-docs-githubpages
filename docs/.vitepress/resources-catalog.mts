@@ -34,6 +34,8 @@ export interface ResourceEntry {
   name: string
   repo: string
   category: ResourceCategory
+  /** Sidebar place: sorted under this name instead of its own, so related scripts stay together */
+  sortAs?: string
   /** Internal tracking flag: marked true once documentation is fully audited */
   audited?: boolean
   /** Short SEO keyword phrase */
@@ -138,6 +140,7 @@ export const RESOURCES: ResourceEntry[] = [
     name: 'ESX Society [ESX Only]',
     repo: 'esx_society',
     category: 'scripts',
+    sortAs: 'ESX Society',
     audited: true,
     seoKeywords: 'FiveM ESX society boss management script',
     tagline: 'A modern ESX-only replacement for society accounts, employees, ranks, boss menus, and money washing.',
@@ -148,6 +151,7 @@ export const RESOURCES: ResourceEntry[] = [
     name: 'QB Management [QBCore]',
     repo: 'qb-management',
     category: 'scripts',
+    sortAs: 'ESX Society',
     seoKeywords: 'FiveM QBCore qb-management boss menu gang menu replacement jobs ranks society money wash',
     tagline: 'A drop-in qb-management replacement: boss and gang tablet for employees, ranks, society money and money washing on QBCore.',
     videos: [{ title: 'FwB Management showcase (ESX, QBCore, Qbox)', youtubeId: 'mvuVCI2lAQI' }]
@@ -157,6 +161,7 @@ export const RESOURCES: ResourceEntry[] = [
     name: 'Qbox Management [Qbox]',
     repo: 'qbx_management',
     category: 'scripts',
+    sortAs: 'ESX Society',
     seoKeywords: 'FiveM Qbox qbx_management boss menu gang menu replacement jobs ranks society money wash',
     tagline: 'A drop-in qbx_management replacement: boss and gang tablet for employees, ranks, society money and money washing on Qbox.',
     videos: [{ title: 'FwB Management showcase (ESX, QBCore, Qbox)', youtubeId: 'mvuVCI2lAQI' }]
@@ -457,13 +462,20 @@ function getPages(resource: ResourceEntry): ResourcePages {
   )
 }
 
+/** A to Z. Versions (Fraud v1 / v2) sort under their family, entries with the same `sortAs` stay together; inside a group the order below counts. */
+function sortByName(list: ResourceEntry[]): ResourceEntry[] {
+  const compare = (a: string, b: string) => a.localeCompare(b, 'en', { sensitivity: 'base', numeric: true })
+  const key = (r: ResourceEntry) => r.sortAs ?? (r.family && r.familyLabel) ?? r.name
+  return [...list].sort((a, b) => compare(key(a) || a.name, key(b) || b.name))
+}
+
 export function buildScriptsSidebar() {
-  const scripts = RESOURCES_PUBLISHED.filter((r) => r.category === 'scripts')
+  const scripts = sortByName(RESOURCES_PUBLISHED.filter((r) => r.category === 'scripts'))
   return buildScriptSidebarItems(scripts)
 }
 
 export function buildWeaponsSidebar() {
-  const weapons = RESOURCES_PUBLISHED.filter((r) => r.category === 'weapons')
+  const weapons = sortByName(RESOURCES_PUBLISHED.filter((r) => r.category === 'weapons'))
   return weapons.map((r) => buildResourceGroup(r))
 }
 
