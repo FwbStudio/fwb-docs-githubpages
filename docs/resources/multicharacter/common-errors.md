@@ -12,6 +12,7 @@ The server console names most setup problems when the script starts. Look there 
 | Symptom | Cause | Fix |
 | :--- | :--- | :--- |
 | Two character menus open at once | Your old character menu still runs. | Stop `esx_multicharacter` or `qb-multicharacter` with `qb-spawn`. On Qbox, set `useExternalCharacters = true`. See [Installation](./installation#your-framework). |
+| Console says "Wrong resource name" every 3 seconds | The script's folder was renamed. Other scripts look for it by its name. | Rename the folder back to `fwb_multicharacter`, use that name in `server.cfg` and restart the server. |
 | ESX: console says ESX is not in multicharacter mode | `Config.Multichar` is `false`. | Set `Config.Multichar = true` in `es_extended/shared/config/main.lua` and restart the server. |
 | Studio scenes are locked, players see the city scene | `fwb_mlo_multicharacter` is not running. | Add it to your resources and start it with the server. |
 | `/fwb_multicharacter` shows "no access" | The player has no `fwb_multicharacter.admin` ACE. | Add the `add_ace` line shown on that screen to `server.cfg`. |

@@ -38,6 +38,24 @@ The first time an admin opens the menu, a setup wizard walks through the main ch
 
 ---
 
+## Change the Logo
+
+The logo at the top left of the select screen, the spawn map and the setup wizard is one picture:
+
+`fwb_multicharacter/web/build/assets/logo.png`
+
+1. Make your logo a square `.png` with a see-through background, 256 × 256 pixels for example.
+2. Name it `logo.png` and replace the file.
+3. Restart the script and join again.
+
+::: tip
+Keep a copy of your logo: an update of the script puts the original picture back.
+:::
+
+The text next to it is the language file's: `sel_title` in `locale/<your language>.lua` (`Choose your character`).
+
+---
+
 ## Change the Music
 
 Smooth, quiet R&B plays from the character list until the player goes into the world.

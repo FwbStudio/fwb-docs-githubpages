@@ -37,6 +37,7 @@ Works on **ESX**, **QBCore** and **Qbox**, detected automatically.
 * **Character card** — a wallet card (cash, bank, dirty money), age, time played, vehicles owned, and kills, deaths and K/D.
 * **7 built-in scenes** — six in the studio (all five rooms, Heart room, Neon room, Neon room 2, Pink room, Bunny room) and one in the city (Vinewood overlook). Admins can turn each one on or off, set it up again in game, or reset it. Built-in scenes can't be deleted.
 * **Your own scenes** — place the peds, their poses and the camera in game. One scene for everyone, or a random one each time.
+* **Your logo** — replace one picture to show your server's logo ([how](./configuration#change-the-logo)).
 * **Empty slots** — picking an empty slot moves the camera to the place where its character will stand.
 * **HUD** — your HUD stays hidden until the player stands in the world ([supported HUDs](./supported-scripts#hud)).
 * **Music** — smooth, quiet R&B plays from the character list until the player spawns. Players can **stop it or change its volume** on every one of these screens, and their choice is remembered. The admin can turn it off, set the volume or use a link to another sound file.
