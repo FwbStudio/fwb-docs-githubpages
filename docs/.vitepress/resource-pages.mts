@@ -11,10 +11,14 @@ export const RESOURCE_PAGES: Record<string, ResourcePages> = {
   },
   "multicharacter": {
     "guides": [
-      { "text": "Supported Scripts", "slug": "supported-scripts" }
+      { "text": "Supported Scripts", "slug": "supported-scripts" },
+      { "text": "Add Your Own Script", "slug": "add-your-own-script" }
     ],
+    "configuration": true,
+    "commands": true,
     "exports": { "client": true, "server": true },
-    "editableFiles": { "client": true, "server": true }
+    "editableFiles": { "client": true, "server": true },
+    "commonErrors": true
   },
   "brownies": {
     "editableFiles": { "client": true, "server": true },

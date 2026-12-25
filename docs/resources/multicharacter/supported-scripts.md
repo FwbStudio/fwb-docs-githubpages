@@ -42,6 +42,8 @@ Used to dress the characters in the scene, to open the creator for a new charact
 | esx_skin + skinchanger | `esx_skin` | Opens before the spawn map |
 | ak47 Clothing (ESX) | `ak47_clothing` | Opens before the spawn map |
 
+Each script's file says at the top which functions of the template it doesn't use, and why.
+
 With none of these, the script dresses the scene peds itself from the framework's skin data (ESX `users.skin`, QBCore / Qbox `playerskins`).
 
 **If you run more than one, the one higher in this list is used.**
@@ -76,15 +78,52 @@ Homes on the spawn map: every home a character owns, and where the script allows
 | :--- | :--- |
 | ox_inventory | `ox_inventory` |
 | qb-inventory | `qb-inventory` |
+| ps-inventory | `ps-inventory` |
+| lj-inventory | `lj-inventory` |
+| JPR Inventory | `jpr-inventory` |
 | Quasar Inventory | `qs-inventory` |
-| Any other | The framework's own item functions. Add yours in `bridge/inventory.lua`. |
+| CodeM Inventory | `codem-inventory` |
+| Core Inventory | `core_inventory` |
+| Origen Inventory | `origen_inventory` |
+| One Inventory | `one_inventory` |
+| ak47 Inventory | `ak47_inventory` |
+| TGIANN Inventory | `tgiann-inventory` |
+| Any other | The framework's own item functions (ESX `addInventoryItem`, QBCore / Qbox `Player.Functions.AddItem`). To call your inventory directly, add one line in `bridge/inventory.lua`. |
+
+---
+
+## HUD
+
+The HUD is hidden from the character list until the player stands in the world, then shown again. These work without any setup: `fwb_hud`, `esx_hud`, `jg-hud`, `jgs-hud`, `qs-interface`, `cloud-hud`, `hate-rhud`, `pinkFrog_hud`, `stg-hud`, `zloma_hud`, `orbit-dynamichud` and `bablo-hud`.
+
+`qb-hud`, `ps-hud` and `qbx_hud` can't be hidden by another script. They need one small change in their own client file. Replace every:
+
+```lua
+if IsPauseMenuActive() then
+```
+
+with:
+
+```lua
+if IsPauseMenuActive() or LocalPlayer.state.hideHud then
+```
+
+Another HUD: add one line to `bridge/hud.lua` with its hide and show calls:
+
+```lua
+{ resource = 'my_hud', hide = function() exports.my_hud:Hide() end, show = function() exports.my_hud:Show() end },
+```
+
+## Time and Weather
+
+The select screen asks the running script for the server's time, so it doesn't show the game's own clock: `cd_easytime`, `qb-weathersync` and `vSync`. `qbx_weathersync` and `Renewed-Weathersync` need nothing. Add yours in `bridge/weather.lua`.
 
 ---
 
 ## Your Script Isn't Listed?
 
 1. Copy `bridge/appearance/_template` or `bridge/housing/_template` and rename the folder to your script's name.
-2. Fill in what your script offers (the template explains each line).
+2. Fill in what your script offers (the template lists every function with each argument, its type and its data).
 3. Restart. Nothing else needs editing; the admin menu shows it.
 
 Or ask us on [Discord](https://discord.gg/fwbstudio) and we'll look at adding it.

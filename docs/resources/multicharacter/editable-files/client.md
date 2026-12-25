@@ -10,6 +10,11 @@ description: FWB Multicharacter open client files — client hooks, your own spa
 | `bridge/hooks/client.lua` | Your own client rules |
 | `bridge/spawnselector.lua` | Use your own spawn selector instead of the map |
 | `bridge/appearance/<script>/client.lua` | One folder per appearance script |
+| `bridge/intro.lua` | The plane arrival (passengers, music) and the sleep / wake-up animations |
+| `bridge/music.lua` | The select screen's own track and its fades |
+| `bridge/hud.lua` | Hide your HUD until the player has spawned |
+| `bridge/weather.lua` | Ask your time / weather script for the time on the select screen |
+| `bridge/compat/client.lua` | Old events of `qb-multicharacter` that are still answered |
 | `bridge/framework/<esx, qbcore, qbox>/client.lua` | The framework code |
 
 ---
@@ -18,12 +23,20 @@ description: FWB Multicharacter open client files — client hooks, your own spa
 
 | Hook | data | Changeable |
 | :--- | :--- | :--- |
-| `before.openSelect` | `relog` | — |
-| `before.scenePed` | `character, look, anim, position` | `look`, `anim` (`return false` = no ped) |
-| `before.openCreator` | `sex, model` | `return false` = open your own creator |
-| `before.spawn` | `place, isNew, position` | `position` |
+| `before.openSelect` | `relog`: boolean, `true` = after a logout | — |
+| `before.scenePed` | `character`: a [card](./server#a-character-card), `look`: table, `anim`: `'dictionary\|clip'` or a scenario name, `position`: `{ x, y, z, h }` | `look`, `anim` (`return false` = no ped) |
+| `before.openCreator` | `sex`: `'m'` / `'f'`, `model`: string | `return false` = open your own creator |
+| `before.spawn` | `place`: string, `isNew`: boolean, `position`: `{ x, y, z, h }` | `position` |
 
-`after` events: `selectOpened`, `focused`, `loaded`, `creatorClosed`, `spawned`. Each is also sent as `fwb_multicharacter:client:<event>`.
+| Event | data |
+| :--- | :--- |
+| `after.selectOpened` | `characters`: list of cards |
+| `after.focused` | `slot`: integer, `ped`: integer (0 = empty slot) |
+| `after.loaded` | `isNew`: boolean |
+| `after.creatorClosed` | `saved`: boolean |
+| `after.spawned` | `place`: string, `isNew`: boolean, `position`: `{ x, y, z, h }` |
+
+Each event is also sent as `fwb_multicharacter:client:<event>`.
 
 ---
 

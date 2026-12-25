@@ -15,7 +15,7 @@ description: FWB Multicharacter server exports — delete characters also when o
 <details>
 <summary><code>DeleteCharacter(id, options)</code></summary>
 
-Deletes a character, also when its player is offline. The delete is logged like any other (table `fwb_multicharacter_deletes`, and the Discord webhook in `bridge/logs.lua`), and the appearance script's data and your extra tables (`bridge/delete.lua`) go with it.
+Deletes a character, also when its player is offline. The delete is logged like any other (table `fwb_multicharacter_deletes`, and Discord / Fivemanage when set on the **Logs** page), and the appearance script's data and your extra tables (`bridge/delete.lua`) go with it.
 
 * `id` — ESX `char1:<license>`, QBCore / Qbox the citizenid.
 * `options.reason` — shown in the log.
@@ -29,12 +29,15 @@ local ok, why = exports.fwb_multicharacter:DeleteCharacter('ABC12345', { reason 
 </details>
 
 <details>
-<summary><code>Logout(source)</code></summary>
+<summary><code>Logout(source, skipAnim)</code></summary>
 
 Sends a player back to the select screen. Their character is saved and unloaded by the framework. Returns `true` when the player had a character loaded.
 
+* `skipAnim` — `true` logs out at once. Left out, the character lies down to sleep first (when **Sleep on logout** is on).
+
 ```lua
-exports.fwb_multicharacter:Logout(source)
+exports.fwb_multicharacter:Logout(source)        -- sleeps, then logs out
+exports.fwb_multicharacter:Logout(source, true)  -- at once
 ```
 </details>
 

@@ -10,7 +10,7 @@ None of the client exports save anything to the database.
 <details>
 <summary><code>IsSelecting()</code></summary>
 
-`true` while the select screen, the creator after it or the spawn map is up. Use it to hide your HUD or stop other menus.
+`true` while the select screen, the creator after it or the spawn map is up. Use it to stop other menus. For your HUD, add it to [`bridge/hud.lua`](../supported-scripts#hud) instead.
 
 ```lua
 if exports.fwb_multicharacter:IsSelecting() then return end
