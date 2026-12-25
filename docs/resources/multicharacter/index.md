@@ -22,4 +22,4 @@ Check that your framework, appearance script and housing script are on the [Supp
 
 ## Preview videos
 
-Showcase videos are coming soon. Join the [FWB Studio Discord](https://discord.gg/fwbstudio) to see previews first.
+<div class="fwb-video-grid"><div class="fwb-video-card"><div class="fwb-video-card__frame"><iframe src="https://www.youtube.com/embed/Zmz7p1GDH7Y" title="FWB Multicharacter showcase" loading="lazy" allowfullscreen></iframe></div><p class="fwb-video-card__title">Showcase</p></div></div>
