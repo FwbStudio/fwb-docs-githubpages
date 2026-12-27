@@ -1,6 +1,6 @@
 ---
-title: Tranquilizer Installation | FWB Studio Docs
-description: Install Tranquilizer on FiveM — items setup, ACE permissions, and server.cfg.
+title: Install FS Tranquilizer, FiveM Hospital Script | FWB Studio Docs
+description: How to install FS Tranquilizer on a FiveM server. Requirements, ox_target or qb-target, inventory item, admin permission and server.cfg for ESX, QBCore and Qbox.
 ---
 
 <div class="fwb-inline-cta">
@@ -14,45 +14,55 @@ description: Install Tranquilizer on FiveM — items setup, ACE permissions, and
 
 | Resource | Required | Notes |
 | :--- | :--- | :--- |
-| `oxmysql` | Yes | MySQL async library for database queries |
-| `ESX, QBCore, or Qbox` | Yes | Free open-source framework — requires one of them on your server |
+| ESX, QBCore or Qbox | Yes | Your server framework |
+| `ox_target` or `qb-target` | Yes | Players start the injection with it |
+| `oxmysql` | Yes | Saves running treatments |
+| Ambulance script | No | See the [supported ambulance scripts](./overview#supported-ambulance-scripts). Without one, the built-in death check is used |
 
 ---
 
-## 1. Items & Inventory Setup
+## 1. Add the item
 
-Open `fs_tranquilizer/[INSTALL_ME_FIRST]/items/` and use the file corresponding to **your** inventory system to add the tranquilizer dart item and image.
+The item is `tranquilizer_kit`. Open `fs_tranquilizer/[INSTALL_ME_FIRST]/items/` and use the file for **your** inventory:
+
+| File | Where it goes |
+| :--- | :--- |
+| `ox_inventory.lua` | `ox_inventory/data/items.lua` |
+| `qb-core.lua` | `qb-core/shared/items.lua` |
+| `ak47_inventory.lua` | `ak47_inventory/shared/items.lua` |
+| `esx_items.sql` | Run it in your database |
+
+Then copy the picture from `[INSTALL_ME_FIRST]/images/` to your inventory's image folder.
 
 ---
 
-## 2. Admin Permissions Setup
+## 2. Add the admin permission
 
-Grant access to `/fs_tranquilizer` in your `server.cfg`:
+Put one of these in your `server.cfg`:
 
 ```lua
-# Admin group permission
+# Your admin group
 add_ace group.admin "fs_tranquilizer.admin" allow
 
-# Or specific player license
-add_ace identifier.license:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx "fs_tranquilizer.admin" allow
+# Or only one player
+add_ace identifier.license:YOUR_LICENSE "fs_tranquilizer.admin" allow
 ```
 
 ---
 
-## 3. Install Steps
+## 3. Install steps
 
-1. Create a category folder named `[fs]` inside your server's `resources/` directory (`resources/[fs]/`).
-2. Download and place `fs_tranquilizer` into `resources/[fs]/fs_tranquilizer`.
-3. Complete **Items & Inventory Setup** from `[INSTALL_ME_FIRST]`.
-4. Add the ACE permission to your `server.cfg`.
-5. Add the resources to your `server.cfg` at the end of your ensured resources:
+1. Create a folder named `[fs]` inside your server's `resources/` folder.
+2. Put `fs_tranquilizer` in it: `resources/[fs]/fs_tranquilizer`.
+3. Add the item and the permission from the steps above.
+4. In your `server.cfg`, start it after your framework, `oxmysql`, your target script and your ambulance script:
 
 ```lua
 ensure oxmysql
 
--- make sure to ensure all resources above this to make it work properly
-ensure [fs] -- ensure it as last resource
+# make sure everything the script needs is started above this line
+ensure [fs]
 ```
 
-6. Restart your FiveM server. Database tables will automatically initialize on first startup.
-7. Run `/fs_tranquilizer` in-game to configure sedation durations and hospital beds.
+5. Restart your server. The database table is created by itself.
+6. Type `/fs_tranquilizer` in game and set up your hospitals, beds and timers. See [Configuration](./configuration).

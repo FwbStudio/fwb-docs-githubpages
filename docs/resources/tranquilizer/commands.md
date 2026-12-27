@@ -1,30 +1,25 @@
 ---
-title: Tranquilizer Commands | FWB Studio Docs
-description: In-game chat commands reference for FiveM Tranquilizer (fs_tranquilizer).
+title: FS Tranquilizer Commands | FWB Studio Docs
+description: The FS Tranquilizer admin command for FiveM. Open the in-game menu for hospitals, beds, timers and permissions on ESX, QBCore and Qbox.
 ---
+
+<div class="fwb-inline-cta">
+  <a class="fwb-product-hero__buy" href="./">Preview</a>
+  <a class="fwb-product-hero__buy" href="https://fwbstudio.tebex.io/package/7444827" target="_blank" rel="noreferrer">Purchase on Tebex</a>
+</div>
 
 # Tranquilizer — Commands
 
-`fs_tranquilizer` provides an administrative chat command to open the live in-game management interface.
-
----
-
-## Admin Commands
-
 ::: details /fs_tranquilizer
-Opens the Tranquilizer administration and configuration dashboard.
+Opens the admin menu, where you set timers, the item, hospitals, beds and permissions.
 
 ### Syntax
 ```
 /fs_tranquilizer
 ```
 
-### Required Permissions
-Requires the `fs_tranquilizer.admin` ACE permission or server administrative group rank.
-
-### Features inside Menu:
-* Adjust tranquilizer sedation duration and intensity.
-* Configure persistent database timers for combat logging.
-* Setup hospital recovery bed coordinates and orientation angles.
-* Select target engine (`ox_target`, `qb-target`) and notification providers.
+### Who can use it
+Players with the `fs_tranquilizer.admin` permission, and players who were given access in the menu. See [Installation](./installation#_2-add-the-admin-permission).
 :::
+
+Players need no command. They start the injection by targeting a dead player.

@@ -413,7 +413,7 @@ Welcome to the official documentation portal for **FWB Studio** resources. Selec
       </div>
       <h3>Tranquilizer</h3>
     </a>
-    <p>Tranquilizer gun, sleep dart mechanics & knockout script.</p>
+    <p>Hospital and EMS script with injection, surgery and recovery beds.</p>
     <div class="fwb-cat-card__links">
       <a href="/resources/tranquilizer/">Preview</a>
       <a href="/resources/tranquilizer/overview">Overview</a>

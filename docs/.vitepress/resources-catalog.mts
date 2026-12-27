@@ -354,7 +354,7 @@ export const RESOURCES: ResourceEntry[] = [
     name: 'Tranquilizer',
     repo: 'fs_tranquilizer',
     category: 'scripts',
-    seoKeywords: 'FiveM tranquilizer dart dead player medical script ESX QBCore Qbox',
+    seoKeywords: 'FiveM hospital script EMS ambulance medical script ESX QBCore Qbox',
     audited: true
   },
   {
