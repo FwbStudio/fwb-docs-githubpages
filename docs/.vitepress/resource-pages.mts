@@ -310,6 +310,19 @@ export const RESOURCE_PAGES: Record<string, ResourcePages> = {
     "commonErrors": true
   },
 
+  "vip-shop": {
+    "guides": [
+      { "text": "Tebex Setup", "slug": "tebex" },
+      { "text": "Shop & Packages", "slug": "shop" },
+      { "text": "Royal Pass", "slug": "royal-pass" },
+      { "text": "Discord Roles", "slug": "discord-roles" }
+    ],
+    "configuration": true,
+    "commands": true,
+    "exports": { "server": true },
+    "integrations": true,
+    "commonErrors": true
+  },
   "weave-wear": {
     "audited": true,
     "configuration": true,

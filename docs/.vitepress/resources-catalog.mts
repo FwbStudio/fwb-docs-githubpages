@@ -386,6 +386,14 @@ export const RESOURCES: ResourceEntry[] = [
   },
 
   {
+    slug: 'vip-shop',
+    name: 'VIP Shop & Royal Pass',
+    repo: 'fwb_vipshop',
+    category: 'scripts',
+    seoKeywords: 'FiveM VIP shop donator shop Tebex coins battle pass royal pass season daily drops Discord roles ESX QBCore Qbox',
+    tagline: 'An in-game donator shop with Tebex packages, VIP Coins, daily drops, a stash and a Royal Pass with two paid passes.'
+  },
+  {
     slug: 'weave-wear',
     name: 'Wig Craft & Sell',
     repo: 'fs_weavewear',
