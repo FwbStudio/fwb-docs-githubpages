@@ -41,7 +41,7 @@ Works on **ESX**, **QBCore** and **Qbox**, detected automatically.
 
 | Package | Resource Folder | Frameworks | Category |
 | --- | --- | --- | --- |
-| **Script Package v1.10** | `fs_fraud_v1` | ESX, QBCore, Qbox | FiveM Script |
+| **Script Package v1.10** | `fwb_fraud_v1` | ESX, QBCore, Qbox | FiveM Script |
 
 It also needs [`fwb_interact`](/resources/interact/), which is free.
 

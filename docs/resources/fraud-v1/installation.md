@@ -24,7 +24,7 @@ There is no database to import for the script itself.
 
 ## Items & inventory setup
 
-Open `fs_fraud_v1/Install_Me_First`:
+Open `fwb_fraud_v1/Install_Me_First`:
 
 * `items/` has the 10 items for `ox_inventory`, `qs-inventory`, `ak47_inventory` and `qb-core`. Copy the block for **your** inventory into its item list.
 * `sql/` has the job for ESX (`esx-job.sql`) and QBCore (`qb-core.lua`). You only need it with `Config.JobOnly = true`.
@@ -36,9 +36,9 @@ The generator needs a petrol can (`WEAPON_PETROLCAN`). If no shop on your server
 ## Install steps
 
 1. Create a category folder named `[fs]` inside your server's `resources/` directory (`resources/[fs]/`).
-2. Place `fwb_interact` and `fs_fraud_v1` in it. **Don't rename the folders.**
+2. Place `fwb_interact` and `fwb_fraud_v1` in it. **Don't rename the folders.**
 3. Complete **Items & inventory setup** above.
-4. Change `fs_fraud_v1/config/config.lua` to your liking.
+4. Change `fwb_fraud_v1/config/config.lua` to your liking.
 5. Add the folder to `server.cfg` **after** your framework and inventory:
 
 ```cfg
@@ -57,7 +57,7 @@ Type `/fwb_interact` to choose between Press E and Target for every script on yo
 
 1. Install `fwb_interact`.
 2. Keep a copy of your `config/config.lua`, `locales/language.lua`, `client/unlocked.lua` and `server/unlocked.lua`.
-3. Replace the `fs_fraud_v1` folder with the new one, then put those files back. They still work.
+3. Delete the old `fs_fraud_v1` folder, put in the new `fwb_fraud_v1` one, then put those files back into it. They still work. Don't run both.
 4. On QBCore and Qbox, set your dirty money item in `bridge/init.lua` (`Bridge.dirtyMoney`).
 5. Restart the server.
 

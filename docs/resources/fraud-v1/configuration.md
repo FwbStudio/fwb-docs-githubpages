@@ -1,6 +1,6 @@
 ---
 title: Fraud System v1 Configuration | FWB Studio Docs
-description: Detailed configuration guide for FiveM Fraud System v1 script (fs_fraud_v1).
+description: Detailed configuration guide for FiveM Fraud System v1 script (fwb_fraud_v1).
 ---
 
 <div class="fwb-inline-cta">
@@ -10,7 +10,7 @@ description: Detailed configuration guide for FiveM Fraud System v1 script (fs_f
 
 # Fraud System v1 — Configuration
 
-Edit `fs_fraud_v1/config/config.lua` to configure generator fuel rates, item removal rules, placement controls, shop NPCs, ATM card insertion parameters, and police alert chances.
+Edit `fwb_fraud_v1/config/config.lua` to configure generator fuel rates, item removal rules, placement controls, shop NPCs, ATM card insertion parameters, and police alert chances.
 
 ---
 
