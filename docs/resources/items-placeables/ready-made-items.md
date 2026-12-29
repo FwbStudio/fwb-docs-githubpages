@@ -20,7 +20,17 @@ These pages describe v2.0, which is not out yet. The download is still v1.2 (`fs
 
 ## Add Them to Your Inventory
 
-Everything is in the folder `INSTALL_ME_FIRST`. Use the file for **your inventory**.
+The pictures are in the folder `INSTALL_ME_FIRST/images`. Choose **your inventory**:
+
+| Inventory | Where to look |
+| :--- | :--- |
+| ox_inventory | [Below](#ox-inventory), with right-click buttons |
+| qb-, ps-, lj- and jpr-inventory | [Below](#qb-inventory) |
+| ESX without an inventory script | [Below](#esx-inventory) |
+| Quasar (qs-inventory) | [Items for qs-inventory](./items-other-inventories#quasar-qs-inventory) |
+| ak47_inventory | [Items for ak47_inventory](./items-other-inventories#ak47-inventory) |
+| codem-inventory | [Items for codem-inventory](./items-other-inventories#codem-inventory) |
+| core_inventory | [Items for core_inventory](./items-other-inventories#core-inventory) |
 
 ### ox_inventory
 
@@ -363,9 +373,9 @@ Everything is in the folder `INSTALL_ME_FIRST`. Use the file for **your inventor
 
 ### qb-inventory
 
-For qb-inventory and the inventories that read the items of `qb-core`:
+For qb-inventory, ps-inventory, lj-inventory and jpr-inventory, which read the items of `qb-core`:
 
-1. Copy the pictures from `INSTALL_ME_FIRST/images` to `qb-inventory/html/images`.
+1. Copy the pictures from `INSTALL_ME_FIRST/images` to the picture folder of your inventory, such as `qb-inventory/html/images`.
 2. Copy the lines of `items_qb-core.lua` into the list in `qb-core/shared/items.lua`.
 3. Restart the whole server.
 
@@ -425,7 +435,7 @@ fwb_briefcase      = { name = 'fwb_briefcase', label = 'Briefcase', weight = 300
 
 ### ESX inventory
 
-Only for ESX **without** ox_inventory:
+Only for ESX **without** an inventory script:
 
 1. Run `items_esx.sql` once in your database. Items you already have are left as they are.
 2. Restart the whole server.
