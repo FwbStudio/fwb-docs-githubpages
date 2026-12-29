@@ -70,6 +70,6 @@ The items stay the same.
 | `config/config.lua` | Shops, prices, chances, fuel and items |
 | `locales/language.lua` | All texts |
 | `bridge/themes.lua` | Colours: FwB, Dark Grey, White and Fluid Glass, or your own |
-| `bridge/init.lua` | Which framework, inventory, notification and dispatch to use (found automatically) and dirty money |
+| `bridge/init.lua` | Which framework, inventory, notification, dispatch and HUD to use (found automatically) and dirty money |
 | `server/unlocked.lua` | The police alert |
 | `client/unlocked.lua` | Notifications and the texts above devices |
