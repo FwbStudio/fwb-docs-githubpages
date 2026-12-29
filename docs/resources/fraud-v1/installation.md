@@ -10,10 +10,6 @@ description: Install Fraud System v1 on FiveM — dependencies, items setup, and
 
 # Fraud System v1 — Installation
 
-::: info Version 1.10 is coming soon
-These pages describe v1.10, which is not out yet. The download is still v1.9, which needs `fs_bridge` and `ox_lib`. Using it now? See the [v1.9 pages](https://github.com/FwbStudio/fwb-docs-githubpages/tree/eff30b1/docs/resources/fraud-v1).
-:::
-
 ## Dependencies
 
 | Resource | Required | Notes |
@@ -23,7 +19,7 @@ These pages describe v1.10, which is not out yet. The download is still v1.9, wh
 | Inventory | Optional | `ox_inventory`, `qs-inventory`, `qb-inventory` and others are found automatically, or your framework's own is used. |
 | `fs_notify` | Optional | [FWB Notify](/resources/notify/) is used by itself when it runs. Without it, the script shows its own notifications. |
 
-There is no database to import for the script itself. `fs_bridge` and `ox_lib` are **not** needed any more. Other scripts may still need them, so don't remove them just for this.
+There is no database to import for the script itself.
 
 
 ## Items & inventory setup
@@ -62,7 +58,7 @@ Type `/fwb_interact` to choose between Press E and Target for every script on yo
 1. Install `fwb_interact`.
 2. Keep a copy of your `config/config.lua`, `locales/language.lua`, `client/unlocked.lua` and `server/unlocked.lua`.
 3. Replace the `fs_fraud_v1` folder with the new one, then put those files back. They still work.
-4. On QBCore and Qbox, dirty money is set in `bridge/init.lua` now (`Bridge.dirtyMoney`), not in `fs_bridge`.
+4. On QBCore and Qbox, set your dirty money item in `bridge/init.lua` (`Bridge.dirtyMoney`).
 5. Restart the server.
 
 The items stay the same.

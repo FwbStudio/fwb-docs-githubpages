@@ -10,10 +10,6 @@ description: Fraud System v1 features and setup overview for FiveM. FiveM fraud 
 
 # Fraud System v1
 
-::: info Version 1.10 is coming soon
-These pages describe v1.10, which is not out yet. The download is still v1.9, which needs `fs_bridge` and `ox_lib`. Using it now? See the [v1.9 pages](https://github.com/FwbStudio/fwb-docs-githubpages/tree/eff30b1/docs/resources/fraud-v1).
-:::
-
 ### 💳 Fraud System – Scam Your Way to the Top
 
 Run a full underground fraud operation on your FiveM server with placeable gear, cloned cards, forged documents, and shady shops. Fraud System v1 is the classic FWB fraud stack — perfect for servers that want a proven criminal economy without the expanded v2 item set.
@@ -45,7 +41,7 @@ Works on **ESX**, **QBCore** and **Qbox**, detected automatically.
 
 | Package | Resource Folder | Frameworks | Category |
 | --- | --- | --- | --- |
-| **Script Package** | `fs_fraud_v1` | ESX, QBCore, Qbox | FiveM Script |
+| **Script Package v1.10** | `fs_fraud_v1` | ESX, QBCore, Qbox | FiveM Script |
 
 It also needs [`fwb_interact`](/resources/interact/), which is free.
 
@@ -62,7 +58,6 @@ Only the player who placed a device can use, move or pick it up. Placed devices 
 
 ## What's New in v1.10
 
-* `fs_bridge` and `ox_lib` are not needed any more.
 * Shops, the banker and all devices are used through FWB Interact.
 * The server decides every item, price and payout, and keeps the generator's fuel.
 * The script has its own notifications, progress bar, key hints and shop menu, with four themes.

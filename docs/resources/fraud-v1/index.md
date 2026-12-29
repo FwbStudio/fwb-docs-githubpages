@@ -15,10 +15,6 @@ description: Fraud System v1 preview and Tebex purchase. FiveM fraud script v1 E
   </div>
 </div>
 
-::: info Version 1.10 is coming soon
-These pages describe v1.10, which is not out yet. The download is still v1.9, which needs `fs_bridge` and `ox_lib`. Using it now? See the [v1.9 pages](https://github.com/FwbStudio/fwb-docs-githubpages/tree/eff30b1/docs/resources/fraud-v1).
-:::
-
 ## Preview videos
 
 <div class="fwb-video-grid"><div class="fwb-video-card"><div class="fwb-video-card__frame"><iframe src="https://www.youtube.com/embed/AKcZx05pLXo" title="Showcase" loading="lazy" allowfullscreen></iframe></div><p class="fwb-video-card__title">Showcase</p></div></div>

@@ -10,10 +10,6 @@ description: Detailed configuration guide for FiveM Fraud System v1 script (fs_f
 
 # Fraud System v1 — Configuration
 
-::: info Version 1.10 is coming soon
-These pages describe v1.10, which is not out yet. The download is still v1.9, which needs `fs_bridge` and `ox_lib`. Using it now? See the [v1.9 pages](https://github.com/FwbStudio/fwb-docs-githubpages/tree/eff30b1/docs/resources/fraud-v1).
-:::
-
 Edit `fs_fraud_v1/config/config.lua` to configure generator fuel rates, item removal rules, placement controls, shop NPCs, ATM card insertion parameters, and police alert chances.
 
 ---

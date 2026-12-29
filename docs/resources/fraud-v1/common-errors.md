@@ -5,10 +5,6 @@ description: Frequently asked questions, troubleshooting, and common error fixes
 
 # Fraud System v1 — Common Errors & FAQ
 
-::: info Version 1.10 is coming soon
-These pages describe v1.10, which is not out yet. The download is still v1.9, which needs `fs_bridge` and `ox_lib`. Using it now? See the [v1.9 pages](https://github.com/FwbStudio/fwb-docs-githubpages/tree/eff30b1/docs/resources/fraud-v1).
-:::
-
 Have a question or encounter an issue while running **fs_fraud_v1**? Check the common questions and error solutions below.
 
 ---
