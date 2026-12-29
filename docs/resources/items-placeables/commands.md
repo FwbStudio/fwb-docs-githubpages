@@ -1,6 +1,6 @@
 ---
-title: Items Placeables Commands | FWB Studio Docs
-description: In-game chat commands and keybinds for FiveM Items Placeables (fs_placeables).
+title: Items Placeables Commands & Keys | FWB Studio Docs
+description: Commands and keys of Items Placeables (fwb_placeables) for FiveM — the /fwb_placeables admin menu with its ACE, the /placeprop player menu, placing, throwing and kicking.
 ---
 
 <div class="fwb-inline-cta">
@@ -8,41 +8,59 @@ description: In-game chat commands and keybinds for FiveM Items Placeables (fs_p
   <a class="fwb-product-hero__buy" href="https://fwbstudio.tebex.io/package/7426487" target="_blank" rel="noreferrer">Purchase on Tebex</a>
 </div>
 
-# Items Placeables — Commands & Keybinds
+# Items Placeables — Commands & Keys
 
 ---
 
 ## Commands
 
+::: details /fwb_placeables
+Opens the admin menu. You can rename the command there.
+
+### Permission
+Requires the `fwb_placeables.admin` ACE. A player without it sees a screen with their own `add_ace` line and a copy button.
+
+```cfg
+add_ace identifier.license:YOUR_LICENSE fwb_placeables.admin allow
+```
+
+For a whole group, such as your admins:
+
+```cfg
+add_ace group.admin fwb_placeables.admin allow
+```
+:::
+
 ::: details /placeprop
-Opens the placement menu. It lists every item you carry that is in `Config.Items`, plus Money and Black Money. Choosing an item shows the amounts you can afford.
+Opens the player menu with everything the player carries and may place. `F9` does the same.
 
-### Syntax
-```
-/placeprop
-```
-
-The command name and key are set in `Config.Menu`. Set `Config.Menu.enable = false` to remove both.
+Rename it, change its key or turn it off in the [admin menu](./configuration#settings).
 :::
 
 ---
 
-## Default Keybinds
+## Keys
 
-| Key | Action | Description |
+These are the defaults. Change them on the [Keys page](./configuration#keys). `Shift`, `Ctrl` and the menu keys are fixed.
+
+| When | Key | What it does |
 | :--- | :--- | :--- |
-| **`F9`** | Open Menu | Opens the placement menu. Players can rebind it in GTA Settings → Key Bindings → FiveM |
-| **Aim** | Move Prop | The prop follows where you look, up to about 10 m from you |
-| **`Mouse Wheel`** | Rotate Prop | Rotates the prop around its vertical axis |
-| **`Arrow Up / Down`** | Raise / Lower | Moves the prop up or down |
-| **`E`** | Place | Places the prop. Only works while the outline is green or cyan |
-| **`Backspace` / `Esc` / Right mouse** | Cancel | Stops placement. Nothing is taken from you |
-| **`G` / Target** | Pick Up | Picks up a placed prop within 2.5 m and gives the item or money back |
+| Any time | `F9` | Open or close the player menu |
+| In the player menu | `↑` / `↓` or mouse wheel | Choose the item |
+| | `←` / `→` | Choose the amount |
+| | `Enter` | Place |
+| | `Backspace` | Close |
+| While placing | Mouse wheel | Turn |
+| | `Shift` / `Ctrl` | Turn faster / slower |
+| | `↑` / `↓` | Raise / lower |
+| | `E` | Place |
+| | `H` | Take it in the hand |
+| | `Backspace` | Cancel |
+| Item in the hand | Left mouse button | Throw, hold for further |
+| | `E` | Place it |
+| | `G` | Drop it |
+| | `Backspace` | Put it in the inventory |
+| Looking at a placed item | `E` (hold) | Pick up |
+| | `G` (hold) | Kick |
 
-### Outline colours
-
-| Colour | Meaning |
-| :--- | :--- |
-| Green | Ground — can place |
-| Cyan | On an object or vehicle that is big enough — can place |
-| Red | Object too small, or stacking is disabled — can't place |
+`Esc` and the right mouse button work like `Backspace`.

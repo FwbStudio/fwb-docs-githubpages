@@ -296,9 +296,9 @@ export const RESOURCES: ResourceEntry[] = [
   {
     slug: 'items-placeables',
     name: 'Items Placeables',
-    repo: 'fs_placeables',
+    repo: 'fwb_placeables',
     category: 'scripts',
-    seoKeywords: 'FiveM placeable items money prop drop cash ox_inventory physical prop placement script ESX QBCore Qbox',
+    seoKeywords: 'FiveM placeable items place throw kick props weapons money drop cash car trunk ox_inventory script ESX QBCore Qbox',
     audited: true
   },
   {

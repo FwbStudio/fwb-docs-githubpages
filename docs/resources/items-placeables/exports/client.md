@@ -1,64 +1,114 @@
 ---
 title: Items Placeables Client Exports | FWB Studio Docs
-description: Client-side exports and events for Items Placeables (fs_placeables) — runtime item registration and starting placement.
+description: Client exports and events of Items Placeables (fwb_placeables) for FiveM — additem, placeSlot, placeStack, holdSlot, getItem, placeitemhook and holditemhook for ESX, QBCore and Qbox scripts.
 ---
 
-# Client Exports
+<div class="fwb-inline-cta">
+  <a class="fwb-product-hero__buy" href="../">Preview</a>
+  <a class="fwb-product-hero__buy" href="https://fwbstudio.tebex.io/package/7426487" target="_blank" rel="noreferrer">Purchase on Tebex</a>
+</div>
+
+# Items Placeables — Client Exports
+
+| Name | What it does |
+| :--- | :--- |
+| [`additem`](#exports) | Gives an item its props from your script |
+| [`placeSlot`](#exports) | Starts placing one item from a slot |
+| [`placeStack`](#exports) | Starts placing the whole stack from a slot |
+| [`holdSlot`](#exports) | Takes one item from a slot in the hand |
+| [`getItem`](#exports) | Tells what a placed prop holds |
+| [`placeitemhook`](#events) | Event: starts placing an item |
+| [`holditemhook`](#events) | Event: takes an item in the hand |
+
+The old `exports['fs_placeables']:additem` and `fs_placeables:placeitemhook` [keep working](../upgrade#scripts-that-use-the-old-name).
 
 ---
 
 ## Exports
 
-:::: details exports['fs_placeables']:additem(item, data)
-Makes an item placeable at runtime without editing `config.lua`. On the client it adds the item to the placement menu and adds the pickup target to its models.
+::: details additem(item, data)
+Gives an item its props while the server runs, without the admin menu.
 
-::: warning Call it on both sides
-The client and server each keep their own item list. Call `additem` with the same data on the **client** (menu and target) and the **server** (prop model). See [Server Exports](./server).
-:::
+**Call it on the client and on the server**, with the same data. An item that is in the admin menu already is left as it is: the admin's choice wins.
 
-If the item is already in `Config.Items`, the call does nothing.
-
-### Arguments
-
-| Parameter | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `item` | `string` | **Yes** | The item's spawn name |
-| `data` | `table` | **Yes** | `[amount] = model`, same format as `Config.Items` |
-
-### Example
+* `item` — the item's name.
+* `data` — the prop for each amount: `[amount] = model`.
 
 ```lua
-exports['fs_placeables']:additem('repairkit', {
-    [1] = `prop_tool_box_04`
+-- in a shared script, or in both your client and your server file
+exports.fwb_placeables:additem('repairkit', {
+    [1] = `prop_tool_box_04`,
 })
 ```
-::::
+:::
+
+::: details placeSlot(slot)
+Starts placing **one** of the item in this inventory slot. For money it takes the smallest amount you set.
+
+```lua
+exports.fwb_placeables:placeSlot(slot)
+```
+
+`placeSlot`, `placeStack` and `holdSlot` are made for the [right-click buttons](../right-click-buttons) of **ox_inventory** and work only with it. With another inventory, use the [events](#events).
+:::
+
+::: details placeStack(slot)
+Starts placing **everything** in this slot as one prop. ox_inventory only.
+
+```lua
+exports.fwb_placeables:placeStack(slot)
+```
+:::
+
+::: details holdSlot(slot)
+Takes one of the item in this slot in the hand, to throw or carry it. ox_inventory only.
+
+```lua
+exports.fwb_placeables:holdSlot(slot)
+```
+:::
+
+::: details getItem(entity)
+Returns what a placed prop holds, or `nil` when the entity is not a placed item.
+
+```lua
+local info = exports.fwb_placeables:getItem(entity)
+if info then
+    print(info.item, info.count, info.label)
+end
+```
+:::
 
 ---
 
 ## Events
 
-::: details TriggerEvent('fs_placeables:placeitemhook', item, count)
-Starts placement of `count` of `item` without the menu. Use it from a usable item, an ox_inventory item button, a radial menu, etc.
+Use these from a usable item, a radial menu or your own inventory's buttons. The server checks that the player has the item before anything happens.
 
-The server checks the player has enough before the preview opens. The item is only taken when the prop is placed.
+::: details fwb_placeables:placeitemhook (item, count, slot)
+Starts the preview.
 
-### Arguments
-
-| Parameter | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `item` | `string` | **Yes** | Item name in `Config.Items` (or `money` / `black_money` / `markedbills`) |
-| `count` | `number` | No | Amount to place. Defaults to `1`. Use an amount from `Config.Items`, otherwise the `[1]` model or `Config.defaultprop` is used |
-
-### Example
+* `item` — the item's name.
+* `count` — optional, 1 when left out. This many go into one prop.
+* `slot` — optional. Exactly the item in this slot, so its data stays with it.
 
 ```lua
--- client side
-TriggerEvent('fs_placeables:placeitemhook', 'money', 10000)
+-- client
+TriggerEvent('fwb_placeables:placeitemhook', 'repairkit', 1)
 
--- from a server script
-TriggerClientEvent('fs_placeables:placeitemhook', source, 'repairkit', 1)
+-- server
+TriggerClientEvent('fwb_placeables:placeitemhook', source, 'repairkit', 1)
 ```
+:::
 
-For an ox_inventory button example, see [Place Money Using ox_inventory](../place-money-ox-inventory#optional-add-a-place-button-to-the-money-item).
+::: details fwb_placeables:holditemhook (item, count, slot)
+Takes the item in the hand. The same arguments as above. The item has to be allowed to be thrown, and small enough for the hand.
+
+```lua
+-- client
+TriggerEvent('fwb_placeables:holditemhook', 'water_bottle', 1)
+
+-- server
+TriggerClientEvent('fwb_placeables:holditemhook', source, 'water_bottle', 1)
+```
 :::

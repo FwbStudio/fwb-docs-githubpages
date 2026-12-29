@@ -1,6 +1,6 @@
 ---
 title: Items Placeables Overview | FWB Studio Docs
-description: Items Placeables features and setup overview for FiveM. Physical 3D item prop placement for ESX, QBCore, and Qbox.
+description: Items Placeables v2.0 features — place, stack, throw and kick items, weapons and money as props in FiveM, load car trunks, and set it all in game for ESX, QBCore and Qbox.
 ---
 
 <div class="fwb-inline-cta">
@@ -10,49 +10,88 @@ description: Items Placeables features and setup overview for FiveM. Physical 3D
 
 # Items Placeables
 
-### 📦 Items Placeables – Drop & Position Physical Props Anywhere
-
-Turn inventory items and money into physical 3D props that players place in the world and pick up again. Good for drug drops, cash handoffs, police roadblocks, construction scenes, food roleplay and housing decoration.
-
-Works with **ESX**, **QBCore**, and **Qbox** through **FS Bridge**.
-
----
-
-#### ⚙️ Key Features
-
-* **Free placement preview** — The prop follows where you aim. Rotate it with the mouse wheel, raise or lower it with the arrow keys, and place it with `E`. A green outline means it can be placed, red means it can't.
-* **Place on objects and vehicles** — Put props on tables, crates or vehicle hoods. Props placed on a vehicle attach to it and move with it.
-* **Money as props** — Cash and dirty money come straight from the framework accounts. Each configured amount has its own prop:
-  * $1,000 = `prop_cash_pile_01` (cash pile)
-  * $10,000 = `prop_money_bag_01` (money bag)
-  * $1,000,000 = `prop_cash_case_01` (briefcase)
-* **Target or 3D text pickup** — `ox_target` / `qb-target`, or floating `Press G to pickup` text.
-* **Placement menu (`F9` / `/placeprop`)** — Lists every placeable item the player carries, then the amounts they can afford.
-* **Continuous placement** — After placing, the next copy opens straight away while the player still has enough.
-* **Runtime registration** — The `additem` export makes items placeable from another resource, and the `fs_placeables:placeitemhook` event starts placement from usable items or inventory buttons.
-* **Stacking control** — `Config.disallowItemStacking` blocks placing props on top of other props.
-* **[Place money using ox_inventory](./place-money-ox-inventory)** — Drop cash piles, money bags and black money that sync with ox_inventory on ESX, QBCore and Qbox.
-
----
-
-## Package
-
-| Package | Resource Folder | Version | Frameworks |
-| :--- | :--- | :--- | :--- |
-| **Script Package** | `fs_placeables` | v1.2 | ESX, QBCore, Qbox |
-| **Bridge** | `fs_bridge` | v3.7 or newer | ESX, QBCore, Qbox |
-
-::: info Good to know
-Placed props are not saved. They are removed when the server or `fs_placeables` restarts, and the items or money in them are lost. Anyone within 2.5 m can pick up a placed prop.
+::: info Version 2.0 is coming soon
+These pages describe v2.0, which is not out yet. The download is still v1.2 (`fs_placeables`). Using it now? See the [v1.2 pages](https://github.com/FwbStudio/fwb-docs-githubpages/tree/9e125f0/docs/resources/items-placeables).
 :::
 
+### 📦 Items Placeables – Place, Throw and Kick What You Carry
+
+Players turn what is in their inventory into real props: put a box on a table, load a trunk, throw a bottle, kick a ball to a friend, or drop a bag of cash. Someone else can pick it up again.
+
+There is **no config file**. Everything is set in game with `/fwb_placeables` and saved in the database, which creates its tables on first start.
+
+Works on **ESX**, **QBCore** and **Qbox**, detected automatically.
+
+| Package | |
+| :--- | :--- |
+| Folder | `fwb_placeables` (`fs_placeables` before v2.0) |
+| Version | v2.0, coming soon |
+| Frameworks | ESX, QBCore, Qbox |
+| Admin command | `/fwb_placeables` (can be renamed) |
+| Player command | `/placeprop` (can be renamed or turned off) |
+| Shortcut key | `F9` (can be changed) |
+| Needs | `ox_lib`, `oxmysql`, [`fwb_interact`](/resources/interact/) |
+| Languages | 11 included; add your own in `locale/` ([Languages](./configuration#language)) |
+
+Coming from v1.2? See [Upgrade from v1.2](./upgrade).
+
 ---
 
-## Documentation
+#### 📍 Placing
 
-- [Installation](./installation) — dependencies and server.cfg
-- [Configuration](./configuration) — `config.lua` and the items table
-- [Commands](./commands) — placement menu and controls
-- [Exports — Client](./exports/client) / [Server](./exports/server) — runtime item registration and the placement event
-- [Place Money Using ox_inventory](./place-money-ox-inventory) — drop cash, money bags and black money with ox_inventory
-- [Common Errors](./common-errors) — console messages and fixes
+* **See it before you place it** — a see-through preview follows where the player looks. The line around it shows if it fits.
+* **Turn, raise and lower** — with a faster and a slower speed for exact work.
+* **Stack items** — on tables, on other props and on each other. Take the lower one away and what stood on it comes down.
+* **Everything they carry** — an item without its own prop uses the default prop. You can also allow only the items you choose, or block some.
+* **Different props for different amounts** — a pile of cash, a money bag, a briefcase.
+* **Weapons** — every weapon of the game has its own prop and lies flat on the ground.
+
+#### 🤾 Throwing and Kicking
+
+* **In the hand** — take an item in the hand, hold the key for a longer throw, drop it or put it away.
+* **Kick** — hold the key to kick harder. A player standing in front gets the pass.
+* **Weight counts** — big items are carried with two hands and pushed instead of kicked. Heavy ones don't fly as far, and leave dust and a crack where they land.
+
+See [Placing, Throwing & Kicking](./how-it-works).
+
+#### 🚚 Vehicles
+
+* **Load trunks, vans and pickups** — the trunk opens to load it and shuts again after.
+* **The load stays with the car** — it goes into the garage with a player's own car and comes back with it.
+* **It can fall out** — when an open vehicle tips over. A closed van or a shut trunk keeps its load.
+
+See [Vehicles & Trunks](./vehicles).
+
+#### 💾 Nothing Gets Lost
+
+* **Saved** — placed items are still there after a restart, unless you make an item temporary.
+* **Item data stays** — ammo, serial number and durability come back with the item.
+* **Safe** — the server keeps what each prop holds. A player's game can't change the item or the amount.
+
+#### 🛠️ Admin
+
+* **In-game menu** — items and props, distances, keys, colors, language and theme. Changes apply at once for everyone.
+* **Who can pick it up** — everyone, only the player who placed it, or certain jobs, for each item.
+* **Clean up** — remove items nobody touched for a number of days.
+* **4 themes** for the menus, notifications and key hints.
+
+#### 🔓 Open Files
+
+* The `bridge/` folder (frameworks, inventories, notifications and themes) and the `locale/` folder. See [Integrations](./integrations).
+* [Exports and events](./exports/client) for your own scripts.
+
+---
+
+## More
+
+* [Installation](./installation)
+* [Upgrade from v1.2](./upgrade)
+* [Placing, Throwing & Kicking](./how-it-works)
+* [Vehicles & Trunks](./vehicles)
+* [Place Money Using ox_inventory](./place-money-ox-inventory)
+* [Right-click Buttons](./right-click-buttons)
+* [Configuration](./configuration)
+* [Commands & Keys](./commands)
+* Exports: [Client](./exports/client) / [Server](./exports/server)
+* [Integrations](./integrations)
+* [Common Errors](./common-errors)

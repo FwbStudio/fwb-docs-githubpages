@@ -306,7 +306,7 @@ Welcome to the official documentation portal for **FWB Studio** resources. Selec
       </div>
       <h3>Items Placeables</h3>
     </a>
-    <p>Deployable world props, furniture & objects script.</p>
+    <p>Place, throw and kick items, weapons and money as props.</p>
     <div class="fwb-cat-card__links">
       <a href="/resources/items-placeables/">Preview</a>
       <a href="/resources/items-placeables/overview">Overview</a>

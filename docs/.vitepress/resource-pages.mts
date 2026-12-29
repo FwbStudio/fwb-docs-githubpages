@@ -210,18 +210,19 @@ export const RESOURCE_PAGES: Record<string, ResourcePages> = {
   },
   "items-placeables": {
     "audited": true,
+    "installGuides": [
+      { "text": "Upgrade from v1.2", "slug": "upgrade" }
+    ],
+    "guides": [
+      { "text": "Placing, Throwing & Kicking", "slug": "how-it-works" },
+      { "text": "Vehicles & Trunks", "slug": "vehicles" },
+      { "text": "Place Money Using ox_inventory", "slug": "place-money-ox-inventory" },
+      { "text": "Right-click Buttons", "slug": "right-click-buttons" }
+    ],
     "configuration": true,
     "commands": true,
-    "exports": {
-      "client": true,
-      "server": true
-    },
-    "guides": [
-      {
-        "text": "Place Money Using ox_inventory",
-        "slug": "place-money-ox-inventory"
-      }
-    ],
+    "exports": { "client": true, "server": true },
+    "integrations": true,
     "commonErrors": true
   },
   "portable-parking": {
