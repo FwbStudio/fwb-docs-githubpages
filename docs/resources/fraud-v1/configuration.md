@@ -47,7 +47,7 @@ Config.Controls = {
     right = 14,
     place = 38,   -- E key to place
     cancel = 177, -- Backspace / right mouse button to cancel
-    pickup = 47,  -- not used: pick up is H, move is G
+    pickup = 47,  -- not used: pick up and move are in the list at the device
 }
 
 Config.Speed = {
@@ -178,7 +178,7 @@ Config.Progressbar = {
 * **`Config.RemoveOnUse`**: When `true`, equipment items are removed from player inventory as soon as they are placed down in the world.
 
 ### 🖐️ Keys at a Device
-With Press E in [FWB Interact](/resources/interact/): **E** uses the device, **H** picks it up and **G** moves it. With Target, the same options are in the target list. A device can't be moved or picked up while the generator runs.
+With Press E in [FWB Interact](/resources/interact/): scroll or use the arrow keys to choose an option (use, move or pick up), then press **E**. With Target, the same options are in the target list. A device can't be moved or picked up while the generator runs.
 
 ### 🏪 Shops & Banker Buyer
 * **Shops `[1]` to `[3]`**: Configure black-market NPC vendors selling scam equipment, white slips, blank cards, and info USBs.
