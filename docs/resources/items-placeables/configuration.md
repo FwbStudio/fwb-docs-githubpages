@@ -37,7 +37,7 @@ Each item in the list has its own prop and rules.
 | Setting | Default | What it does |
 | :--- | :--- | :--- |
 | **Prop** | The default prop | The name of the prop in the game, such as `prop_cs_burger_01`. The menu says if it exists |
-| **Props for other amounts** | None | Another prop from a certain amount on, such as a bag from 10,000 |
+| **Props for other amounts** | None | Another prop from a certain amount on, such as a money bag from 100,000 |
 | **Who can pick it up** | Everyone | See [below](#who-can-pick-it-up) |
 | **Can be thrown** | On | Players can take it in the hand and throw it |
 | **Can be kicked** | On | Players can kick it |

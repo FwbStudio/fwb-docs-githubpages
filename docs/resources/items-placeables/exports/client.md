@@ -42,11 +42,15 @@ exports.fwb_placeables:additem('repairkit', {
 ```
 :::
 
-::: details placeSlot(slot)
-Starts placing **one** of the item in this inventory slot. For money it takes the smallest amount you set.
+::: details placeSlot(slot, amount)
+Starts placing the item in this inventory slot.
+
+* `slot` — the slot number.
+* `amount` — optional. Exactly this many go into one prop. Without it, **one** is placed, or for money the smallest amount you set.
 
 ```lua
 exports.fwb_placeables:placeSlot(slot)
+exports.fwb_placeables:placeSlot(slot, 1000)
 ```
 
 `placeSlot`, `placeStack` and `holdSlot` are made for the [right-click buttons](../right-click-buttons) of **ox_inventory** and work only with it. With another inventory, use the [events](#events).
@@ -60,8 +64,8 @@ exports.fwb_placeables:placeStack(slot)
 ```
 :::
 
-::: details holdSlot(slot)
-Takes one of the item in this slot in the hand, to throw or carry it. ox_inventory only.
+::: details holdSlot(slot, amount)
+Takes one of the item in this slot in the hand, to throw or carry it. `amount` is optional, as above. ox_inventory only.
 
 ```lua
 exports.fwb_placeables:holdSlot(slot)

@@ -1,6 +1,6 @@
 ---
 title: Right-click Place Button for ox_inventory | FWB Studio Docs
-description: Add Place, Place all and Throw / carry buttons to the right-click menu of ox_inventory items and weapons in FiveM with Items Placeables (fwb_placeables).
+description: Add Place, amounts and Throw / carry buttons to the right-click menu of ox_inventory items and weapons in FiveM with Items Placeables (fwb_placeables).
 ---
 
 <div class="fwb-inline-cta">
@@ -12,7 +12,7 @@ description: Add Place, Place all and Throw / carry buttons to the right-click m
 
 Players can place or throw an item from the right-click menu of **ox_inventory**. This is optional: the `F9` menu works without it.
 
-ox_inventory only shows buttons that are written in its own item files, so you add them there. The same examples are in `INSTALL_ME_FIRST/ox_inventory_right_click.lua`.
+ox_inventory only shows buttons that are written in its own item files, so you add them there.
 
 ---
 
@@ -26,7 +26,6 @@ Open `ox_inventory/data/items.lua` and copy the buttons into every item that sho
     weight = 500,
     buttons = {
         { label = 'Place', action = function(slot) exports.fwb_placeables:placeSlot(slot) end },
-        { label = 'Place all', action = function(slot) exports.fwb_placeables:placeStack(slot) end },
         { label = 'Throw / carry', action = function(slot) exports.fwb_placeables:holdSlot(slot) end },
     },
 },
@@ -35,10 +34,23 @@ Open `ox_inventory/data/items.lua` and copy the buttons into every item that sho
 | Button | What it does |
 | :--- | :--- |
 | **Place** | Places one |
-| **Place all** | Places the whole stack as one prop |
 | **Throw / carry** | Takes one in the hand |
 
-Exactly the item in that slot is used, so its durability and other data stay with it.
+Exactly the item in that slot is used, so its durability and other data stay with it. Leave **Throw / carry** out when the item can't be thrown.
+
+### A list of amounts
+
+Give the buttons the same `group`, and the number to the export. **Place** then opens a list:
+
+```lua
+buttons = {
+    { label = '10', group = 'Place', action = function(slot) exports.fwb_placeables:placeSlot(slot, 10) end },
+    { label = '50', group = 'Place', action = function(slot) exports.fwb_placeables:placeSlot(slot, 50) end },
+    { label = 'All', group = 'Place', action = function(slot) exports.fwb_placeables:placeStack(slot) end },
+},
+```
+
+That many go into one prop. An amount without its own prop uses the prop of the next smaller amount. For cash, copy the [money buttons](./place-money-ox-inventory#add-place-buttons-to-the-money-item).
 
 ---
 
