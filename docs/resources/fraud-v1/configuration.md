@@ -10,6 +10,10 @@ description: Detailed configuration guide for FiveM Fraud System v1 script (fs_f
 
 # Fraud System v1 — Configuration
 
+::: info Version 1.10 is coming soon
+These pages describe v1.10, which is not out yet. The download is still v1.9, which needs `fs_bridge` and `ox_lib`. Using it now? See the [v1.9 pages](https://github.com/FwbStudio/fwb-docs-githubpages/tree/eff30b1/docs/resources/fraud-v1).
+:::
+
 Edit `fs_fraud_v1/config/config.lua` to configure generator fuel rates, item removal rules, placement controls, shop NPCs, ATM card insertion parameters, and police alert chances.
 
 ---
@@ -46,8 +50,8 @@ Config.Controls = {
     left = 15,
     right = 14,
     place = 38,   -- E key to place
-    cancel = 177, -- H / Backspace to cancel
-    pickup = 47,  -- G key to pick up
+    cancel = 177, -- Backspace / right mouse button to cancel
+    pickup = 47,  -- not used: pick up is H, move is G
 }
 
 Config.Speed = {
@@ -176,6 +180,9 @@ Config.Progressbar = {
 ### 📦 Placement & Equipment Pickup
 * **`Config.PickupAllowed`**: Controls whether placed generators, skimmers, laptops, and printers can be picked back up by players into their inventory.
 * **`Config.RemoveOnUse`**: When `true`, equipment items are removed from player inventory as soon as they are placed down in the world.
+
+### 🖐️ Keys at a Device
+With Press E in [FWB Interact](/resources/interact/): **E** uses the device, **H** picks it up and **G** moves it. With Target, the same options are in the target list. A device can't be moved or picked up while the generator runs.
 
 ### 🏪 Shops & Banker Buyer
 * **Shops `[1]` to `[3]`**: Configure black-market NPC vendors selling scam equipment, white slips, blank cards, and info USBs.
