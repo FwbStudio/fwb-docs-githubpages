@@ -81,6 +81,7 @@ Money and weapons have their props already.
 ## Next
 
 * [Configuration](./configuration) — every setting in the menu
+* [Ready-made Items](./ready-made-items) — 36 items with pictures for your inventory
 * [Right-click Buttons](./right-click-buttons) — **Place** and **Throw / carry** in ox_inventory
 * [Place Money Using ox_inventory](./place-money-ox-inventory)
 

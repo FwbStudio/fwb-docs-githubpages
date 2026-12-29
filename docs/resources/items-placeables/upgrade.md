@@ -107,6 +107,7 @@ Use the new names in new code. Everything that is new in v2.0 has only the new n
 * A new player menu, without the mouse, that shows the inventory slot
 * Choose who can pick an item up: everyone, the player who placed it, or certain jobs and grades
 * Block items, allow only listed ones, make items temporary, clean up old ones
+* 36 [ready-made items](./ready-made-items) with pictures
 * Right-click buttons for ox_inventory
 * Exports to create, find and remove placed items from your own scripts
 

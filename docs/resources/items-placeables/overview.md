@@ -89,6 +89,7 @@ See [Vehicles & Trunks](./vehicles).
 * [Placing, Throwing & Kicking](./how-it-works)
 * [Vehicles & Trunks](./vehicles)
 * [Place Money Using ox_inventory](./place-money-ox-inventory)
+* [Ready-made Items](./ready-made-items)
 * [Right-click Buttons](./right-click-buttons)
 * [Configuration](./configuration)
 * [Commands & Keys](./commands)

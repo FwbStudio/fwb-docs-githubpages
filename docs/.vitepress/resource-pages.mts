@@ -215,6 +215,7 @@ export const RESOURCE_PAGES: Record<string, ResourcePages> = {
     ],
     "guides": [
       { "text": "Placing, Throwing & Kicking", "slug": "how-it-works" },
+      { "text": "Ready-made Items", "slug": "ready-made-items" },
       { "text": "Vehicles & Trunks", "slug": "vehicles" },
       { "text": "Place Money Using ox_inventory", "slug": "place-money-ox-inventory" },
       { "text": "Right-click Buttons", "slug": "right-click-buttons" }
