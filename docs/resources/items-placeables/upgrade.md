@@ -23,7 +23,7 @@ Version 2.0 has a **new name**: `fs_placeables` is now `fwb_placeables`. Your ol
 1. **Pick up what lies around.** v1.2 doesn't save placed items, so they are gone when it stops.
 2. **Copy your old file** `fs_placeables/config/config.lua` to a safe place.
 3. **Delete the `fs_placeables` folder** and put `fwb_placeables` in its place. Don't run both.
-4. **Install what v2.0 needs**: `oxmysql` and [FWB Interact](/resources/interact/) next to `ox_lib`. OneSync has to be on.
+4. **Install what v2.0 needs**: `oxmysql` and [FWB Interact](/resources/interact/). This script doesn't need `ox_lib` any more. OneSync has to be on.
 5. **Put your old file** in the new script, as `fwb_placeables/config/config.lua`. Next to `fxmanifest.lua` works too.
 6. **Change `server.cfg`**: `fs_placeables` becomes `fwb_placeables`, after `fwb_interact`. Add your admin line:
 

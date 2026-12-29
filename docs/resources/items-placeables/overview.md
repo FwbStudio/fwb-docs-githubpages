@@ -30,7 +30,7 @@ Works on **ESX**, **QBCore** and **Qbox**, detected automatically.
 | Admin command | `/fwb_placeables` (can be renamed) |
 | Player command | `/placeprop` (can be renamed or turned off) |
 | Shortcut key | `F9` (can be changed) |
-| Needs | `ox_lib`, `oxmysql`, [`fwb_interact`](/resources/interact/) |
+| Needs | `oxmysql`, [`fwb_interact`](/resources/interact/) |
 | Languages | 11 included; add your own in `locale/` ([Languages](./configuration#language)) |
 
 Coming from v1.2? See [Upgrade from v1.2](./upgrade).

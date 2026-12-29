@@ -22,7 +22,6 @@ Follow [Upgrade from v1.2](./upgrade) instead. It keeps your items and settings.
 
 | Resource | Required | Notes |
 | :--- | :--- | :--- |
-| `ox_lib` | Yes | Free library, on [GitHub](https://github.com/overextended/ox_lib). |
 | `oxmysql` | Yes | The database. Tables are created on first start; there is nothing to import. |
 | `fwb_interact` | Yes | [FWB Interact](/resources/interact/) is free. Players use it to pick up and kick placed items. |
 | Framework | Yes | `es_extended`, `qb-core` or `qbx_core`. |
@@ -30,17 +29,16 @@ Follow [Upgrade from v1.2](./upgrade) instead. It keeps your items and settings.
 | Inventory | Optional | 14 inventories are supported, or your framework's own. See [Integrations](./integrations). |
 | `fs_notify` | Optional | [FWB Notify](/resources/notify/) is used by itself when it runs. Without it, the script shows its own notifications. |
 
-`fs_bridge` and a target script are **not** needed any more.
+`fs_bridge`, `ox_lib` and a target script are **not** needed any more. Other scripts, such as `ox_inventory`, may still need `ox_lib`, so don't remove it just for this.
 
 ---
 
 ## Install Steps
 
 1. Put `fwb_placeables` in your `resources` folder. **Don't rename the folder**: other scripts find it by this name.
-2. Add it to `server.cfg` **after** `ox_lib`, `oxmysql`, your framework, your inventory and `fwb_interact`:
+2. Add it to `server.cfg` **after** `oxmysql`, your framework, your inventory and `fwb_interact`:
 
 ```cfg
-ensure ox_lib
 ensure oxmysql
 ensure es_extended        # or qb-core / qbx_core
 ensure ox_inventory       # your inventory

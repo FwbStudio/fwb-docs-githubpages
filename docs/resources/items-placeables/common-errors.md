@@ -19,7 +19,7 @@ The server console names most setup problems. Look there first.
 | Symptom | Cause | Fix |
 | :--- | :--- | :--- |
 | Console says the resource must be named `fwb_placeables` | The folder was renamed, or still has the old name. | Name it `fwb_placeables`, use that name in `server.cfg` and restart. |
-| The script doesn't start and the console names `ox_lib`, `oxmysql` or `fwb_interact` | A script it needs is missing. | Install it and start it before `fwb_placeables`. |
+| The script doesn't start and the console names `oxmysql` or `fwb_interact` | A script it needs is missing. | Install it and start it before `fwb_placeables`. |
 | "no framework found" | No supported framework is running. | Start `es_extended`, `qb-core` or `qbx_core` before `fwb_placeables`. |
 | "the database could not be reached" | `oxmysql` isn't running or can't connect. | Check your database settings. Until then the default settings are used and nothing can be saved. |
 | `/fwb_placeables` shows "Permission denied" | You don't have the `fwb_placeables.admin` ACE. | Copy the line on that screen into `server.cfg` and restart the server. |
