@@ -144,7 +144,11 @@ export const RESOURCE_PAGES: Record<string, ResourcePages> = {
   },
   "gun-jamming": {
     "audited": true,
+    "installGuides": [
+      { "text": "Upgrade from v1", "slug": "upgrade" }
+    ],
     "configuration": true,
+    "exports": { "client": true },
     "commonErrors": true
   },
   "icebox": {

@@ -212,7 +212,7 @@ export const RESOURCES: ResourceEntry[] = [
   {
     slug: 'gun-jamming',
     name: 'Gun Jamming',
-    repo: 'fs_gunjamming',
+    repo: 'fwb_gunjamming',
     category: 'scripts',
     audited: true,
     seoKeywords: 'FiveM gun jamming script'

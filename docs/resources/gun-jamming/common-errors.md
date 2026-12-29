@@ -1,82 +1,66 @@
 ---
-title: Gun Jamming Common Errors & FAQ | FWB Studio Docs
-description: Frequently asked questions, troubleshooting, and common error fixes for FiveM Gun Jamming script.
+title: Gun Jamming Common Errors | FWB Studio Docs
+description: Gun Jamming (fwb_gunjamming) troubleshooting for FiveM — the resource name, guns that jam too often or never, add-on guns, jobs and the old config.lua.
 ---
 
-# Gun Jamming — Common Errors & FAQ
+<div class="fwb-inline-cta">
+  <a class="fwb-product-hero__buy" href="./">Preview</a>
+  <a class="fwb-product-hero__buy" href="https://fwbstudio.tebex.io/package/7426484" target="_blank" rel="noreferrer">Purchase on Tebex</a>
+</div>
 
-Have a question or encounter an issue while running **fs_gunjamming**? Check the common questions and error solutions below.
+# Gun Jamming — Common Errors
 
----
-
-### ❓ Q: "Attempt to index a nil value (field 'FWB')" error on server start?
-
-::: danger Cause
-This error occurs because `fs_bridge` is missing, not started, or not running on your server before **fs_gunjamming** initializes.
-:::
-
-::: tip Solution
-1. Ensure `fs_bridge` is installed in your `resources/[fs]/` folder alongside `fs_gunjamming`.
-2. In your `server.cfg`, ensure `ox_lib` and `[fs]` category folder in proper order:
-   ```lua
-   ensure ox_lib
-
-   -- make sure to ensure all resources above this to make it work properly
-   ensure [fs] -- ensure it as last resource
-   ```
-3. Update `fs_bridge` to the latest version.
-:::
+The server console names most setup problems. Look there first.
 
 ---
 
-### ❓ Q: Whitelisted job weapons (police/sheriff) are still jamming?
+## Setup
 
-::: danger Cause
-The player's framework job name does not match the job key in `config.Whitelistedjobs` inside `fs_gunjamming/config/config.lua`.
-:::
+| Symptom | Cause | Fix |
+| :--- | :--- | :--- |
+| Console says the resource must be named `fwb_gunjamming` | The folder was renamed, or still has the old name. | Name it `fwb_gunjamming`, use that name in `server.cfg` and restart. |
+| The script doesn't start and the console names `oxmysql` | `oxmysql` is missing. | Install it and start it before `fwb_gunjamming`. |
+| "the database could not be reached" | `oxmysql` isn't running or can't connect. | Check your database settings. Until then the default settings are used and nothing can be saved. |
+| `/fwb_gunjamming` shows "Permission denied" | You don't have the `fwb_gunjamming.admin` ACE. | Copy the line on that screen into `server.cfg` and restart the server. |
+| "Not saved: the database did not answer" | The same database problem. | Check `oxmysql`, then press **Save** again. |
+| The Bridge page says "None found on this server" | No supported framework is running. | Start `es_extended`, `qb-core` or `qbx_core` before `fwb_gunjamming`. |
 
-::: tip Solution
-1. Open `fs_gunjamming/config/config.lua`.
-2. Check `config.Whitelistedjobs`.
-3. Verify that your framework job name matches exactly (e.g. `['police'] = true`, `['sheriff'] = true`).
-4. Restart `fs_gunjamming`.
-:::
+## Upgrade from v1
 
----
+| Symptom | Cause | Fix |
+| :--- | :--- | :--- |
+| Your old weapons are not in the list | The old file is in another folder, or the script was not restarted. | Put it at `fwb_gunjamming/config/config.lua` and restart the script. |
+| "the old config/config.lua could not be read" | There is a mistake in the file. The message names the line. | Fix it and restart. |
+| Weapons you added in the menu are gone | The old file was new or changed, so its list replaced yours. | Add them again. The same file is not taken over a second time. |
 
-### ❓ Q: Newly added weapon is not jamming or causes a config error?
+## Jams
 
-::: danger Cause
-Weapon names inside `config.Weapons` were written in lowercase or formatted with incorrect quotation marks instead of backticks.
-:::
+| Symptom | Cause | Fix |
+| :--- | :--- | :--- |
+| The Pistol jams on every bullet | Its jam chance is 100% at first. | Lower it on the [Weapons page](./configuration#weapons). |
+| A gun never jams | It is not in the list, **Can jam** is off, or its chance is very low. | Check it on the [Weapons page](./configuration#weapons). |
+| No gun jams for one player | Their job is chosen at **Guns never jam for**. | Change it on the [Jamming page](./configuration#jobs-whose-guns-never-jam). |
+| Police guns still jam | The job or the grade is not chosen. | Choose the job and its grades at **Guns never jam for**. |
+| Guns jam more often than you set | It rains, or the gun is wet or hot. The chance is then doubled. | Turn the cause off on the [Causes page](./configuration#causes). |
+| Guns jam twice, and the console names `ak47_inventory` | That inventory has gun jams of its own, and they are on. | Set `Enable = false` in `ak47_inventory/configs/config-gunjamming.lua`. |
+| The gun is still jammed after clearing | The unjam chance is below 100%, or the gun was put away halfway. | Raise the [unjam chance](./configuration#weapons), or clear it again. |
 
-::: tip Solution
-1. Open `fs_gunjamming/config/config.lua`.
-2. Ensure weapon hash keys are written in **ALL UPPERCASE** inside backticks:
-   ```lua
-   [`WEAPON_COMBATPISTOL`] = { JamChance = 25, UnjamChance = 80 },
-   ```
-3. Restart `fs_gunjamming`.
-:::
+## Adding a Gun
 
----
+| Symptom | Cause | Fix |
+| :--- | :--- | :--- |
+| "... does not exist on this server" | The spawn name is wrong, or the add-on gun isn't running. | Check the name in the add-on's files and start it before you verify. |
+| "... is not a gun, it can not jam" | It is a melee weapon or something you throw. | Only guns can jam. |
+| **Add** can't be pressed | The name was not verified yet. | Press **Verify** first. |
 
-### ❓ Q: Players fire accidental shots or damage teammates while unjamming?
+## Accidental Fire
 
-::: danger Cause
-`config.Shoot` in `fs_gunjamming/config/config.lua` is set to `true`, which forces players to fire a discharge round during the unjamming process.
-:::
-
-::: tip Solution
-1. Open `fs_gunjamming/config/config.lua`.
-2. Set `config.Shoot = false` so players do not fire a shot while clearing jams and can move freely.
-3. Restart `fs_gunjamming`.
-:::
+| Symptom | Cause | Fix |
+| :--- | :--- | :--- |
+| Guns fire while they are cleared | **Accidental fire sound** is on. | Lower the percentage or turn it off on the [Jamming page](./configuration#accidental-fire). |
+| You never hear it | It is off, the percentage is low, or the gun is empty. | Set it to 100% to test it, with bullets in the gun. |
 
 ---
 
 ### 💬 Need More Help?
-
-If your issue or question isn't listed here, feel free to open a ticket in our official Discord community:
-
-👉 **[Join FWB Studio Discord](https://discord.gg/fwbstudio)**
+Open a ticket in our Discord: **[Join FWB Studio Discord](https://discord.com/invite/sPqkfQHPAa)**
