@@ -24,7 +24,7 @@ The **Bridge** page of `/fwb_placeables` shows the scripts it works with. Leave 
 | Interaction | [FWB Interact](/resources/interact/), with Press E or a target |
 
 * On **Automatic**, notifications use FWB Notify when it runs, and the built-in ones otherwise.
-* [Ready-made items](./ready-made-items#add-them-to-your-inventory) are written for most of these inventories.
+* The [36 ready-made items](./item-templates) are written for almost all of these inventories. There is no template for `origen_inventory` and `pappu-inventorynp` yet.
 * `codem-inventoryv2` is not supported yet.
 * The plain ESX inventory has no item data, so there is no ammo or durability to keep.
 * Do players press `E` or use a target? You choose that for all your scripts at once in [FWB Interact](/resources/interact/configuration).

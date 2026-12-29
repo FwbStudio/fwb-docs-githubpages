@@ -59,7 +59,7 @@ The amounts are the ones you set, and always everything the player carries. A pl
 | 1,000 | `prop_cash_pile_01`, a pile of cash |
 | 100,000 | `prop_money_bag_01`, a money bag |
 | 1,000,000 | `prop_cash_case_01`, a briefcase |
-| 10,000,000 | `prop_cash_crate_01`, a crate |
+| 10,000,000 | `hei_prop_heist_cash_bag_01`, a big bag of cash |
 
 4. Press **Save**.
 
@@ -89,9 +89,9 @@ On ESX there is nothing to set: `money` and `black_money` come with ox_inventory
 
 ---
 
-## Add Place Buttons to the Money Item
+## Add Buttons to the Money Item
 
-With these buttons, a right-click on money shows **Place** with a list of amounts. ox_inventory has both money items already, so replace yours in `ox_inventory/data/items.lua` and restart the server:
+With these buttons, a right-click on money shows **Place** and **Throw / carry**, each with a list of amounts. ox_inventory has both money items already, so replace yours in `ox_inventory/data/items.lua` and restart the server:
 
 ```lua
 ['money'] = {
@@ -102,7 +102,11 @@ With these buttons, a right-click on money shows **Place** with a list of amount
         { label = '$100,000', group = 'Place', action = function(slot) exports.fwb_placeables:placeSlot(slot, 100000) end },
         { label = '$1,000,000', group = 'Place', action = function(slot) exports.fwb_placeables:placeSlot(slot, 1000000) end },
         { label = '$10,000,000', group = 'Place', action = function(slot) exports.fwb_placeables:placeSlot(slot, 10000000) end },
-        { label = 'Throw / carry', action = function(slot) exports.fwb_placeables:holdSlot(slot) end },
+        { label = '$100', group = 'Throw / carry', action = function(slot) exports.fwb_placeables:holdSlot(slot, 100) end },
+        { label = '$1,000', group = 'Throw / carry', action = function(slot) exports.fwb_placeables:holdSlot(slot, 1000) end },
+        { label = '$100,000', group = 'Throw / carry', action = function(slot) exports.fwb_placeables:holdSlot(slot, 100000) end },
+        { label = '$1,000,000', group = 'Throw / carry', action = function(slot) exports.fwb_placeables:holdSlot(slot, 1000000) end },
+        { label = '$10,000,000', group = 'Throw / carry', action = function(slot) exports.fwb_placeables:holdSlot(slot, 10000000) end },
     },
 },
 ['black_money'] = {
@@ -113,12 +117,16 @@ With these buttons, a right-click on money shows **Place** with a list of amount
         { label = '$100,000', group = 'Place', action = function(slot) exports.fwb_placeables:placeSlot(slot, 100000) end },
         { label = '$1,000,000', group = 'Place', action = function(slot) exports.fwb_placeables:placeSlot(slot, 1000000) end },
         { label = '$10,000,000', group = 'Place', action = function(slot) exports.fwb_placeables:placeSlot(slot, 10000000) end },
-        { label = 'Throw / carry', action = function(slot) exports.fwb_placeables:holdSlot(slot) end },
+        { label = '$100', group = 'Throw / carry', action = function(slot) exports.fwb_placeables:holdSlot(slot, 100) end },
+        { label = '$1,000', group = 'Throw / carry', action = function(slot) exports.fwb_placeables:holdSlot(slot, 1000) end },
+        { label = '$100,000', group = 'Throw / carry', action = function(slot) exports.fwb_placeables:holdSlot(slot, 100000) end },
+        { label = '$1,000,000', group = 'Throw / carry', action = function(slot) exports.fwb_placeables:holdSlot(slot, 1000000) end },
+        { label = '$10,000,000', group = 'Throw / carry', action = function(slot) exports.fwb_placeables:holdSlot(slot, 10000000) end },
     },
 },
 ```
 
-Buttons with the same `group` stand together in one list. They are also at the end of `INSTALL_ME_FIRST/items_ox_inventory.lua`.
+Buttons with the same `group` stand together in one list. They are also in `INSTALL_ME_FIRST/items/ox_inventory.lua`.
 
 ::: tip Other amounts
 The buttons don't follow the admin menu. Did you change the amounts there? Change the label and the number here too. An amount without its own prop uses the prop of the next smaller amount.
@@ -131,7 +139,7 @@ The server checks that the player has enough before anything is placed. For othe
 ## FAQ
 
 ### Can players drop cash on the ground with ox_inventory?
-Yes, with the `/placeprop` menu or a right-click button. The cash becomes a pile, a money bag, a briefcase or a crate.
+Yes, with the `/placeprop` menu or a right-click button. The cash becomes a pile, a money bag or a briefcase.
 
 ### Does it work with black money and marked bills?
 Yes. `black_money` on ESX and your dirty money item on QBCore and Qbox work the same way as cash.

@@ -77,7 +77,7 @@ The server console names most setup problems. Look there first.
 | Symptom | Cause | Fix |
 | :--- | :--- | :--- |
 | Dirty money can't be placed on QBCore or Qbox | Another item is your dirty money. | Set it on the [Bridge page](./configuration#dirty-money). |
-| `this inventory does not say what is in slot ...` (F8) | `placeSlot`, `placeStack` and `holdSlot` work only with ox_inventory. | Use the [events](./exports/client#events). |
+| `this inventory does not say what is in slot ...` (F8) | `placeSlot`, `placeStack` and `holdSlot` work only with ox_inventory, jaksam_inventory, tgiann-inventory and one_inventory. | Use the [events](./exports/client#events). |
 
 ---
 

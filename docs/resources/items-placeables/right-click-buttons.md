@@ -50,7 +50,7 @@ buttons = {
 },
 ```
 
-That many go into one prop. An amount without its own prop uses the prop of the next smaller amount. For cash, copy the [money buttons](./place-money-ox-inventory#add-place-buttons-to-the-money-item).
+That many go into one prop. An amount without its own prop uses the prop of the next smaller amount. For cash, copy the [money buttons](./place-money-ox-inventory#add-buttons-to-the-money-item).
 
 ---
 
@@ -80,4 +80,7 @@ Restart the whole server after a change in these files.
 A new version of ox_inventory replaces these files. Keep a copy of your changes.
 :::
 
-Do you use another inventory? Start placing with the [events](./exports/client#events) instead.
+## Another Inventory
+
+* **jaksam_inventory**, **tgiann-inventory** and **one_inventory** have buttons too. The [item templates](./item-templates) show how they are written there.
+* With any other inventory, start placing with the [events](./exports/client#events).
