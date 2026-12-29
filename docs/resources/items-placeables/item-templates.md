@@ -10,10 +10,6 @@ description: Add the 36 ready-made roleplay items of Items Placeables (fwb_place
 
 # Item Templates
 
-::: info Version 2.0 is coming soon
-These pages describe v2.0, which is not out yet. The download is still v1.2 (`fs_placeables`). Using it now? See the [v1.2 pages](https://github.com/FwbStudio/fwb-docs-githubpages/tree/9e125f0/docs/resources/items-placeables).
-:::
-
 The [36 ready-made items](./ready-made-items), written for each inventory. Choose yours, then copy the whole list or only the items you want.
 
 | Your inventory | Right-click buttons in the template |
@@ -1609,7 +1605,8 @@ one_inventory keeps its items in the database, so a small script adds them on ev
 
 1. Copy the pictures from `INSTALL_ME_FIRST/images` to `one_inventory/web/images`.
 2. Copy the folder `INSTALL_ME_FIRST/items/one_inventory/fwb_placeables_one` into your `resources` folder.
-3. Start it after one_inventory and fwb_placeables:
+3. In the copied folder, rename `manifest.lua` to `fxmanifest.lua`. Without this, the server doesn't find the script.
+4. Start it after one_inventory and fwb_placeables:
 
 ```cfg
 ensure one_inventory
@@ -1619,7 +1616,7 @@ ensure fwb_placeables_one
 
 Is your money item not called `money`? Change the name in `buttons.lua`, and add it on the **Items** page of `/fwb_placeables`.
 
-4. Restart the whole server. Did you restart one_inventory on its own? Then restart this script too.
+5. Restart the whole server. Did you restart one_inventory on its own? Then restart this script too.
 
 An item that you saved under the same name in the admin panel of one_inventory stays as it is.
 

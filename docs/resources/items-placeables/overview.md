@@ -10,10 +10,6 @@ description: Items Placeables v2.0 features — place, stack, throw and kick ite
 
 # Items Placeables
 
-::: info Version 2.0 is coming soon
-These pages describe v2.0, which is not out yet. The download is still v1.2 (`fs_placeables`). Using it now? See the [v1.2 pages](https://github.com/FwbStudio/fwb-docs-githubpages/tree/9e125f0/docs/resources/items-placeables).
-:::
-
 ### 📦 Items Placeables – Place, Throw and Kick What You Carry
 
 Players turn what is in their inventory into real props: put a box on a table, load a trunk, throw a bottle, kick a ball to a friend, or drop a bag of cash. Someone else can pick it up again.
@@ -25,7 +21,7 @@ Works on **ESX**, **QBCore** and **Qbox**, detected automatically.
 | Package | |
 | :--- | :--- |
 | Folder | `fwb_placeables` (`fs_placeables` before v2.0) |
-| Version | v2.0, coming soon |
+| Version | v2.0 |
 | Frameworks | ESX, QBCore, Qbox |
 | Admin command | `/fwb_placeables` (can be renamed) |
 | Player command | `/placeprop` (can be renamed or turned off) |

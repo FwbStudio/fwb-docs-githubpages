@@ -10,10 +10,6 @@ description: Upgrade Items Placeables from fs_placeables v1.2 to fwb_placeables 
 
 # Upgrade from v1.2
 
-::: info Version 2.0 is coming soon
-These pages describe v2.0, which is not out yet. The download is still v1.2 (`fs_placeables`). Using it now? See the [v1.2 pages](https://github.com/FwbStudio/fwb-docs-githubpages/tree/9e125f0/docs/resources/items-placeables).
-:::
-
 Version 2.0 has a **new name**: `fs_placeables` is now `fwb_placeables`. Your old `config.lua` is taken over by itself, and scripts that use the old exports keep working.
 
 ---

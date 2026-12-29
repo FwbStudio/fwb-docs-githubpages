@@ -10,10 +10,6 @@ description: Install Items Placeables v2.0 (fwb_placeables) on FiveM — depende
 
 # Items Placeables — Installation
 
-::: info Version 2.0 is coming soon
-These pages describe v2.0, which is not out yet. The download is still v1.2 (`fs_placeables`). Using it now? See the [v1.2 pages](https://github.com/FwbStudio/fwb-docs-githubpages/tree/9e125f0/docs/resources/items-placeables).
-:::
-
 ::: tip Do you have v1.2?
 Follow [Upgrade from v1.2](./upgrade) instead. It keeps your items and settings.
 :::

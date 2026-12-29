@@ -10,10 +10,6 @@ description: The 36 ready-made roleplay items of Items Placeables (fwb_placeable
 
 # Ready-made Items
 
-::: info Version 2.0 is coming soon
-These pages describe v2.0, which is not out yet. The download is still v1.2 (`fs_placeables`). Using it now? See the [v1.2 pages](https://github.com/FwbStudio/fwb-docs-githubpages/tree/9e125f0/docs/resources/items-placeables).
-:::
-
 **36 roleplay items** come with the script, each with its own picture and prop: roadblocks, medic gear, tools, a street stall, a camp and more. The props are set already. You only add the items to your inventory, and only the ones you want.
 
 ---

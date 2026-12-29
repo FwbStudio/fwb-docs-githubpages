@@ -16,10 +16,6 @@ description: Items Placeables v2.0 preview — FiveM script to place, throw and 
   </div>
 </div>
 
-::: info Version 2.0 is coming soon
-These pages describe v2.0, which is not out yet. The download is still v1.2 (`fs_placeables`). Using it now? See the [v1.2 pages](https://github.com/FwbStudio/fwb-docs-githubpages/tree/9e125f0/docs/resources/items-placeables).
-:::
-
 ## Pictures
 
 [![The Items page of the admin menu, with the prop and the rules of an item](/images/items-placeables/items.webp)](/images/items-placeables/items.webp){target="_blank"}

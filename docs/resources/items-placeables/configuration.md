@@ -12,10 +12,6 @@ description: Every setting of Items Placeables v2.0 (fwb_placeables) in the in-g
 
 There is **no config file**. Type `/fwb_placeables`, change what you want and press **Save**. It applies at once for every player; no restart is needed. **Discard** puts everything back to the last save.
 
-::: info Version 2.0 is coming soon
-These pages describe v2.0, which is not out yet. The download is still v1.2 (`fs_placeables`). Using it now? See the [v1.2 pages](https://github.com/FwbStudio/fwb-docs-githubpages/tree/9e125f0/docs/resources/items-placeables).
-:::
-
 | Page | What you set there |
 | :--- | :--- |
 | [Items](#items) | The items, their props and who can pick them up |
