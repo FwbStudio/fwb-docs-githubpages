@@ -90,7 +90,7 @@ Use the new names in new code. Everything that is new in v2.0 has only the new n
 
 ---
 
-## Update From v2.0 to v2.0.1
+## Update From v2.0 to v2.1
 
 A small update without new features. On Qbox the script asks `qbx_vehicles` whether a car is a player's own, and it waits for the database and the settings with timers instead of loops.
 

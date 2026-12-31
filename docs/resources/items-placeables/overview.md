@@ -21,7 +21,7 @@ Works on **ESX**, **QBCore** and **Qbox**, detected automatically.
 | Package | |
 | :--- | :--- |
 | Folder | `fwb_placeables` (`fs_placeables` before v2.0) |
-| Version | v2.0.1 |
+| Version | v2.1 |
 | Frameworks | ESX, QBCore, Qbox |
 | Admin command | `/fwb_placeables` (can be renamed) |
 | Player command | `/placeprop` (can be renamed or turned off) |
