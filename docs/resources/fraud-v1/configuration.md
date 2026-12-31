@@ -184,7 +184,8 @@ With Press E in [FWB Interact](/resources/interact/): scroll or use the arrow ke
 * **Shops `[1]` to `[3]`**: Configure black-market NPC vendors selling scam equipment, white slips, blank cards, and info USBs.
 * **Banker Shop `[4]`**: NPC buyer for forged cheques. Features a configurable freeze/catch chance (`freezed_chance = 20`) where the banker confiscates the cheque and alerts the police.
 
-### 🏧 ATM Cloned Card Insertion (`/insertcc`)
-* **Command:** `/insertcc`
+### 🏧 ATM Cloned Card Insertion
+* **Insert card:** Shows at an ATM through [FWB Interact](/resources/interact/) while the player has a cloned card.
+* **Command:** `/insertcc` does the same, and also takes a forged cheque.
 * **Behavior:** Allows players to insert cloned credit cards into any ATM prop (`prop_atm_01`, `prop_fleeca_atm`, etc.) to cash out random payouts (`min = 1500, max = 2000`).
 * **Police Alerts:** Configurable percentage chance to trigger law enforcement alerts when inserting cloned cards at ATMs.

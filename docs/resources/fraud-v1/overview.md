@@ -52,14 +52,15 @@ It also needs [`fwb_interact`](/resources/interact/), which is free.
 3. Fill the generator with a petrol can (16 seconds) and start it.
 4. **Cloned card:** put a blank card in the skimmer, then work on the laptop with an info USB. **Forged cheque:** put a white slip in the printer, then work on the laptop with a stolen card.
 5. Win the minigame, wait for the bar to fill and take the result out of the machine.
-6. Type `/insertcc` at an ATM to cash in a card or cheque, or sell a cheque to the banker.
+6. **Cloned card:** choose **Insert card** at an ATM (it shows only while you have one), or type `/insertcc`. **Forged cheque:** type `/insertcc` at an ATM, or sell it to the banker.
 
 Only the player who placed a device can use, move or pick it up. Placed devices are gone after a restart or when the player leaves, and are not given back.
 
 ## What's New in v1.10
 
-* Shops, the banker and all devices are used through FWB Interact.
+* Shops, the banker, all devices and the ATMs are used through FWB Interact.
 * The server decides every item, price and payout, and keeps the generator's fuel.
+* The generator can be heard by everyone nearby while it runs, and is silent when it is off.
 * The script has its own notifications, progress bar, key hints and shop menu, with four themes.
 * `config/config.lua` is the same as in v1.9.
 

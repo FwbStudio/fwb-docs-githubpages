@@ -52,7 +52,7 @@ Have a question or encounter an issue while running **fwb_fraud_v1**? Check the 
 
 ---
 
-### ❓ Q: Insertion command `/insertcc` at ATMs does not work?
+### ❓ Q: **Insert card** or `/insertcc` at ATMs does not work?
 
 ::: danger Cause
 The player is not standing close enough to a supported ATM prop (`prop_atm_01`, `prop_fleeca_atm`, etc.) or the cloned card item name in `Config.Items.clonnedcard` does not match your inventory.
@@ -61,7 +61,7 @@ The player is not standing close enough to a supported ATM prop (`prop_atm_01`, 
 ::: tip Solution
 1. Stand directly in front of a supported ATM prop listed in `Config.Atm.models`.
 2. Open `fwb_fraud_v1/config/config.lua` and verify that `Config.Items.clonnedcard` matches your inventory item registration (`fs_clonnedcard`).
-3. Verify that `/insertcc` is typed correctly in chat.
+3. **Insert card** shows only for a cloned card. For a forged cheque, type `/insertcc`.
 :::
 
 ---
