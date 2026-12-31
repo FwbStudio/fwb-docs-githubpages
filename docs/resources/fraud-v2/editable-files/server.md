@@ -1,6 +1,6 @@
 ---
 title: Fraud System v2 Server Editable Files | FWB Studio Docs
-description: Unencrypted server functions for FiveM Fraud System v2 script (fs_fraud_v2).
+description: Unencrypted server functions for FiveM Fraud System v2 script (fwb_fraud_v2).
 ---
 
 <div class="fwb-inline-cta">
@@ -10,7 +10,7 @@ description: Unencrypted server functions for FiveM Fraud System v2 script (fs_f
 
 # Fraud System v2 — Server Editable Files
 
-Unencrypted server-side functions in `fs_fraud/editable/server.lua` allow developers to customize server-side placement validation for scam devices and integrate third-party housing or territory systems.
+Unencrypted server-side functions in `fwb_fraud_v2/server/unlocked.lua` allow developers to customize server-side placement validation for scam devices integrate third-party housing or territory systems, and change the police alert.
 
 ---
 
@@ -36,5 +36,22 @@ function CanPlaceItem(source, item)
     -- end
 
     return true
+end
+```
+
+---
+
+## Police Alert
+
+### `Dispatch(argument, item_name)`
+
+* **Parameters:**
+  * `argument` (`table`): `Job`, `Location`, `CallCode = { Code, Title }`, `Message`, `Flashes` and `Blip`.
+  * `item_name` (`string`): What the player was using or selling.
+* **Usage:** Runs for every alert. By default it goes to your dispatch script, or to the script's own alert when none runs. Replace the line to send it somewhere else.
+
+```lua
+function Dispatch(argument, item_name)
+    FWB.AddCustomDispatch(argument)
 end
 ```

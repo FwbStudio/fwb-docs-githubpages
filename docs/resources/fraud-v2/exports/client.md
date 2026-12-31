@@ -6,4 +6,4 @@ description: client exports for Fraud System v2.
 
 # Client exports
 
-_No public client exports documented yet. Check `fs_fraud/client/unlocked.lua` in your package._
+Fraud System v2 has no exports. See [Files You Can Change](../installation#files-you-can-change).

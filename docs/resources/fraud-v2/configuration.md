@@ -1,6 +1,6 @@
 ---
 title: Fraud System v2 Configuration | FWB Studio Docs
-description: Detailed configuration guide for FiveM Fraud System v2 script (fs_fraud_v2).
+description: Detailed configuration guide for FiveM Fraud System v2 script (fwb_fraud_v2).
 ---
 
 <div class="fwb-inline-cta">
@@ -10,7 +10,7 @@ description: Detailed configuration guide for FiveM Fraud System v2 script (fs_f
 
 # Fraud System v2 — Configuration
 
-Edit `fs_fraud/config/config.lua` to configure interaction modes, power sources (generator vs laptop), crafting recipes (`Required_Rewards`), black-market shops, exchanger NPCs, contract phone drops, and police alert triggers.
+Edit `fwb_fraud_v2/config/config.lua` to configure power sources (generator vs laptop), crafting recipes (`Required_Rewards`), black-market shops, exchanger NPCs, contract phone drops, and police alert triggers.
 
 ---
 
@@ -18,9 +18,6 @@ Edit `fs_fraud/config/config.lua` to configure interaction modes, power sources 
 
 ```lua
 config = {}
-
--- Interaction Mode: true = ox_target / qb-target | false = TextUI
-config.target = true
 
 -- Power Source & Fuel Settings
 config.generator = true     -- true = generator acts as power source | false = laptop acts as power source
@@ -55,8 +52,7 @@ config.Controls = {
     left = 15,
     right = 14,
     place = 38,   -- E
-    cancel = 177, -- H / Backspace
-    pickup = 47,  -- G
+    cancel = 177, -- Backspace
 }
 
 config.Speed = {
@@ -65,7 +61,7 @@ config.Speed = {
 }
 
 config.MaxFar = 10.0             -- Maximum placement distance in meters
-config.circleprogressbar = false -- true = circle progress bar from ox_lib | false = normal progress bar
+config.circleprogressbar = false -- true = circle progress bar | false = normal progress bar
 
 -- Item Name Registrations
 config.Items = {
@@ -143,7 +139,7 @@ config.Required_Rewards = {
 
 -- NPC Black Market Shops
 config.Shops = {
-    ['Electronic Shop'] = {
+    ['Electornic Shop'] = {
         enable = true,
         ped = { coords = vector4(392.6530, -831.9913, 29.2917, 222.8036), model = 'ig_lifeinvad_01', invinsible = true },
         blip = { enable = false, sprite = 1, color = 1, scale = 0.7 },
@@ -290,7 +286,6 @@ config.policealert = {
 }
 
 config.Notification = { title = "Fraud System", icon = "fa-solid fa-laptop-file", time = 5000, position = "top" }
-config.Textui = { icon = "fa-solid fa-laptop-file", iconAnimation = 'bounce' }
 ```
 
 ---
@@ -301,7 +296,19 @@ config.Textui = { icon = "fa-solid fa-laptop-file", iconAnimation = 'bounce' }
 * **`true`**: Generator acts as the main power source for all scam operations (requires refueling with petrol cans).
 * **`false`**: Laptop acts as the power source directly.
 
+Machines must stand within 10 metres of the power source.
+
 ### 🛠️ Scam Chains & Crafting Recipes (`config.Required_Rewards`)
+
+<div class="fwb-recipes">
+  <div class="fwb-recipe"><span class="fwb-recipe__at"><img src="/images/fraud-v2/items/fs_skimmer.png" alt="Card Skimmer" loading="lazy"><b>Card Skimmer</b></span><span class="fwb-recipe__item"><img src="/images/fraud-v2/items/fs_nfccard.png" alt="NFC Card" loading="lazy"><small>NFC Card</small></span><i>+</i><span class="fwb-recipe__item"><img src="/images/fraud-v2/items/fs_infousb.png" alt="Info USB" loading="lazy"><small>Info USB</small></span><i>=</i><span class="fwb-recipe__item"><img src="/images/fraud-v2/items/fs_clonnedcard.png" alt="Cloned Card" loading="lazy"><small>Cloned Card</small></span></div>
+  <div class="fwb-recipe"><span class="fwb-recipe__at"><img src="/images/fraud-v2/items/fs_printer.png" alt="Printer" loading="lazy"><b>Printer</b></span><span class="fwb-recipe__item"><img src="/images/fraud-v2/items/fs_whiteslip.png" alt="White Slip" loading="lazy"><small>White Slip</small></span><i>+</i><span class="fwb-recipe__item"><img src="/images/fraud-v2/items/fs_stolencard.png" alt="Stolen Card" loading="lazy"><small>Stolen Card</small></span><i>=</i><span class="fwb-recipe__item"><img src="/images/fraud-v2/items/fs_forgedcheque.png" alt="Forged Cheque" loading="lazy"><small>Forged Cheque</small></span></div>
+  <div class="fwb-recipe"><span class="fwb-recipe__at"><img src="/images/fraud-v2/items/fs_cardshark.png" alt="Card Shark" loading="lazy"><b>Card Shark</b></span><span class="fwb-recipe__item"><img src="/images/fraud-v2/items/fs_cardstock.png" alt="Card Stock" loading="lazy"><small>Card Stock</small></span><i>+</i><span class="fwb-recipe__item"><img src="/images/fraud-v2/items/fs_giftcard.png" alt="Gift Card" loading="lazy"><small>Gift Card</small></span><i>=</i><span class="fwb-recipe__item"><img src="/images/fraud-v2/items/fs_clonnedgiftcard.png" alt="Cloned Gift Card x2" loading="lazy"><small>Cloned Gift Card x2</small></span></div>
+  <div class="fwb-recipe"><span class="fwb-recipe__at"><img src="/images/fraud-v2/items/fs_clonejack.png" alt="Clone Jack" loading="lazy"><b>Clone Jack</b></span><span class="fwb-recipe__item"><img src="/images/fraud-v2/items/fs_softslip.png" alt="Soft Slip" loading="lazy"><small>Soft Slip</small></span><i>+</i><span class="fwb-recipe__item"><img src="/images/fraud-v2/items/fs_lotteryticket.png" alt="Lottery Ticket" loading="lazy"><small>Lottery Ticket</small></span><i>=</i><span class="fwb-recipe__item"><img src="/images/fraud-v2/items/fs_clonnedlotteryticket.png" alt="Cloned Lottery Ticket x2" loading="lazy"><small>Cloned Lottery Ticket x2</small></span></div>
+  <div class="fwb-recipe"><span class="fwb-recipe__at"><img src="/images/fraud-v2/items/fs_doppel.png" alt="Doppel" loading="lazy"><b>Doppel</b></span><span class="fwb-recipe__item"><img src="/images/fraud-v2/items/fs_blankcard.png" alt="Blank Card" loading="lazy"><small>Blank Card</small></span><i>+</i><span class="fwb-recipe__item"><img src="/images/fraud-v2/items/fs_stoleninfoslip.png" alt="Stolen Info Slip" loading="lazy"><small>Stolen Info Slip</small></span><i>=</i><span class="fwb-recipe__item"><img src="/images/fraud-v2/items/fs_clonnedsocialcard.png" alt="Cloned Social Card" loading="lazy"><small>Cloned Social Card</small></span></div>
+</div>
+
+Change only the amounts here, not the items. Item names are in `config.Items`.
 
 | Machine Item | Required Inputs | Crafting Reward Output |
 | --- | --- | --- |
@@ -309,12 +316,16 @@ config.Textui = { icon = "fa-solid fa-laptop-file", iconAnimation = 'bounce' }
 | **Printer** (`fs_printer`) | `fs_whiteslip` (1) + `fs_stolencard` (1) | `fs_forgedcheque` (1) |
 | **Card Shark** (`fs_cardshark`) | `fs_cardstock` (1) + `fs_giftcard` (1) | `fs_clonnedgiftcard` (2) |
 | **Clonejack** (`fs_clonejack`) | `fs_softslip` (1) + `fs_lotteryticket` (1) | `fs_clonnedlotteryticket` (2) |
-| **Doppel** (`fs_doppel`) | `fs_blankcard` (1) + `fs_stolensocialcard` (1) | `fs_clonnedsocialcard` (1) |
+| **Doppel** (`fs_doppel`) | `fs_blankcard` (1) + `fs_stoleninfoslip` (1) | `fs_clonnedsocialcard` (1) |
 
 ### 💵 Exchangers & Buyers
 * **ATM & Banker**: Cash out cloned cards and forged cheques for randomized monetary payouts (`min = 1000, max = 2500`).
 * **Gift, Lottery & Social Exchangers**: Sell cloned gift cards, lottery tickets, and social cards to specific NPC exchangers.
-* **Black Money Support (`blackmoney = true`)**: Each shop or exchanger can be independently configured to use black/dirty money instead of normal cash.
+* **Black Money Support (`blackmoney = true`)**: Each shop or exchanger can be independently configured to use black/dirty money instead of normal cash. On QBCore and Qbox dirty money is an item: set it in `Bridge.dirtyMoney` in `bridge/init.lua`.
 
 ### 📞 Contract Phone (`config.contract_phone`)
 * Allows players to use a contract phone item to trigger random drop calls at 25 map coordinates, meeting an NPC seller to purchase stolen credit cards.
+* **`alert_chance`** is the chance in percent that the police are alerted. It counts only while `alert_onEach_Purchase = false`.
+
+### 🖐️ Keys at a Device
+With Press E in [FWB Interact](/resources/interact/): scroll or use the arrow keys to choose an option, then press **E**. With Target, the same options are in the target list.

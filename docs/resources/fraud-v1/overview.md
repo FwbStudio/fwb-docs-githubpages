@@ -47,6 +47,13 @@ Supports **FiveM for GTAV Enhanced** as well as normal FiveM. If something does 
 
 It also needs [`fwb_interact`](/resources/interact/), which is free.
 
+## What Players Make
+
+<div class="fwb-recipes">
+  <div class="fwb-recipe"><span class="fwb-recipe__at"><img src="/images/fraud-v1/items/fs_skimmer.png" alt="Skimmer" loading="lazy"><b>Skimmer</b></span><span class="fwb-recipe__item"><img src="/images/fraud-v1/items/fs_blankcard.png" alt="Blank Card" loading="lazy"><small>Blank Card</small></span><i>+</i><span class="fwb-recipe__item"><img src="/images/fraud-v1/items/fs_usb.png" alt="Info USB" loading="lazy"><small>Info USB</small></span><i>=</i><span class="fwb-recipe__item"><img src="/images/fraud-v1/items/fs_clonnedcard.png" alt="Cloned Card" loading="lazy"><small>Cloned Card</small></span></div>
+  <div class="fwb-recipe"><span class="fwb-recipe__at"><img src="/images/fraud-v1/items/fs_printer.png" alt="Printer" loading="lazy"><b>Printer</b></span><span class="fwb-recipe__item"><img src="/images/fraud-v1/items/fs_whiteslip.png" alt="White Slip" loading="lazy"><small>White Slip</small></span><i>+</i><span class="fwb-recipe__item"><img src="/images/fraud-v1/items/fs_stolencard.png" alt="Stolen Card" loading="lazy"><small>Stolen Card</small></span><i>=</i><span class="fwb-recipe__item"><img src="/images/fraud-v1/items/fs_forgedcheque.png" alt="Forged Check" loading="lazy"><small>Forged Check</small></span></div>
+</div>
+
 ## How It Works
 
 1. Buy a generator, laptop, printer, skimmer and the materials at the three shops.
@@ -65,6 +72,21 @@ Only the player who placed a device can use, move or pick it up. Placed devices 
 * The generator can be heard by everyone nearby while it runs, and is silent when it is off.
 * The script has its own notifications, progress bar, key hints and shop menu, with four themes.
 * `config/config.lua` is the same as in v1.9.
+
+## All Items
+
+<div class="fwb-items">
+  <div class="fwb-item"><img src="/images/fraud-v1/items/fs_generator.png" alt="Generator" loading="lazy"><b>Generator</b><code>fs_generator</code></div>
+  <div class="fwb-item"><img src="/images/fraud-v1/items/fs_laptop.png" alt="Laptop" loading="lazy"><b>Laptop</b><code>fs_laptop</code></div>
+  <div class="fwb-item"><img src="/images/fraud-v1/items/fs_skimmer.png" alt="Skimmer" loading="lazy"><b>Skimmer</b><code>fs_skimmer</code></div>
+  <div class="fwb-item"><img src="/images/fraud-v1/items/fs_printer.png" alt="Printer" loading="lazy"><b>Printer</b><code>fs_printer</code></div>
+  <div class="fwb-item"><img src="/images/fraud-v1/items/fs_blankcard.png" alt="Blank Card" loading="lazy"><b>Blank Card</b><code>fs_blankcard</code></div>
+  <div class="fwb-item"><img src="/images/fraud-v1/items/fs_usb.png" alt="Info USB" loading="lazy"><b>Info USB</b><code>fs_usb</code></div>
+  <div class="fwb-item"><img src="/images/fraud-v1/items/fs_clonnedcard.png" alt="Cloned Card" loading="lazy"><b>Cloned Card</b><code>fs_clonnedcard</code></div>
+  <div class="fwb-item"><img src="/images/fraud-v1/items/fs_whiteslip.png" alt="White Slip" loading="lazy"><b>White Slip</b><code>fs_whiteslip</code></div>
+  <div class="fwb-item"><img src="/images/fraud-v1/items/fs_stolencard.png" alt="Stolen Card" loading="lazy"><b>Stolen Card</b><code>fs_stolencard</code></div>
+  <div class="fwb-item"><img src="/images/fraud-v1/items/fs_forgedcheque.png" alt="Forged Check" loading="lazy"><b>Forged Check</b><code>fs_forgedcheque</code></div>
+</div>
 
 ## Documentation
 

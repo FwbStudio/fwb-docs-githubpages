@@ -32,6 +32,19 @@ Open `fwb_fraud_v1/Install_Me_First`:
 * `sql/` has the job for ESX (`esx-job.sql`) and QBCore (`qb-core.lua`). You only need it with `Config.JobOnly = true`.
 * `imges/` has the pictures. Copy them into your inventory's picture folder.
 
+<div class="fwb-items">
+  <div class="fwb-item"><img src="/images/fraud-v1/items/fs_generator.png" alt="Generator" loading="lazy"><b>Generator</b><code>fs_generator</code></div>
+  <div class="fwb-item"><img src="/images/fraud-v1/items/fs_laptop.png" alt="Laptop" loading="lazy"><b>Laptop</b><code>fs_laptop</code></div>
+  <div class="fwb-item"><img src="/images/fraud-v1/items/fs_skimmer.png" alt="Skimmer" loading="lazy"><b>Skimmer</b><code>fs_skimmer</code></div>
+  <div class="fwb-item"><img src="/images/fraud-v1/items/fs_printer.png" alt="Printer" loading="lazy"><b>Printer</b><code>fs_printer</code></div>
+  <div class="fwb-item"><img src="/images/fraud-v1/items/fs_blankcard.png" alt="Blank Card" loading="lazy"><b>Blank Card</b><code>fs_blankcard</code></div>
+  <div class="fwb-item"><img src="/images/fraud-v1/items/fs_usb.png" alt="Info USB" loading="lazy"><b>Info USB</b><code>fs_usb</code></div>
+  <div class="fwb-item"><img src="/images/fraud-v1/items/fs_clonnedcard.png" alt="Cloned Card" loading="lazy"><b>Cloned Card</b><code>fs_clonnedcard</code></div>
+  <div class="fwb-item"><img src="/images/fraud-v1/items/fs_whiteslip.png" alt="White Slip" loading="lazy"><b>White Slip</b><code>fs_whiteslip</code></div>
+  <div class="fwb-item"><img src="/images/fraud-v1/items/fs_stolencard.png" alt="Stolen Card" loading="lazy"><b>Stolen Card</b><code>fs_stolencard</code></div>
+  <div class="fwb-item"><img src="/images/fraud-v1/items/fs_forgedcheque.png" alt="Forged Check" loading="lazy"><b>Forged Check</b><code>fs_forgedcheque</code></div>
+</div>
+
 The generator needs a petrol can (`WEAPON_PETROLCAN`). If no shop on your server sells one, remove the `--` in front of the **Fuel Can** line of shop `[1]` in `config/config.lua`.
 
 

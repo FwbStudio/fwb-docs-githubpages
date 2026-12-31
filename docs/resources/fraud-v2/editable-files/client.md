@@ -1,6 +1,6 @@
 ---
 title: Fraud System v2 Client Editable Files | FWB Studio Docs
-description: Unencrypted client functions for FiveM Fraud System v2 script (fs_fraud_v2).
+description: Unencrypted client functions for FiveM Fraud System v2 script (fwb_fraud_v2).
 ---
 
 <div class="fwb-inline-cta">
@@ -10,7 +10,7 @@ description: Unencrypted client functions for FiveM Fraud System v2 script (fs_f
 
 # Fraud System v2 — Client Editable Files
 
-Unencrypted client-side functions in `fs_fraud/editable/client.lua` allow you to customize placement restrictions (e.g., housing checks), 3D text UI, device/selling minigames, control disabling, and custom dispatch alerts.
+Unencrypted client-side functions in `fwb_fraud_v2/client/unlocked.lua` allow you to customize placement restrictions (e.g., housing checks), 3D text, device/selling minigames and control disabling.
 
 ---
 
@@ -34,38 +34,16 @@ end
 
 ---
 
-## 2. 3D Text & Help Notifications
+## 2. Texts Above Devices
 
-### `Draw3DText(position, text)`
-* **Description:** Custom 3D text renderer used for in-world placement labels and object interactions.
-
-```lua
-function Draw3DText(position, text)
-    SetTextScale(0.35, 0.35)
-    SetTextFont(4)
-    SetTextProportional(1)
-    SetTextColour(255, 255, 255, 215)
-    SetTextEntry("STRING")
-    SetTextCentre(true)
-    AddTextComponentString(text)
-    SetDrawOrigin(position.x, position.y, position.z, 0)
-    DrawText(0.0, 0.0)
-    local factor = (string.len(text)) / 370
-    DrawRect(0.0, 0.0 + 0.0125, 0.017 + factor, 0.03, 0, 0, 0, 75) -- Comment out to remove background box
-    ClearDrawOrigin()
-end
-```
-
-### `ShowHelpNotification(msg)`
-* **Description:** Displays native GTA 5 top-left help notifications.
+At the top of this part of the file:
 
 ```lua
-function ShowHelpNotification(msg)
-    BeginTextCommandDisplayHelp('STRING')
-    AddTextComponentSubstringPlayerName(msg)
-    EndTextCommandDisplayHelp(0, false, true, -1)
-end
+local SIZE = 0.33   -- how big the text is
+local PLATE = false -- true = a dark plate behind each line
 ```
+
+To change the look further, edit `Draw3DLines` below it. It runs every frame while a text is visible, so keep it short.
 
 ---
 
@@ -86,7 +64,7 @@ function ClonnedCard()
 
     local success = StartDataCrack(3) -- Difficulty 1-5
     if not success then
-        FWB.Notification("Failed to pass security check.")
+        Say(lang['hackfailed'])
         return false
     end
     return true
@@ -95,7 +73,7 @@ end
 function ForgedCheque()
     local success = StartDataCrack(3)
     if not success then
-        FWB.Notification("Failed to pass security check.")
+        Say(lang['hackfailed'])
         return false
     end
     return true
@@ -104,7 +82,7 @@ end
 function ClonnedGiftCard()
     local success = StartDataCrack(3)
     if not success then
-        FWB.Notification("Failed to pass security check.")
+        Say(lang['hackfailed'])
         return false
     end
     return true
@@ -113,7 +91,7 @@ end
 function ClonnedLotteryTicket()
     local success = StartDataCrack(3)
     if not success then
-        FWB.Notification("Failed to pass security check.")
+        Say(lang['hackfailed'])
         return false
     end
     return true
@@ -131,7 +109,7 @@ function ClonnedSocialCard()
 
     local success = StartDataCrack(3)
     if not success then
-        FWB.Notification("Failed to pass security check.")
+        Say(lang['hackfailed'])
         return false
     end
     return true
@@ -148,7 +126,7 @@ Minigames triggered when cashing out items at ATMs or NPC exchanger locations.
 function AtmMiniGame_clonnedcard()
     local success = StartDataCrack(3)
     if not success then
-        FWB.Notification("Failed to pass security check.")
+        Say(lang['hackfailed'])
         return false
     end
     return true
@@ -157,7 +135,7 @@ end
 function AtmMiniGame_clonnedcheque()
     local success = StartDataCrack(3)
     if not success then
-        FWB.Notification("Failed to pass security check.")
+        Say(lang['hackfailed'])
         return false
     end
     return true
@@ -182,27 +160,8 @@ end
 
 ---
 
-## 5. Control Locking & Custom Dispatch
+## 5. Control Locking
 
-### Control Locks (`DisableControls` & `DisableTabletControls`)
-* Disables player combat, firing, and movement actions while shop UIs or the fraud tablet interface are open.
+`DisableTabletControls(bool)` turns off shooting and some movement keys while the fraud tablet is used. Change the key numbers in its list to lock other keys.
 
-```lua
-function DisableControls(bool)
-    -- Disables firing and inventory controls while shops are open
-end
-
-function DisableTabletControls(bool)
-    -- Disables firing and movement controls while fraud tablet is open
-end
-```
-
-### Custom Dispatch Integration (`Dispatch`)
-* Invoked when fraud activities trigger police alerts. Calls `FWB.AddCustomDispatch(argument)` via FS Bridge or your custom dispatch script (cd_dispatch, ps-dispatch, qs-dispatch, etc.).
-
-```lua
-function Dispatch(argument, item_name)
-    -- Default call to Bridge custom dispatch function
-    FWB.AddCustomDispatch(argument)
-end
-```
+The police alert (`Dispatch`) is in [`server/unlocked.lua`](./server) since v2.6.
