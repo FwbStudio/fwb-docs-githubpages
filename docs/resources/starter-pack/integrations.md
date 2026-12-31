@@ -15,7 +15,7 @@ Everything outside the script goes through a bridge in `bridge/`. On **auto**, t
 | :--- | :--- | :--- |
 | Framework | `bridge/framework/` | ESX, QBCore, Qbox |
 | Inventory | `bridge/inventory/` | ox_inventory, qb-inventory (and ps / lj), qs-inventory, codem-inventory, framework |
-| Notifications | `bridge/notify/` | **Built in** (default), fwb_notify / fs_notify, ox_lib, okokNotify, mythic_notify, framework |
+| Notifications | `bridge/notify/` | **fwb_notify / fs_notify** (used by itself when it runs), otherwise **Built in**; or pick ox_lib, okokNotify, mythic_notify or framework |
 | Progress bar | `bridge/progressbar/` | **Built in** (default), fwb_hud, ox_lib, progressbar (QB), esx_progressbar, none |
 | Vehicle keys | `bridge/keys/` | fwb_vehiclekeys, qb-vehiclekeys, qbx_vehiclekeys, qs-vehiclekeys, mk_vehiclekeys, wasabi_carlock, none |
 | HUD | `bridge/hud/` | fwb_hud, native (the HUD is hidden while a menu, the tour or a tool is open) |

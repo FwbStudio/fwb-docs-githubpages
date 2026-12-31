@@ -23,11 +23,21 @@ Works on **ESX**, **QBCore** and **Qbox**, detected automatically.
 | Package | |
 | :--- | :--- |
 | Folder | `fwb_starterpack` |
-| Version | v1.0 |
+| Version | v1.1 |
 | Frameworks | ESX, QBCore, Qbox |
 | Admin command | `/fwb_starterpack` (renamable) |
 | Database | `oxmysql`, tables made on first start |
 | Languages | English, Arabic, German, Spanish, French, Italian, Dutch, Polish, Portuguese (Brazil), Russian, Turkish (Settings → General → Language; add your own in `locale/`) |
+
+---
+
+## What's New in v1.1
+
+* **FWB Notify** is used by itself when it runs and Notifications is on Auto. Without it, the built-in notifications show.
+* **Less work in the background** — the pickup people are made once instead of being checked for all the time.
+* **Smoother restarts on full servers** — players' data is loaded one after another over about a minute, not all at the same moment.
+* **New "Permission denied" screen** with the player's own `add_ace` line.
+* **To update:** replace the `fwb_starterpack` folder and restart the server. If you edited files in `bridge/` or `locale/`, move your changes over to the new files. Your settings and player data stay in the database.
 
 ---
 
@@ -78,7 +88,7 @@ Works on **ESX**, **QBCore** and **Qbox**, detected automatically.
 * **Pages** — Overview, Packs, Welcome, Pickup, City tour, Daily, VIP and Settings.
 * **Reset for everyone** — give the intro to players who were already on the server, or start everything again (packs, tour, daily streaks).
 * **Themes** — FwB, Dark Grey, White and Fluid Glass. The admin picks one for the whole server; add your own in `bridge/themes.lua`.
-* **Built-in notifications and progress bar**, or your own through Settings → Bridges.
+* **FWB Notify by itself** when it runs, with built-in notifications and a built-in progress bar otherwise, or your own through Settings → Bridges.
 * **11 languages** — the admin picks one for the whole server in Settings → General → Language. It changes the player screens, the admin menu and the messages. See [Languages](./installation#languages).
 
 #### ⚡ Built for Big Servers
