@@ -69,7 +69,7 @@ Is a job not in the list? Type its name in the search. It then counts for every 
 
 ## Causes
 
-While one of these is there, a gun jams **twice as often**. Two at the same time don't count double, and it never goes above 100%.
+While one of these is there, a gun jams **twice as often**. Two at the same time don't count double, and it never goes above 100%. When a gun jams meanwhile, the key hint shows the reason.
 
 [![The Causes page: rain, water and overheating](/images/gun-jamming/causes.webp)](/images/gun-jamming/causes.webp){target="_blank"}
 

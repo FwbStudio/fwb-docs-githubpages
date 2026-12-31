@@ -53,6 +53,14 @@ The notification settings and your old texts are not taken over. Version 2.0 sho
 
 ---
 
+## Update From v2.0 to v2.1
+
+When a gun jams in the rain, when wet or overheated, the key hint now shows the reason, for example **Jammed due to rain**. A normal jam shows no reason. Your settings stay.
+
+Replace the whole folder and restart the server. If you changed texts in `locale/`, copy your changes into the new files.
+
+---
+
 ## What's New in v2.0
 
 **New**

@@ -21,7 +21,7 @@ Works on **ESX**, **QBCore** and **Qbox**, detected automatically.
 | Package | |
 | :--- | :--- |
 | Folder | `fwb_gunjamming` (`fs_gunjamming` before v2.0) |
-| Version | v2.0 |
+| Version | v2.1 |
 | Frameworks | ESX, QBCore, Qbox |
 | Admin command | `/fwb_gunjamming` (can be renamed) |
 | Key to clear a jam | `E` (can be changed) |
@@ -65,7 +65,7 @@ Coming from v1? See [Upgrade from v1](./upgrade).
 
 1. The player shoots a gun that is in your [Weapons](./configuration#weapons) list.
 2. Every bullet can jam it, by the gun's own **jam chance**. The player hears a click and the trigger stops working.
-3. The key hint **Clear the jam** shows on the screen. The player presses `E`.
+3. The key hint **Clear the jam** shows on the screen. If rain, water or overheating was there, it also says so, for example **Jammed due to rain**. The player presses `E`.
 4. The animation plays while the bar fills. By default it takes 1.5 seconds.
 5. The gun works again, or stays jammed if the **unjam chance** failed. Then the player tries again.
 
