@@ -90,6 +90,18 @@ Use the new names in new code. Everything that is new in v2.0 has only the new n
 
 ---
 
+## Update From v2.0 to v2.0.1
+
+A small update without new features. On Qbox the script asks `qbx_vehicles` whether a car is a player's own, and it waits for the database and the settings with timers instead of loops.
+
+1. Save a copy of the files you changed yourself, for example in `bridge/` or `locale/`.
+2. Replace the `fwb_placeables` folder and put your changes back.
+3. Restart the server.
+
+Your settings and placed items are in the database, so they stay. There is no SQL to run.
+
+---
+
 ## What's New in v2.0
 
 **New**
