@@ -18,6 +18,8 @@ There is **no config file**. Everything is set in game with `/fwb_placeables` an
 
 Works on **ESX**, **QBCore** and **Qbox**, detected automatically.
 
+Supports **FiveM for GTAV Enhanced** as well as normal FiveM. If something does not work on Enhanced, contact us on [Discord](https://discord.gg/fwbstudio). Did you download v2.1 on 31 December 2026? Download it again for Enhanced.
+
 | Package | |
 | :--- | :--- |
 | Folder | `fwb_placeables` (`fs_placeables` before v2.0) |

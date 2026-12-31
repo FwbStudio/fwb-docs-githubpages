@@ -18,6 +18,8 @@ There is **no config file**. Everything is set in game with `/fwb_starterpack` a
 
 Works on **ESX**, **QBCore** and **Qbox**, detected automatically.
 
+Supports **FiveM for GTAV Enhanced** as well as normal FiveM. If something does not work on Enhanced, contact us on [Discord](https://discord.gg/fwbstudio).
+
 ---
 
 | Package | |

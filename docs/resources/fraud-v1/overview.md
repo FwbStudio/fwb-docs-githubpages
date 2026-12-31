@@ -16,6 +16,8 @@ Run a full underground fraud operation on your FiveM server with placeable gear,
 
 Works on **ESX**, **QBCore** and **Qbox**, detected automatically.
 
+Supports **FiveM for GTAV Enhanced** as well as normal FiveM. If something does not work on Enhanced, contact us on [Discord](https://discord.gg/fwbstudio). If its props do not show there, press **Upgrade** on the script on the Assets page of your [Cfx.re Portal](https://portal.cfx.re/assets/granted-assets), then download it again.
+
 #### ⚙️ Key Features
 
 * **Placeable Equipment** — Set up laptops, printers, skimmers, and generators anywhere on the map.
