@@ -1,6 +1,6 @@
 ---
 title: Carwipe Commands | FWB Studio Docs
-description: Admin and protected zone management commands for FiveM Carwipe script.
+description: Commands of Carwipe (fwb_carwipe) for FiveM — the /fwb_carwipe admin menu with its ACE, /carwipe and /carwipezone.
 ---
 
 <div class="fwb-inline-cta">
@@ -10,24 +10,30 @@ description: Admin and protected zone management commands for FiveM Carwipe scri
 
 # Carwipe — Commands
 
-Carwipe includes chat commands for instant vehicle cleanup and interactive protected zone creation.
+All three names can be changed in the admin menu.
 
----
+::: details /fwb_carwipe
+Opens the admin menu. It needs the `fwb_carwipe.admin` ACE. A player without it sees a screen with their own `add_ace` line and a copy button.
 
-### `/carwipe`
+```cfg
+add_ace identifier.license:YOUR_LICENSE fwb_carwipe.admin allow
+```
 
-Triggers an instant vehicle cleanup across the server.
+For a whole group, such as your admins:
 
-* **Command:** `/carwipe`
-* **Access:** Restricted based on admin group, job, or identifier rules defined in `config.lua`.
-* **Description:** Manually initiates an immediate vehicle wipe on demand, separate from the automated timer-based car wipes. If staff need to clear abandoned cars right before a server event or race, this command instantly triggers the cleanup without waiting for the scheduled wipe timer.
+```cfg
+add_ace group.admin fwb_carwipe.admin allow
+```
+:::
 
----
+::: details /carwipe
+Starts a car wipe with the countdown. It works in the server console too.
 
-### `/carwipezone`
+**Who may use it:** admins of this script, the group `admin` and the job `police` by default. Change it on the [Commands page](./configuration#commands).
+:::
 
-Opens the protected safezone creation menu.
+::: details /carwipezone
+Opens the list of safe zones, to add one where you stand or remove one. Players who are not admins can only remove zones that are not **Only for admins**.
 
-* **Command:** `/carwipezone`
-* **Access:** Configurable in `config.lua` (allowed by admin group, job, or identifier).
-* **Description:** Opens an in-game menu that allows staff or authorized job roles to create protected safe zones on the map. You can specify a custom radius for the zone, ensuring that any vehicles parked within that radius are safely excluded and exempted from all automated and manual vehicle wipes.
+**Who may use it:** the same defaults as `/carwipe`, with their own setting.
+:::

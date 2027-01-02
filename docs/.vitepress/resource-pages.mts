@@ -53,15 +53,13 @@ export const RESOURCE_PAGES: Record<string, ResourcePages> = {
   },
   "carwipe": {
     "audited": true,
+    "installGuides": [
+      { "text": "Upgrade from v1.5", "slug": "upgrade" }
+    ],
     "configuration": true,
     "commands": true,
-    "exports": {
-      "client": true,
-      "server": true
-    },
-    "editableFiles": {
-      "server": true
-    },
+    "exports": { "client": true, "server": true },
+    "integrations": true,
     "commonErrors": true
   },
   "chopshop": {

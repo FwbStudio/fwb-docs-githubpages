@@ -1,53 +1,46 @@
 ---
-title: Carwipe Client Exports | FWB Studio Docs
-description: Client exports for FiveM Carwipe script.
+title: Carwipe Client Exports & Events | FWB Studio Docs
+description: Client exports and events of Carwipe (fwb_carwipe) for FiveM.
 ---
+
+<div class="fwb-inline-cta">
+  <a class="fwb-product-hero__buy" href="../">Preview</a>
+  <a class="fwb-product-hero__buy" href="https://fwbstudio.tebex.io/package/7426481" target="_blank" rel="noreferrer">Purchase on Tebex</a>
+</div>
 
 # Client Exports
 
-Each export below is expandable. Open one to view description, arguments, return value, and usage examples.
-
-::: details whitelistvehicle
-
-Whitelists a vehicle license plate from being wiped. Useful for integrating with vehicle keys or custom vehicle systems to protect specific plates on runtime.
-
-**Arguments**
-
-| Name | Type | Required | Notes |
-| --- | --- | --- | --- |
-| `plate` | `string` | Yes | The vehicle license plate text to whitelist. |
-| `singlewipe` | `boolean` | Yes | `true`: Whitelist for the next upcoming wipe only.<br>`false`: Whitelist for all wipes until server restart. |
-
-**Example**
-
-```lua
--- Whitelist plate 'DEALER' permanently until server restart
-exports['fs_carwipe']:whitelistvehicle('DEALER', false)
-
--- Whitelist plate 'TEMP123' for the next single wipe only
-exports['fs_carwipe']:whitelistvehicle('TEMP123', true)
-```
-
-:::
+The server checks both. They have no return value.
 
 ::: details WipeCars
-
-Triggers a vehicle wipe. Can be called from custom admin menus or external scripts to initiate a car cleanup. Note: This export executes the wipe immediately without checking admin permissions.
-
-**Arguments**
-
-| Name | Type | Required | Notes |
-| --- | --- | --- | --- |
-| `notifypeople` | `boolean` | Yes | `true`: Send countdown warnings to players before wiping.<br>`false`: Instantly wipe vehicles without sending notifications. |
-
-**Example**
+Starts a wipe, when this player may use the wipe command.
 
 ```lua
--- Trigger carwipe with countdown notifications
-exports['fs_carwipe']:WipeCars(true)
-
--- Trigger instant carwipe with no notifications
-exports['fs_carwipe']:WipeCars(false)
+exports.fwb_carwipe:WipeCars(true) -- true: with the countdown, false: at once
 ```
-
 :::
+
+::: details whitelistvehicle
+Protects a vehicle by its plate. The vehicle has to be within 60 m of the player, and each player can protect up to 10 plates this way. Use the [server export](./server) for any plate.
+
+```lua
+exports.fwb_carwipe:whitelistvehicle('ABC 123', true) -- true: only for the next wipe
+```
+:::
+
+---
+
+## Client Events
+
+| Event | Data |
+| :--- | :--- |
+| `fwb_carwipe:client:countdown` | `seconds` |
+| `fwb_carwipe:client:stopped` | None |
+| `fwb_carwipe:client:started` | None |
+| `fwb_carwipe:client:finished` | `removed` |
+
+```lua
+AddEventHandler('fwb_carwipe:client:countdown', function(seconds)
+    print('Car wipe in ' .. seconds .. ' seconds')
+end)
+```

@@ -1,80 +1,47 @@
 ---
-title: Carwipe Common Errors & FAQ | FWB Studio Docs
-description: Frequently asked questions, troubleshooting, and common error fixes for FiveM Carwipe script.
+title: Carwipe Common Errors | FWB Studio Docs
+description: Carwipe (fwb_carwipe) troubleshooting for FiveM — vehicles that stay or disappear, garages, permissions, Discord and the old config.lua.
 ---
 
-# Carwipe — Common Errors & FAQ
+<div class="fwb-inline-cta">
+  <a class="fwb-product-hero__buy" href="./">Preview</a>
+  <a class="fwb-product-hero__buy" href="https://fwbstudio.tebex.io/package/7426481" target="_blank" rel="noreferrer">Purchase on Tebex</a>
+</div>
 
-Have a question or encounter an issue while running **fs_carwipe**? Check the common questions and error solutions below.
+# Carwipe — Common Errors
 
----
+The server console names most setup problems. Look there first.
 
-### ❓ Q: "Attempt to index a nil value (field 'FWB')" error on server start?
+## Setup
 
-::: danger Cause
-This error occurs because `fs_bridge` is missing, not started, or not running on your server before **fs_carwipe** initializes.
-:::
+| Symptom | Cause | Fix |
+| :--- | :--- | :--- |
+| "OneSync is off: no vehicle can be removed" | The server doesn't know any vehicle without it. | Turn on OneSync in txAdmin. |
+| "the database could not be reached" | `oxmysql` isn't running or can't connect. | Check your database settings. Until then nothing can be saved. |
+| `/fwb_carwipe` shows "Permission denied" | You don't have the `fwb_carwipe.admin` ACE. | Copy the line on that screen into `server.cfg` and restart the server. |
+| `/carwipe` says you have no permission | No job, group, ACE or player matches. | Check the [Commands page](./configuration#commands). |
 
-::: tip Solution
-1. Ensure `fs_bridge` is installed in your `resources/[fs]/` folder alongside `fs_carwipe`.
-2. In your `server.cfg`, ensure `ox_lib` and `[fs]` category folder in proper order:
-   ```lua
-   ensure ox_lib
+## Vehicles
 
-   -- make sure to ensure all resources above this to make it work properly
-   ensure [fs] -- ensure it as last resource
-   ```
-3. Update `fs_bridge` to the latest version.
-:::
+| Symptom | Cause | Fix |
+| :--- | :--- | :--- |
+| Empty cars stay after a wipe | By default only **broken** vehicles are removed. | Choose **All empty and NPC vehicles**. |
+| Some empty cars still stay | Somebody used them in the last 10 minutes. | Lower **Unused for**, or wait. |
+| NPC cars are back right after a wipe | The game makes new traffic by itself. | That is normal. Use a script that lowers NPC traffic if you want less. |
+| Cars of players stay | No known garage runs, or it refused the car. | Look at the **Bridge** page and the console. |
+| A vehicle stays everywhere | Its model or plate is protected, or its type is on **Never remove**. | Check **Protected** and **Vehicle types**. |
+| The automatic wipe doesn't come | **Only when it is needed** is on and there are too few vehicles or players. | Lower the numbers. |
+| The console says a garage has "no column" | Your garage table is different from the original. | [Add it yourself](./integrations#your-own-garage). |
 
----
+## Other
 
-### ❓ Q: Admin commands (`/carwipe` or `/carwipezone`) say you don't have permission?
-
-::: danger Cause
-Your player's framework admin group, ACE permission, job role, or identifier is not included in the permissions list inside `fs_carwipe/config/config.lua`.
-:::
-
-::: tip Solution
-1. Open `fs_carwipe/config/config.lua`.
-2. Locate the `config.commands` section (`zonecommand` / `instantwipecommand`).
-3. Add your framework admin group (e.g. `['admin'] = true`), job role, ACE permission, or player identifier to the `allowed` sub-tables.
-4. Save the file and restart `fs_carwipe`.
-:::
-
----
-
-### ❓ Q: Vehicles parked in protected safezones are still being wiped?
-
-::: danger Cause
-The safezone radius is set too small, the zone coordinates in `config.zones` do not match the area, or `CanWipeVehicle` in server editable functions is returning `true` unconditionally.
-:::
-
-::: tip Solution
-1. Use the `/carwipezone` command in-game or check `config.zones` in `fs_carwipe/config/config.lua` to verify the zone center coordinates and radius.
-2. Ensure vehicles are parked completely inside the defined zone radius before the wipe countdown finishes.
-3. If you have custom server editable logic in `editable-files/server.md`, verify that `CanWipeVehicle(vehicle, plate, owned)` returns `false` for vehicles you want to protect.
-:::
-
----
-
-### ❓ Q: Car wipes are happening automatically at unexpected times?
-
-::: danger Cause
-`config.default.autowipe_time` in `fs_carwipe/config/config.lua` is set to run automatically at set minute intervals.
-:::
-
-::: tip Solution
-1. Open `fs_carwipe/config/config.lua`.
-2. Locate `config.default.autowipe_time` and adjust the minute interval to your preferred duration (e.g., `60` or `120`).
-3. If you only want staff to wipe cars manually using `/carwipe`, adjust your server timer configuration accordingly.
-4. Save the file and restart `fs_carwipe`.
-:::
+| Symptom | Cause | Fix |
+| :--- | :--- | :--- |
+| **Message on Discord** can't be turned on | There is no webhook yet. | Paste it into `bridge/webhook.lua` and restart the script. |
+| The old `config.lua` changed nothing | The same file is taken over only once. | Change the settings in the menu. |
 
 ---
 
 ### 💬 Need More Help?
 
-If your issue or question isn't listed here, feel free to open a ticket in our official Discord community:
-
-👉 **[Join FWB Studio Discord](https://discord.gg/fwbstudio)**
+Open a ticket in our Discord: **[Join FWB Studio Discord](https://discord.com/invite/sPqkfQHPAa)**

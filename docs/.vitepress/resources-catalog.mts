@@ -106,7 +106,7 @@ export const RESOURCES: ResourceEntry[] = [
   {
     slug: 'carwipe',
     name: 'Carwipe',
-    repo: 'fs_carwipe',
+    repo: 'fwb_carwipe',
     category: 'scripts',
     audited: true,
     seoKeywords: 'FiveM car wipe admin script'

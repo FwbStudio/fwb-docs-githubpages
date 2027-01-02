@@ -1,6 +1,6 @@
 ---
 title: Carwipe Overview | FWB Studio Docs
-description: Carwipe features and setup overview for FiveM. FiveM car wipe admin script.
+description: Carwipe (fwb_carwipe) for FiveM — automatic car wipes that send player cars to the impound, with an in-game admin menu, zones, history and Discord log for ESX, QBCore and Qbox.
 ---
 
 <div class="fwb-inline-cta">
@@ -10,45 +10,33 @@ description: Carwipe features and setup overview for FiveM. FiveM car wipe admin
 
 # Carwipe
 
-### 🚗 Carwipe – Keep Your Streets Clean
+Keeps the streets of your server free of abandoned vehicles, and sends the cars of your players to the impound instead of deleting them. Everything is set in game with `/fwb_carwipe`.
 
-Keep abandoned vehicles under control with a powerful admin car wipe system built for busy FiveM servers. Whether you need a scheduled cleanup or an on-demand wipe before a major event, Carwipe gives staff full control over what gets removed and what stays protected.
+## Features
 
-Works with **ESX**, **QBCore**, and **Qbox** through FS Bridge.
-
-#### ⚙️ Key Features
-
-* **Scheduled Auto Wipe** — Run automatic vehicle cleanup on a timer you define in config.
-* **Instant Admin Wipe** — Trigger a full wipe on demand with permission-based commands.
-* **Whitelist Protection** — Exclude specific vehicle models and license plates from deletion.
-* **Permanent & In-Game Zones** — Set protected areas where vehicles are never removed, and create temporary wipe zones in-game.
-* **Broken-Only Mode** — Optionally delete only destroyed vehicles instead of every empty car on the map.
-* **Flexible Permissions** — Restrict zone and wipe commands by admin group, job, ACE, identifier, or character.
-
-#### 💼 Perfect For:
-
-* High-population city servers
-* Admin teams managing vehicle spam
-* Event hosts clearing the map before races or scenes
-* Police or staff-controlled cleanup RP
-* Servers that need protected garage or dealership zones
-
-💬 **All configs and locales included**.
-📦 Easy to install. Drag, drop, and configure.
-🧠 Built for immersive FiveM servers.
+* **Automatic wipe** on a timer, or only when there are enough vehicles and players
+* **Cars of players** go to the impound or back to the garage. [37 garages](./integrations#garages-and-impounds) are supported
+* **Only unused vehicles**: nobody used them for the minutes you set
+* **NPC traffic** can be removed too, together with its drivers
+* **Owners are told** before the wipe, with a marker on the map, and afterwards where their car is
+* **Zones** where nothing is removed, or with their own rules and their own timer
+* **Rules per vehicle type**: cars, motorcycles, boats, planes and trailers
+* **Protected** models and plates
+* **History** of every wipe, with a search by plate, and a message on Discord
+* **11 languages** and **4 themes**
 
 ## Package
 
-| Package | Resource Folder | Frameworks | Category |
-| --- | --- | --- | --- |
-| **Script Package** | `fs_carwipe` | ESX, QBCore, Qbox | FiveM Script |
-| **Bridge** | `fs_bridge` | ESX, QBCore, Qbox | Framework Bridge |
+| Package | Resource folder | Frameworks |
+| :--- | :--- | :--- |
+| **Carwipe v2.0** | `fwb_carwipe` | ESX, QBCore, Qbox |
 
 ## Documentation
 
-- [Installation](./installation) — dependencies, items, and setup
+- [Installation](./installation)
+- [Upgrade from v1.5](./upgrade)
 - [Configuration](./configuration)
 - [Commands](./commands)
-- [Exports — Client](./exports/client) / [Server](./exports/server)
-- [Editable Files — Server](./editable-files/server)
+- [Integrations](./integrations) — garages, frameworks, notifications, Discord and your own code
+- Exports — [Client](./exports/client) / [Server](./exports/server)
 - [Common Errors](./common-errors)
